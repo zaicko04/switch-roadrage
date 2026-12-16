@@ -175,7 +175,7 @@ AXVPB* fn_800D2B7C(u32 priority, AXVoiceCallback callback, u32 userContext) { //
     }
     OSRestoreInterrupts(level);
     if (vpb) {
-        AX_TRACE(24, "[R8 ax] acquire voice=%d prio=%u cb=%p", vpb->index, (unsigned)priority, (void*)callback);
+        AX_TRACE(4, "[R8 ax] acquire voice=%d prio=%u cb=%p", vpb->index, (unsigned)priority, (void*)callback);
     }
     if (!vpb) {
         port_log("[audio] AXAcquireVoice: all %d voices in use", AX_VOICES);
@@ -186,7 +186,7 @@ AXVPB* fn_800D2B7C(u32 priority, AXVoiceCallback callback, u32 userContext) { //
 void fn_800D2AFC(AXVPB* voice) { // AXFreeVoice
     int level = OSDisableInterrupts();
     PortVoice* v = (PortVoice*)voice;
-    AX_TRACE(24, "[R8 ax] free voice=%d", (int)voice->index);
+    AX_TRACE(4, "[R8 ax] free voice=%d", (int)voice->index);
     v->vpb.pb.state = AX_PB_STATE_STOP;
     v->used = 0;
     OSRestoreInterrupts(level);
@@ -216,7 +216,7 @@ void fn_800D4B98(AXVPB* voice, u32 type) { // AXSetVoiceSrcType (always linear h
 }
 
 void fn_800D4C5C(AXVPB* voice, u16 state) { // AXSetVoiceState
-    AX_TRACE(32, "[R8 ax] state voice=%d %u", (int)voice->index, (unsigned)state);
+    AX_TRACE(4, "[R8 ax] state voice=%d %u", (int)voice->index, (unsigned)state);
     voice->pb.state = state;
 }
 
@@ -224,12 +224,12 @@ void fn_800D4CB8(AXVPB* voice, AXPBMIX* mix) { // AXSetVoiceMix
     int level = OSDisableInterrupts();
     voice->pb.mix = *mix;
     OSRestoreInterrupts(level);
-    AX_TRACE(16, "[R8 ax] mix voice=%d L=%u R=%u S=%u", (int)voice->index, (unsigned)mix->vL, (unsigned)mix->vR, (unsigned)mix->vS);
+    AX_TRACE(4, "[R8 ax] mix voice=%d L=%u R=%u S=%u", (int)voice->index, (unsigned)mix->vL, (unsigned)mix->vR, (unsigned)mix->vS);
 }
 
 void fn_800D4F14(AXVPB* voice, AXPBVE* ve) { // AXSetVoiceVe
     voice->pb.ve = *ve;
-    AX_TRACE(16, "[R8 ax] ve voice=%d volume=%u", (int)voice->index, (unsigned)ve->currentVolume);
+    AX_TRACE(4, "[R8 ax] ve voice=%d volume=%u", (int)voice->index, (unsigned)ve->currentVolume);
 }
 
 void fn_800D4F6C(AXVPB* voice, AXPBADDR* addr) { // AXSetVoiceAddr
@@ -238,7 +238,7 @@ void fn_800D4F6C(AXVPB* voice, AXPBADDR* addr) { // AXSetVoiceAddr
         warned = 1;
         port_log("[ax] voice format 0x%02X is not mixed (played as PCM16)", addr->format);
     }
-    AX_TRACE(24, "[R8 ax] addr voice=%d fmt=%u loop=%u cur=%08x end=%08x loopAt=%08x", (int)voice->index,
+    AX_TRACE(4, "[R8 ax] addr voice=%d fmt=%u loop=%u cur=%08x end=%08x loopAt=%08x", (int)voice->index,
              (unsigned)addr->format, (unsigned)addr->loopFlag, (unsigned)Addr(addr->currentAddressHi, addr->currentAddressLo),
              (unsigned)Addr(addr->endAddressHi, addr->endAddressLo), (unsigned)Addr(addr->loopAddressHi, addr->loopAddressLo));
     int level = OSDisableInterrupts();
@@ -252,12 +252,12 @@ void fn_800D507C(AXVPB* voice, AXPBSRC* src) { // AXSetVoiceSrc
     ((PortVoice*)voice)->ratio = Addr(src->ratioHi, src->ratioLo);
     ((PortVoice*)voice)->frac = src->currentAddressFrac;
     OSRestoreInterrupts(level);
-    AX_TRACE(16, "[R8 ax] src voice=%d ratio=%u/65536", (int)voice->index, (unsigned)((PortVoice*)voice)->ratio);
+    AX_TRACE(4, "[R8 ax] src voice=%d ratio=%u/65536", (int)voice->index, (unsigned)((PortVoice*)voice)->ratio);
 }
 
 void fn_800D5114(AXVPB* voice, f32 ratio) { // AXSetVoiceSrcRatio
     ((PortVoice*)voice)->ratio = (u32)(ratio * 65536.0f);
-    AX_TRACE(16, "[R8 ax] ratio voice=%d %u/65536", (int)voice->index, (unsigned)((PortVoice*)voice)->ratio);
+    AX_TRACE(4, "[R8 ax] ratio voice=%d %u/65536", (int)voice->index, (unsigned)((PortVoice*)voice)->ratio);
 }
 
 // --- MIX (never given a channel by the game) -----------------------------------------------------

@@ -4,8 +4,11 @@
 #include <stdio.h>
 #include <string.h>
 
-#define REQUIRE(x) do {if(!(x)){fprintf(stderr,"NX draw failed at %d: %s\n",__LINE__,#x);abort();}}while(0)
-enum { CAP=4*1024*1024, SLOTS=2048 };
+#include "port/platform.h"
+void nx_log_flush(void);
+#define REQUIRE(x) do {if(!(x)){port_log("NX draw failed at %d: %s",__LINE__,#x);nx_log_flush();abort();}}while(0)
+// R12: 16 MB of per-frame data per bank (4 MB ran out in the first race frame, R11 boot.log).
+enum { CAP=16*1024*1024, SLOTS=2048 };
 typedef struct Storage {
     DkMemBlock mem;
     DkImage image;
@@ -43,12 +46,17 @@ static GfxTexture *white;
 static uint8_t *cpu;
 static DkGpuAddr gpu;
 
+static unsigned peakReported; // R12: highest per-frame use reported so far (quarters of CAP)
 static unsigned reserve(unsigned n){
     unsigned offset=(used+255)&~255u;
+    if(!(offset<=CAP && n<=CAP-offset)) port_log("[R12] frame data full: %u bytes used, %u asked, %u draws",used,n,draws);
     REQUIRE(offset<=CAP && n<=CAP-offset);
     used=offset+n;
+    unsigned q=used/(CAP/4);
+    if(q>=2 && q>peakReported){ peakReported=q; port_log("[R12] frame data above %u%% of %u MB (%u draws so far)",q*25,CAP>>20,draws); }
     return offset;
 }
+static unsigned unlitLights; // R12: one zero NxLights per frame for the draws without lighting
 static DkMemBlock memory(unsigned size){
     DkMemBlockMaker m;
     dkMemBlockMakerDefaults(&m,device,(size+4095)&~4095u);
@@ -78,7 +86,7 @@ GfxTexture *gfx_texture_create(int w,int h,int levels,int format){
     REQUIRE(t);
     t->w=w; t->h=h; t->pitch=(w*4+63)&~63u; t->levels=levels;
     if(levels>1 && (mipTextures++<4 || !(mipTextures&(mipTextures-1))))
-        fprintf(stderr,"[R11] texture %dx%d with %d levels: base level only (%u such textures, %u level uploads not stored)\n",
+        port_log("[R11] texture %dx%d with %d levels: base level only (%u such textures, %u level uploads not stored)",
                 w,h,levels,mipTextures,mipUploadsSkipped);
     t->storage=allocate_storage(t);
     return t;
@@ -122,6 +130,7 @@ void nx_record_start(DkCmdBuf cmd,unsigned bank){
     cpu=dkMemBlockGetCpuAddr(pool);
     gpu=dkMemBlockGetGpuAddr(pool);
     used=slot=0;
+    unlitLights=0;
     unsigned images=reserve(SLOTS*sizeof(DkImageDescriptor));
     unsigned samplers=reserve(SLOTS*sizeof(DkSamplerDescriptor));
     dkCmdBufBindImageDescriptorSet(cb,gpu+images,SLOTS);
@@ -186,7 +195,7 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
         while(k<16 && reasons[k] && reasons[k]!=error) k++;
         if(k<16){
             if(!reasons[k]) reasons[k]=error;
-            if(counts[k]++%600==0) fprintf(stderr,"[R11] draw not supported yet (%s): %u skipped\n",error,counts[k]);
+            if(counts[k]++%600==0) port_log("[R11] draw not supported yet (%s): %u skipped",error,counts[k]);
         }
         return;
     }
@@ -213,10 +222,17 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
     }
     dkCmdBufBindTextures(cb,DkStage_Fragment,0,handles,2);
     NxLights lights;
-    nx_lights(s,&lights);
-    unsigned u=reserve(sizeof params),lu=reserve(sizeof lights),b=reserve(nv*sizeof *verts);
+    unsigned u=reserve(sizeof params),lu,b;
     memcpy(cpu+u,&params,sizeof params);
-    memcpy(cpu+lu,&lights,sizeof lights);
+    if(s->chans[0].enable || s->chans[2].enable){
+        nx_lights(s,&lights);
+        lu=reserve(sizeof lights);
+        memcpy(cpu+lu,&lights,sizeof lights);
+    }else{
+        if(!unlitLights){ unlitLights=reserve(sizeof lights)+1; memset(cpu+unlitLights-1,0,sizeof lights); }
+        lu=unlitLights-1;
+    }
+    b=reserve(nv*sizeof *verts);
     memcpy(cpu+b,verts,nv*sizeof *verts);
     dkCmdBufBindUniformBuffer(cb,DkStage_Vertex,0,gpu+u,sizeof params);
     dkCmdBufBindUniformBuffer(cb,DkStage_Vertex,1,gpu+lu,sizeof lights);

@@ -88,6 +88,16 @@ Result __libnx_exception_handler32(u32 type, ThreadExceptionInfo32 *info, Thread
             found++;
         }
     }
+    // R12: boot.log lines still in the memory ring (platform.c) when the fault came.
+    {
+        extern u32 nx_log_unwritten(const char **first, u32 *firstLen, const char **second);
+        const char *a, *b; u32 alen, n = nx_log_unwritten(&a, &alen, &b);
+        p = text(line, "[R12] log lines not yet in boot.log:"); put(p);
+        if (crashReady && n) {
+            if (R_SUCCEEDED(fsFileWrite(&crashFile, crashOffset, a, alen, FsWriteOption_Flush))) crashOffset += alen;
+            if (n > alen && R_SUCCEEDED(fsFileWrite(&crashFile, crashOffset, b, n - alen, FsWriteOption_Flush))) crashOffset += n - alen;
+        }
+    }
     p = text(line, "[R8] end of fault report"); put(p);
     if (crashReady) fsFileClose(&crashFile);
     crashReady = false;

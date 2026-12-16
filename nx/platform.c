@@ -8,6 +8,41 @@
 #include <sys/time.h>
 #include <errno.h>
 
+// R12: boot.log through a memory ring. Every line used to be a synchronous SD write (stderr is
+// unbuffered), and a burst of lines stalled the game for tens of ms (R10/R11 [hitch] lines next
+// to the [R8 ax] traces). A low-priority thread on core 2 writes the ring out every 50 ms; a
+// fatal error writes it out at once, and crash.c copies what is still unwritten into crash.log.
+enum { LOG_RING = 1 << 18 };
+static char logRing[LOG_RING];
+static volatile u32 logHead, logTail; // bytes appended / written (free-running)
+static Mutex logAppend, logFlush;
+static Thread logThread;
+static bool logStarted;
+static void log_flush(void){
+    mutexLock(&logFlush);
+    u32 head=__atomic_load_n(&logHead,__ATOMIC_ACQUIRE), tail=logTail;
+    while(tail!=head){
+        u32 at=tail%LOG_RING, n=head-tail;
+        if(n>LOG_RING-at) n=LOG_RING-at;
+        fwrite(logRing+at,1,n,stderr);
+        tail+=n;
+    }
+    __atomic_store_n(&logTail,tail,__ATOMIC_RELEASE);
+    mutexUnlock(&logFlush);
+}
+void nx_log_flush(void){ log_flush(); }
+// What is in the ring but not yet in boot.log (crash.c, exception context: no locks).
+u32 nx_log_unwritten(const char **first,u32 *firstLen,const char **second){
+    u32 head=logHead, tail=logTail;
+    if(head-tail>LOG_RING) tail=head-LOG_RING;
+    u32 at=tail%LOG_RING, n=head-tail, a=n<LOG_RING-at?n:LOG_RING-at;
+    *first=logRing+at; *firstLen=a; *second=logRing;
+    return n;
+}
+static void log_writer(void *unused){
+    (void)unused;
+    for(;;){ svcSleepThread(50000000LL); log_flush(); }
+}
 static void message(const char *fmt,va_list args){
     char s[768];
     int n=vsnprintf(s,sizeof s,fmt,args);
@@ -15,13 +50,33 @@ static void message(const char *fmt,va_list args){
     size_t len=(size_t)n<sizeof s-1?(size_t)n:sizeof s-2;
     s[len++]='\n';
     svcOutputDebugString(s,len);
-    fwrite(s,1,len,stderr);
+    if(!logStarted){
+        // Before the writer exists (start-up): write through, as before R12.
+        mutexLock(&logAppend);
+        if(!logStarted){
+            logStarted=true;
+            if(R_FAILED(threadCreate(&logThread,log_writer,NULL,NULL,0x4000,0x3F,2)) ||
+               R_FAILED(threadStart(&logThread))) logStarted=false;
+        }
+        mutexUnlock(&logAppend);
+        if(!logStarted){ fwrite(s,1,len,stderr); return; }
+    }
+    mutexLock(&logAppend);
+    if(logHead+len-__atomic_load_n(&logTail,__ATOMIC_ACQUIRE)>LOG_RING){
+        mutexUnlock(&logAppend);
+        log_flush(); // the writer is behind: make room (rare)
+        mutexLock(&logAppend);
+    }
+    for(size_t i=0;i<len;i++) logRing[(logHead+i)%LOG_RING]=s[i];
+    __atomic_store_n(&logHead,logHead+(u32)len,__ATOMIC_RELEASE);
+    mutexUnlock(&logAppend);
 }
 void port_log(const char *fmt,...){
     va_list a; va_start(a,fmt); message(fmt,a); va_end(a);
 }
 void port_fatal(const char *fmt,...){
     va_list a; va_start(a,fmt); message(fmt,a); va_end(a);
+    log_flush();
     abort();
 }
 static void check(Result rc,const char *op){
