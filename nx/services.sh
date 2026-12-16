@@ -8,7 +8,7 @@ mkdir -p "$out"
 flags=(-march=armv8-a+crc+crypto -mtune=cortex-a57 -mfloat-abi=softfp -mfpu=neon-fp-armv8 -mtp=soft -fPIC -ftls-model=local-exec -O2 -g1 -fsigned-char -fno-strict-aliasing -Iport/include -Iinclude -DPORT=1)
 objects=()
 failed=0
-for src in port/src/sdk/{os,ar,ax,card,dvd,hvqm4,msl,pad,vi}.c port/src/sdk/{pure3d_weak,radcore_invoke}.cpp port/src/host/{world.c,rtti.cpp} nx/platform.c nx/io.c nx/movie.c nx/entry.c nx/runtime.c nx/destructors.cpp nx/save_views.cpp nx/statics.cpp nx/ft_native.c nx/png_native.c "$@"; do
+for src in port/src/sdk/{os,ar,ax,card,dvd,hvqm4,msl,pad,vi}.c port/src/sdk/{pure3d_weak,radcore_invoke}.cpp port/src/host/{world.c,rtti.cpp} nx/platform.c nx/io.c nx/movie.c nx/entry.c nx/crash.c nx/runtime.c nx/destructors.cpp nx/save_views.cpp nx/statics.cpp nx/ft_native.c nx/png_native.c "$@"; do
     obj="$out/${src##*/}.o"
     cc=(arm-none-eabi-gcc -std=gnu11)
     case "$src" in
