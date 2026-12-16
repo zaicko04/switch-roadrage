@@ -40,6 +40,7 @@ static DkQueue upQueue;
 static DkCmdBuf upCmd;
 typedef struct Pending { DkMemBlock mem; DkFence fence; struct Pending *next; } Pending;
 static Pending *pending;
+static unsigned pendingCount; // R16: staging blocks whose copies may still be running
 static unsigned tiledTextures,tiledCopies;
 static int tiled_on(void){
     static int on=-1;
@@ -53,7 +54,7 @@ static void reap(bool all){
     while(*pp){
         Pending *p=*pp;
         if(dkFenceWait(&p->fence,all?-1:0)==DkResult_Success){
-            dkMemBlockDestroy(p->mem); *pp=p->next; free(p);
+            dkMemBlockDestroy(p->mem); *pp=p->next; free(p); pendingCount--;
         }else pp=&p->next;
     }
 }
@@ -141,6 +142,10 @@ static void upload_tiled(GfxTexture *t,int level,int y,int rows,const void *pixe
     if(lh<1) lh=1;
     REQUIRE(y>=0 && rows>0 && rows<=lh-y && (y==0 || (level==t->stLevel && y==t->stRows && t->staging)));
     if(!y){
+        // R16: free the staging blocks of finished copies now, not only at the next frame: a
+        // location load uploads hundreds of mipmapped textures within a few frames. Past 256
+        // outstanding blocks, wait for the GPU (each block is a kernel memory mapping).
+        reap(pendingCount>=256);
         if(t->staging){ dkMemBlockDestroy(t->staging); t->staging=NULL; } // an unfinished level
         if(t->storage->refs>1){
             // still read by a frame in flight: new storage (the game re-uploads every dirty level)
@@ -172,7 +177,7 @@ static void upload_tiled(GfxTexture *t,int level,int y,int rows,const void *pixe
     p->mem=t->staging; t->staging=NULL;
     dkQueueSignalFence(upQueue,&p->fence,true);
     dkCmdBufClear(upCmd);
-    p->next=pending; pending=p;
+    p->next=pending; pending=p; pendingCount++;
     tiledCopies++;
     if(!level) t->rows=t->h;
 }
@@ -191,8 +196,11 @@ void gfx_texture_upload_rows(GfxTexture *t,int level,int y,int rows,const void *
     t->rows=y+rows;
 }
 void gfx_texture_upload(GfxTexture *t,int level,const void *pixels){
-    REQUIRE(t);
-    gfx_texture_upload_rows(t,level,0,t->h,pixels);
+    REQUIRE(t && level>=0);
+    // R16: a whole level is that level's rows (R14 passed the base height for every level, which
+    // the tiled upload rejected: R15 boot.log, "NX draw failed at 142" on the first race texture).
+    int lh=t->h>>level;
+    gfx_texture_upload_rows(t,level,0,lh<1?1:lh,pixels);
 }
 void gfx_texture_destroy(GfxTexture *t){
     if(t){ if(t->staging) dkMemBlockDestroy(t->staging); drop(t->storage); free(t); }
