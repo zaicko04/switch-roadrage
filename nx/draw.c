@@ -4,9 +4,17 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "port/platform.h"
-void nx_log_flush(void);
-#define REQUIRE(x) do {if(!(x)){port_log("NX draw failed at %d: %s",__LINE__,#x);nx_log_flush();abort();}}while(0)
+#include <stdarg.h>
+// R12: the game's log (nx/platform.c) when linked in; the triangle and checker tests link this
+// file without it and keep writing to stderr directly.
+void port_log(const char *fmt,...) __attribute__((weak));
+void nx_log_flush(void) __attribute__((weak));
+static void dlog(const char *fmt,...){
+    char line[256];
+    va_list a; va_start(a,fmt); vsnprintf(line,sizeof line,fmt,a); va_end(a);
+    if(port_log) port_log("%s",line); else fprintf(stderr,"%s\n",line);
+}
+#define REQUIRE(x) do {if(!(x)){dlog("NX draw failed at %d: %s",__LINE__,#x);if(nx_log_flush)nx_log_flush();abort();}}while(0)
 // R12: 16 MB of per-frame data per bank (4 MB ran out in the first race frame, R11 boot.log).
 enum { CAP=16*1024*1024, SLOTS=2048 };
 typedef struct Storage {
@@ -49,11 +57,11 @@ static DkGpuAddr gpu;
 static unsigned peakReported; // R12: highest per-frame use reported so far (quarters of CAP)
 static unsigned reserve(unsigned n){
     unsigned offset=(used+255)&~255u;
-    if(!(offset<=CAP && n<=CAP-offset)) port_log("[R12] frame data full: %u bytes used, %u asked, %u draws",used,n,draws);
+    if(!(offset<=CAP && n<=CAP-offset)) dlog("[R12] frame data full: %u bytes used, %u asked, %u draws",used,n,draws);
     REQUIRE(offset<=CAP && n<=CAP-offset);
     used=offset+n;
     unsigned q=used/(CAP/4);
-    if(q>=2 && q>peakReported){ peakReported=q; port_log("[R12] frame data above %u%% of %u MB (%u draws so far)",q*25,CAP>>20,draws); }
+    if(q>=2 && q>peakReported){ peakReported=q; dlog("[R12] frame data above %u%% of %u MB (%u draws so far)",q*25,CAP>>20,draws); }
     return offset;
 }
 static unsigned unlitLights; // R12: one zero NxLights per frame for the draws without lighting
@@ -86,7 +94,7 @@ GfxTexture *gfx_texture_create(int w,int h,int levels,int format){
     REQUIRE(t);
     t->w=w; t->h=h; t->pitch=(w*4+63)&~63u; t->levels=levels;
     if(levels>1 && (mipTextures++<4 || !(mipTextures&(mipTextures-1))))
-        port_log("[R11] texture %dx%d with %d levels: base level only (%u such textures, %u level uploads not stored)",
+        dlog("[R11] texture %dx%d with %d levels: base level only (%u such textures, %u level uploads not stored)",
                 w,h,levels,mipTextures,mipUploadsSkipped);
     t->storage=allocate_storage(t);
     return t;
@@ -195,7 +203,7 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
         while(k<16 && reasons[k] && reasons[k]!=error) k++;
         if(k<16){
             if(!reasons[k]) reasons[k]=error;
-            if(counts[k]++%600==0) port_log("[R11] draw not supported yet (%s): %u skipped",error,counts[k]);
+            if(counts[k]++%600==0) dlog("[R11] draw not supported yet (%s): %u skipped",error,counts[k]);
         }
         return;
     }
