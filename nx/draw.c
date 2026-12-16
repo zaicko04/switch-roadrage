@@ -15,7 +15,13 @@ struct GfxTexture {
     Storage *storage;
     unsigned pitch;
     int w,h,rows;
+    int levels; // R11: the levels the game asked for; only level 0 is stored and sampled
 };
+// R11: mipmapped textures (the race locations) are drawn from their base level, as the Vita
+// backend does for textures that are not a power of two. deko3d's pitch-linear images take one
+// level; full mip chains need block-linear images filled by GPU copies (next step). Counted and
+// logged, never dropped silently.
+static unsigned mipTextures,mipUploadsSkipped;
 static DkDevice device;
 static DkCmdBuf cb;
 static DkMemBlock pool,banks[2];
@@ -67,15 +73,20 @@ static Storage *allocate_storage(GfxTexture *t){
     return p;
 }
 GfxTexture *gfx_texture_create(int w,int h,int levels,int format){
-    REQUIRE(device && levels==1 && format==GFX_FORMAT_RGBA8 && w>0 && h>0 && w<=4096 && h<=4096);
+    REQUIRE(device && levels>=1 && levels<=13 && format==GFX_FORMAT_RGBA8 && w>0 && h>0 && w<=4096 && h<=4096);
     GfxTexture *t=calloc(1,sizeof *t);
     REQUIRE(t);
-    t->w=w; t->h=h; t->pitch=(w*4+63)&~63u;
+    t->w=w; t->h=h; t->pitch=(w*4+63)&~63u; t->levels=levels;
+    if(levels>1 && (mipTextures++<4 || !(mipTextures&(mipTextures-1))))
+        fprintf(stderr,"[R11] texture %dx%d with %d levels: base level only (%u such textures, %u level uploads not stored)\n",
+                w,h,levels,mipTextures,mipUploadsSkipped);
     t->storage=allocate_storage(t);
     return t;
 }
 void gfx_texture_upload_rows(GfxTexture *t,int level,int y,int rows,const void *pixels){
-    REQUIRE(t && pixels && !level && y>=0 && rows>0 && rows<=t->h-y && (y==0 || y==t->rows));
+    REQUIRE(t && pixels && level>=0 && level<t->levels);
+    if(level){mipUploadsSkipped++; return;} // R11: see mipTextures
+    REQUIRE(y>=0 && rows>0 && rows<=t->h-y && (y==0 || y==t->rows));
     if(!y && t->storage->refs>1){
         Storage *old=t->storage;
         t->storage=allocate_storage(t);
@@ -167,7 +178,18 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
     for(int i=0;i<ni;i++) REQUIRE(idx[i]<nv);
     NxParams params;
     const char *error=nx_params(s,&params);
-    if(error){fprintf(stderr,"NX draw: %s\n",error);abort();}
+    if(error){
+        // R11: a GX state this backend does not draw yet: the draw is left out and reported (the
+        // first time per reason, then every 600th), so one run lists every missing feature.
+        static const char *reasons[16]; static unsigned counts[16];
+        int k=0;
+        while(k<16 && reasons[k] && reasons[k]!=error) k++;
+        if(k<16){
+            if(!reasons[k]) reasons[k]=error;
+            if(counts[k]++%600==0) fprintf(stderr,"[R11] draw not supported yet (%s): %u skipped\n",error,counts[k]);
+        }
+        return;
+    }
     NxOutput output;
     REQUIRE(nx_output(s,&output)==NX_OK);
     nx_bind_output(cb,&output);
