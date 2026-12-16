@@ -21,7 +21,6 @@ const char *nx_params(const GfxState *s,NxParams *p){
     for(int i=0;i<k->numStages;i++){
         const GfxTevStage *t=k->stages+i;
         if(t->channel!=255 && t->channel!=4) return "raster selector";
-        if(t->channel==4 && (s->chans[0].enable || s->chans[2].enable)) return "lighting unsupported";
         if(t->texMap!=255 && (t->texMap>1 || t->texCoord>=k->numTexGens ||
             !s->textures[t->texMap])) return "texture binding";
         if(t->colorScale>3 || t->alphaScale>3) return "TEV scale";
@@ -40,4 +39,30 @@ const char *nx_params(const GfxState *s,NxParams *p){
     for(int j=0;j<4;j++) q[29][j]=s->chans[j==3?2:0].mat[j]/255.f;
     q[30][0]=s->chans[0].matSrc; q[30][1]=s->chans[2].matSrc;
     return NULL;
+}
+
+// R10: the COLOR0 / ALPHA0 lighting inputs (the Vita backend's Lit(), port/src/vita/gfx_gxm.c).
+void nx_lights(const GfxState *s,NxLights *L){
+    memset(L,0,sizeof *L);
+    unsigned used=0;
+    for(int c=0;c<2;c++){
+        const GfxChannel *ch=&s->chans[c?2:0];
+        L->l[c][0]=ch->enable?1:0;
+        L->l[c][1]=ch->ambSrc?1:0;
+        L->l[c][2]=ch->matSrc?1:0;
+        L->l[c][3]=ch->attnFn>2?2:ch->attnFn;
+        for(int i=0;i<8;i++) L->l[2+2*c+(i>>2)][i&3]=(ch->lightMask>>i)&1;
+        for(int j=0;j<4;j++){
+            L->l[6+c][j]=ch->amb[j]/255.f;
+            L->l[8+c][j]=ch->mat[j]/255.f;
+        }
+        if(ch->enable) used|=ch->lightMask;
+    }
+    for(int i=0;i<8;i++){
+        if(!(used>>i&1)) continue; // lights no mask selects stay zero (their slots may be stale)
+        const GfxLight *g=&s->lights[i];
+        float (*o)[4]=L->l+10+5*i;
+        for(int j=0;j<3;j++){o[0][j]=g->pos[j]; o[1][j]=g->dir[j]; o[2][j]=g->a[j]; o[3][j]=g->k[j];}
+        for(int j=0;j<4;j++) o[4][j]=g->colour[j]/255.f;
+    }
 }

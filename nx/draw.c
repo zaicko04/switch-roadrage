@@ -120,9 +120,10 @@ void nx_record_start(DkCmdBuf cmd,unsigned bank){
         {.offset=offsetof(GfxVertex,pos),.size=DkVtxAttribSize_3x32,.type=DkVtxAttribType_Float},
         {.offset=offsetof(GfxVertex,colour),.size=DkVtxAttribSize_4x8,.type=DkVtxAttribType_Unorm},
         {.offset=offsetof(GfxVertex,uv),.size=DkVtxAttribSize_2x32,.type=DkVtxAttribType_Float},
-        {.offset=offsetof(GfxVertex,uv)+8,.size=DkVtxAttribSize_2x32,.type=DkVtxAttribType_Float}};
+        {.offset=offsetof(GfxVertex,uv)+8,.size=DkVtxAttribSize_2x32,.type=DkVtxAttribType_Float},
+        {.offset=offsetof(GfxVertex,nrm),.size=DkVtxAttribSize_3x32,.type=DkVtxAttribType_Float}}; // R10
     dkCmdBufBindVtxBufferState(cb,&buffer,1);
-    dkCmdBufBindVtxAttribState(cb,a,4);
+    dkCmdBufBindVtxAttribState(cb,a,5);
 }
 // The caller must have waited for queue completion before releasing a recording.
 void nx_record_release(void){
@@ -189,10 +190,14 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
         handles[i]=active?texture(s->textures[i],s->wrapS[i],s->wrapT[i],s->linear[i]):texture(white,0,0,false);
     }
     dkCmdBufBindTextures(cb,DkStage_Fragment,0,handles,2);
-    unsigned u=reserve(sizeof params),b=reserve(nv*sizeof *verts);
+    NxLights lights;
+    nx_lights(s,&lights);
+    unsigned u=reserve(sizeof params),lu=reserve(sizeof lights),b=reserve(nv*sizeof *verts);
     memcpy(cpu+u,&params,sizeof params);
+    memcpy(cpu+lu,&lights,sizeof lights);
     memcpy(cpu+b,verts,nv*sizeof *verts);
     dkCmdBufBindUniformBuffer(cb,DkStage_Vertex,0,gpu+u,sizeof params);
+    dkCmdBufBindUniformBuffer(cb,DkStage_Vertex,1,gpu+lu,sizeof lights);
     dkCmdBufBindUniformBuffer(cb,DkStage_Fragment,0,gpu+u,sizeof params);
     dkCmdBufBindVtxBuffer(cb,0,gpu+b,nv*sizeof *verts);
     static const DkPrimitive primitives[]={DkPrimitive_Triangles,DkPrimitive_Lines,DkPrimitive_Points};

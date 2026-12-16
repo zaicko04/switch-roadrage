@@ -28,6 +28,25 @@ int main(void){
     assert(nx_params(&s,&p));
     s.tev.fog=0;
     s.chans[0].enable=1;
-    assert(nx_params(&s,&p));
-    puts("OK host: TEV parameters, alpha, UV, rejection of unsupported states");
+    assert(!nx_params(&s,&p)); // R10: COLOR0 lighting is drawn
+    {   // R10: lighting inputs
+        NxLights L;
+        s.chans[0]=(GfxChannel){.enable=1,.ambSrc=0,.matSrc=1,.attnFn=1,.lightMask=0x21,.amb={51,102,153,255},.mat={255,0,0,128}};
+        s.chans[2]=(GfxChannel){.enable=0,.lightMask=0x2};
+        s.lights[0]=(GfxLight){.pos={1,2,3},.dir={0,0,-1},.a={1,0,0},.k={1,0,0},.colour={255,128,0,255}};
+        s.lights[5]=(GfxLight){.pos={4,5,6},.colour={0,0,255,255}};
+        s.lights[1]=(GfxLight){.pos={9,9,9},.colour={9,9,9,9}}; // only ALPHA0 (disabled) selects it
+        nx_lights(&s,&L);
+        assert(sizeof L==NX_LIGHT_VEC4*16 && sizeof L<=0x10000);
+        assert(L.l[0][0]==1 && L.l[0][1]==0 && L.l[0][2]==1 && L.l[0][3]==1);
+        assert(L.l[2][0]==1 && L.l[2][1]==0 && L.l[3][1]==1 && L.l[4][1]==1);
+        assert(L.l[6][0]==51/255.f && L.l[8][3]==128/255.f);
+        assert(L.l[10][2]==3 && L.l[11][2]==-1 && L.l[14][1]==128/255.f);
+        assert(L.l[10+25][0]==4 && L.l[14+25][2]==1);
+        assert(L.l[15][0]==0 && L.l[19][0]==0); // light 1: only a disabled channel uses it
+        s.tev.numChans=2;
+        assert(nx_params(&s,&p)); // COLOR1 still refused explicitly
+        s.tev.numChans=1;
+    }
+    puts("OK host: TEV parameters, alpha, UV, COLOR0/ALPHA0 lighting inputs, rejection of unsupported states");
 }
