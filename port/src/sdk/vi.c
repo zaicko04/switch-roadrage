@@ -71,7 +71,15 @@ int port_movie_frame(const void* yuv, int width, int height) {
 }
 
 void fn_800DA924(void* fb) { s_nextFrameBuffer = fb; } // VISetNextFrameBuffer
-void fn_800DA990(GXBool black) { s_black = black; }    // VISetBlack
+// Renderers that keep textures for movie frames free them here; the default does nothing.
+__attribute__((weak)) void gfx_movie_idle(void) {}
+
+void fn_800DA990(GXBool black) { // VISetBlack
+    if (black && !s_black) {
+        gfx_movie_idle(); // the movie player is done with VI: its frame textures can go
+    }
+    s_black = black;
+}
 
 // --- PORT_FMVTIME ------------------------------------------------------------------------------
 static int s_fmvOn = -1;

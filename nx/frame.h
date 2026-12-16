@@ -8,3 +8,6 @@ void nx_clear_target(int color,int depth,const uint8_t rgba[4],float z,const uns
 void nx_begin_target(void);
 int nx_target_open(void);
 float nx_frame_extent(void);
+// Frees the movie texture ring (movie.c). Safe while a recording still uses a texture:
+// destroy drops a reference and the storage is freed when that bank retires.
+void nx_movie_release(void);

@@ -56,14 +56,18 @@ const char *port_prompt_text(const char *text){
 
 static PortAudioFill mixer;
 static void *userdata;
-static AudioOutBuffer buffers[3];
-static _Alignas(4096) int16_t pcm[3][2048];
-static void *output(void *arg){
+// 4 blocks of 10 ms queued (was 3): 40 ms of margin before audout starves.
+enum { AUDIO_BLOCKS=4, AUDIO_PRIO=0x2B, AUDIO_CORE=2 };
+static AudioOutBuffer buffers[AUDIO_BLOCKS];
+static _Alignas(4096) int16_t pcm[AUDIO_BLOCKS][2048];
+static Thread audioThread;
+static void output(void *arg){
+    (void)arg;
     int16_t src[640];
     unsigned batches=0,peak=0,heard=0;
     AudioOutBuffer *b;
     for(unsigned i=0;;){
-        if(i<3)b=&buffers[i++];
+        if(i<AUDIO_BLOCKS)b=&buffers[i++];
         else {
             u32 count=0;
             Result rc=audoutWaitPlayFinish(&b,&count,UINT64_MAX);
@@ -80,7 +84,6 @@ static void *output(void *arg){
         if(peak)heard=1;
         if(batches%200==0)peak=0;
     }
-    return NULL;
 }
 int port_audio_open(int rate,PortAudioFill fill,void *user){
     if(rate!=32000||!fill||mixer)port_fatal("unsupported AX stream: %d",rate);
@@ -88,13 +91,18 @@ int port_audio_open(int rate,PortAudioFill fill,void *user){
     if(R_FAILED(rc)){port_log("audout init: %x",rc);return 0;}
     if(audoutGetSampleRate()!=48000||audoutGetChannelCount()!=2||audoutGetPcmFormat()!=PcmFormat_Int16)
         port_fatal("unsupported output format");
-    for(unsigned i=0;i<3;i++){
+    for(unsigned i=0;i<AUDIO_BLOCKS;i++){
         buffers[i].buffer=pcm[i];buffers[i].buffer_size=sizeof pcm[i];buffers[i].data_size=480*4;
     }
     rc=audoutStartAudioOut();
     if(R_FAILED(rc)){port_log("audio start: %x",rc);audoutExit();return 0;}
     port_log("[R7] audout started stereo 48000");
     mixer=fill;userdata=user;
-    if(!port_thread_create(output,NULL,65536,"audio")){port_log("[R7] audio thread failed");return 0;}
+    // Own thread on core 2, one step above the game (44): HVQM4 decoding keeps core 0 busy and the
+    // split worker uses core 1, so the mixer must not share either of them.
+    rc=threadCreate(&audioThread,output,NULL,NULL,65536,AUDIO_PRIO,AUDIO_CORE);
+    if(R_SUCCEEDED(rc))rc=threadStart(&audioThread);
+    if(R_FAILED(rc)){port_log("[R8] audio thread: %x",rc);mixer=NULL;audoutStopAudioOut();audoutExit();return 0;}
+    port_log("[R8] audio thread core=%d prio=0x%x blocks=%d",AUDIO_CORE,AUDIO_PRIO,AUDIO_BLOCKS);
     return 1;
 }

@@ -240,6 +240,9 @@ void nx_graphics_exit(void)
         dkCmdBufDestroy(dynamicCmd[i]);
         dkMemBlockDestroy(dynamicMem[i]);
     }
+    // Before the banks go: the ring's textures are still bound there. Weak, because the
+    // triangle and checker tests link this file without movie.c.
+    {extern void nx_movie_release(void) __attribute__((weak)); if(nx_movie_release)nx_movie_release();}
     nx_record_release();
     dkMemBlockDestroy(depthMemory);
 #endif

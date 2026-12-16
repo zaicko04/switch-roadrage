@@ -4,13 +4,49 @@
 #include <stdint.h>
 
 static uint8_t sat(int n){return n<0?0:n>255?255:n;}
-static void pixel(uint8_t *out,int y,int u,int v){
-    int c=(y-16)*298;
+// BT.601 video range. The chroma terms depend only on U and V, which a pair of horizontal pixels
+// shares, so they are computed once per pair. Bit-exact with the per-pixel formula
+// (c+409*v+128)>>8, (c-100*u-208*v+128)>>8, (c+516*u+128)>>8.
+static void pair(uint8_t *out,int y0,int y1,int u,int v){
     u-=128; v-=128;
-    out[0]=sat((c+409*v+128)>>8);
-    out[1]=sat((c-100*u-208*v+128)>>8);
-    out[2]=sat((c+516*u+128)>>8);
-    out[3]=255;
+    int rv=409*v+128, guv=-100*u-208*v+128, bu=516*u+128;
+    int c=(y0-16)*298;
+    out[0]=sat((c+rv)>>8); out[1]=sat((c+guv)>>8); out[2]=sat((c+bu)>>8); out[3]=255;
+    c=(y1-16)*298;
+    out[4]=sat((c+rv)>>8); out[5]=sat((c+guv)>>8); out[6]=sat((c+bu)>>8); out[7]=255;
+}
+// Persistent movie textures. gfx_texture_create allocates GPU memory, so doing it (and destroying it)
+// on every frame costs a memory-block allocation per displayed frame. A small ring is reused instead:
+// gfx_texture_upload_rows from row 0 already takes fresh storage when the previous use is still
+// referenced by a recording, so reuse is safe even if the ring is too short. Rows must be uploaded
+// in order (y==0 or y==rows already written), which the banded upload below respects.
+enum { MOVIE_RING=3, MOVIE_BAND=16 };
+static GfxTexture *ring[MOVIE_RING];
+static uint8_t *band;
+static int ring_w,ring_h,ring_next;
+void nx_movie_release(void){
+    for(int i=0;i<MOVIE_RING;i++){
+        if(ring[i])gfx_texture_destroy(ring[i]);
+        ring[i]=NULL;
+    }
+    free(band);band=NULL;
+    ring_w=ring_h=ring_next=0;
+}
+void gfx_movie_idle(void){nx_movie_release();}
+static GfxTexture *movie_texture(int w,int h){
+    if(ring_w!=w||ring_h!=h)nx_movie_release();
+    if(!band){
+        band=malloc((size_t)w*4*MOVIE_BAND);
+        if(!band)port_fatal("movie band allocation");
+    }
+    GfxTexture **slot=&ring[ring_next];
+    ring_next=(ring_next+1)%MOVIE_RING;
+    if(!*slot){
+        *slot=gfx_texture_create(w,h,1,GFX_FORMAT_RGBA8);
+        if(!*slot)port_fatal("movie texture allocation");
+    }
+    ring_w=w;ring_h=h;
+    return *slot;
 }
 static void present(const uint8_t *planar,const uint32_t *xfb,int w,int h,int pitch){
     // PDDI opens the next target immediately after SwapBuffers. Use it
@@ -26,25 +62,27 @@ static void present(const uint8_t *planar,const uint32_t *xfb,int w,int h,int pi
         const uint8_t black[]={0,0,0,255};
         gfx_clear(1,1,black,1.f);
     }else gfx_begin_frame();
-    GfxTexture *tex=gfx_texture_create(w,h,1,GFX_FORMAT_RGBA8);
-    uint8_t *row=malloc((size_t)w*4);
-    if(!row||!tex)port_fatal("movie texture allocation");
-    for(int y=0;y<h;y++){
-        for(int x=0;x<w;x+=2){
-            int l,r,u,v;
-            if(planar){
-                int off=w*h+(y/2)*(w/2)+x/2;
-                l=planar[y*w+x];r=planar[y*w+x+1];
-                u=planar[off];v=planar[off+w*h/4];
-            }else{
-                uint32_t word=xfb[y*pitch+x/2];
-                l=word>>24;r=(word>>8)&255;u=(word>>16)&255;v=word&255;
+    GfxTexture *tex=movie_texture(w,h);
+    for(int y0=0;y0<h;y0+=MOVIE_BAND){
+        int rows=h-y0<MOVIE_BAND?h-y0:MOVIE_BAND;
+        for(int r=0;r<rows;r++){
+            int y=y0+r;
+            uint8_t *row=band+(size_t)r*w*4;
+            for(int x=0;x<w;x+=2){
+                int l,rr,u,v;
+                if(planar){
+                    int off=w*h+(y/2)*(w/2)+x/2;
+                    l=planar[y*w+x];rr=planar[y*w+x+1];
+                    u=planar[off];v=planar[off+w*h/4];
+                }else{
+                    uint32_t word=xfb[y*pitch+x/2];
+                    l=word>>24;rr=(word>>8)&255;u=(word>>16)&255;v=word&255;
+                }
+                pair(row+4*x,l,rr,u,v);
             }
-            pixel(row+4*x,l,u,v);pixel(row+4*x+4,r,u,v);
         }
-        gfx_texture_upload_rows(tex,0,y,1,row);
+        gfx_texture_upload_rows(tex,0,y0,rows,band);
     }
-    free(row);
     GfxState s={.viewport={0,0,640,528},.scissor={0,0,640,528},.linear={1},
         .stencilFunc=7,.colourWrite=1,.alphaWrite=1,.textures={tex}};
     s.modelview[0]=s.modelview[5]=s.modelview[10]=1;
@@ -58,7 +96,6 @@ static void present(const uint8_t *planar,const uint32_t *xfb,int w,int h,int pi
     const uint16_t idx[]={0,1,2,2,3,0};
     gfx_draw(&s,GFX_PRIM_TRIANGLES,v,4,idx,6);
     gfx_present();
-    gfx_texture_destroy(tex);
     if(resume){
         gfx_begin_frame();
         gfx_set_frame_extent(previous);
