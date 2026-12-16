@@ -1019,7 +1019,14 @@ public:
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
+#ifdef PORT
+    // tCamera::WorldSphereVisible(const rmt::Vector&, float), as in game/Lane.cpp: PowerPC passes
+    // the float and the pointer in different register files, ARM softfp passes both in core
+    // registers in declaration order (R12 crash.log: the radius 10.0 read as the centre pointer)
+    virtual bool Test(const float* sphere, float radius); // +0x48
+#else
     virtual bool Test(float radius, const float* sphere); // +0x48
+#endif
 };
 // end TODO(header)
 
@@ -1027,7 +1034,11 @@ public:
 bool fn_8005B904(cScaledVolume* volume, const float* sphere, float scale) {
     float old = volume->GetScale();
     volume->SetScale(scale);
+#ifdef PORT
+    if (volume->Test(sphere, sphere[3])) {
+#else
     if (volume->Test(sphere[3], sphere)) {
+#endif
         volume->SetScale(old);
         return true;
     }
