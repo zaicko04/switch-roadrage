@@ -1,5 +1,6 @@
 #include "port/platform.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 extern int RoadRageMain(int,char **) __asm__("_Z12RoadRageMainiPPc");
@@ -12,7 +13,7 @@ static void check_keywords(void){
     KEY(802A9AE4,"{"); KEY(802A9AE8,"}");
     KEY(802A9AEC,"("); KEY(802A9AF0,")");
 #undef KEY
-    port_log("R13 radScript: 8 keywords verified");
+    port_log("R14 radScript: 8 keywords verified");
 }
 int main(int argc,char **argv){
     port_save_dir();
@@ -24,7 +25,26 @@ int main(int argc,char **argv){
     }
     setvbuf(stderr,NULL,_IONBF,0);
     { extern void nx_crash_init(void); nx_crash_init(); } // R8: crash.log on a fault
-    port_log("RoadRage-NX R13 ARM32 entered main");
+    // R14: sd:/switch/RoadRage-NX/env.txt, KEY=VALUE per line ('#' comments): the port's PORT_*
+    // options (the Vita reads the same file format from ux0:data/roadrage/env.txt).
+    {
+        FILE *env=fopen("sdmc:/switch/RoadRage-NX/env.txt","r");
+        char line[256];
+        while(env && fgets(line,sizeof line,env)){
+            char *p=line; while(*p==' '||*p=='\t') p++;
+            if(*p=='#'||!*p||*p=='\n'||*p=='\r') continue;
+            char *eq=strchr(p,'=');
+            if(!eq) continue;
+            *eq=0;
+            char *v=eq+1, *e=v+strlen(v);
+            while(e>v && (e[-1]=='\n'||e[-1]=='\r'||e[-1]==' ')) *--e=0;
+            char *k=eq; while(k>p && k[-1]==' ') *--k=0;
+            setenv(p,v,1);
+            fprintf(stderr,"[R14] env %s=%s\n",p,v);
+        }
+        if(env) fclose(env);
+    }
+    port_log("RoadRage-NX R14 ARM32 entered main");
     char path[512];
     snprintf(path,sizeof path,"%s/always.rcf",port_data_dir());
     FILE *file=fopen(path,"rb");

@@ -1,5 +1,6 @@
 #include <switch.h>
 #include <string.h>
+#include <stdlib.h>
 #include "../port/src/host/host.h"
 #include "media.h"
 
@@ -45,12 +46,32 @@ void port_pad_rumble(int chan,int on){
     if(R_SUCCEEDED(rc))rc=hidSendVibrationValues(h,v,2);
     if(R_FAILED(rc))port_log("vibration %d: %x",chan,rc);
 }
+// R14: Switch wording for the game's GameCube controller text, every PAL language (the same
+// strings port/src/sdk/prompts.c lists for the Vita; Italian uses the English ones).
+// PORT_GC_PROMPTS=1 keeps the originals.
+static const struct { const char *gc, *nx; } prompt_text[]={
+    {"+Control Pad or Control Stick","+Control Pad or Left Stick"},
+    {"or C Stick Up","or Right Stick Up"},
+    {"or C Stick Down","or Right Stick Down"},
+    {"START / PAUSE","+ / PAUSE"},
+    {"Manette + ou stick directionnel","Croix directionnelle ou stick gauche"},
+    {"ou Stick C vers le haut","ou stick droit vers le haut"},
+    {"ou Stick C vers le bas","ou stick droit vers le bas"},
+    {"Digitales Steuerkreuz oder Control Stick","Steuerkreuz oder linker Stick"},
+    {"oder C-Stick oben","oder rechter Stick oben"},
+    {"oder C-Stick unten","oder rechter Stick unten"},
+    {"START/PAUSE","+/PAUSE"},
+    {"+Panel de Control o Stick de Control","Botones de dirección o stick izquierdo"},
+    {"o Stick de Control Arriba","o stick derecho arriba"},
+    {"o Stick de Control Abajo","o stick derecho abajo"},
+};
 const char *port_prompt_text(const char *text){
     if(!text)return NULL;
-    if(!strcmp(text,"START / PAUSE"))return "+";
-    if(!strcmp(text,"+Control Pad or Control Stick"))return "D-pad or left stick";
-    if(!strcmp(text,"or C Stick Up"))return "or right stick up";
-    if(!strcmp(text,"or C Stick Down"))return "or right stick down";
+    static int keep=-1;
+    if(keep<0){ const char *e=getenv("PORT_GC_PROMPTS"); keep=e&&e[0]=='1'; }
+    if(keep)return text;
+    for(unsigned i=0;i<sizeof prompt_text/sizeof prompt_text[0];i++)
+        if(!strcmp(text,prompt_text[i].gc))return prompt_text[i].nx;
     return text;
 }
 

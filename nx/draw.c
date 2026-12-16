@@ -21,13 +21,42 @@ typedef struct Storage {
     DkMemBlock mem;
     DkImage image;
     unsigned refs;
+    unsigned tiled; // R14: block-linear with the full mip chain (filled by GPU copies)
 } Storage;
 struct GfxTexture {
     Storage *storage;
     unsigned pitch;
     int w,h,rows;
-    int levels; // R11: the levels the game asked for; only level 0 is stored and sampled
+    int levels; // R11: the levels the game asked for
+    // R14: a tiled texture's level being uploaded: its rows go to a staging block, copied into
+    // the image by the GPU once the level is complete.
+    int tiled, stLevel, stRows;
+    DkMemBlock staging;
 };
+// R14: mipmapped textures are block-linear images with every level (PORT_TILED=0: R11 behaviour,
+// pitch-linear base level only). Pitch-linear images take one level on this GPU and are slow to
+// sample; GameCube textures with mips are what the race locations use.
+static DkQueue upQueue;
+static DkCmdBuf upCmd;
+typedef struct Pending { DkMemBlock mem; DkFence fence; struct Pending *next; } Pending;
+static Pending *pending;
+static unsigned tiledTextures,tiledCopies;
+static int tiled_on(void){
+    static int on=-1;
+    if(on<0){ const char *e=getenv("PORT_TILED"); on=!(e&&e[0]=='0'); }
+    return on;
+}
+void nx_record_set_queue(DkQueue q){ upQueue=q; }
+// Staging blocks whose copies the GPU has finished.
+static void reap(bool all){
+    Pending **pp=&pending;
+    while(*pp){
+        Pending *p=*pp;
+        if(dkFenceWait(&p->fence,all?-1:0)==DkResult_Success){
+            dkMemBlockDestroy(p->mem); *pp=p->next; free(p);
+        }else pp=&p->next;
+    }
+}
 // R11: mipmapped textures (the race locations) are drawn from their base level, as the Vita
 // backend does for textures that are not a power of two. deko3d's pitch-linear images take one
 // level; full mip chains need block-linear images filled by GPU copies (next step). Counted and
@@ -76,12 +105,13 @@ static Storage *allocate_storage(GfxTexture *t){
     Storage *p=malloc(sizeof *p);
     REQUIRE(p);
     p->refs=1;
+    p->tiled=t->tiled;
     DkImageLayoutMaker m;
     dkImageLayoutMakerDefaults(&m,device);
-    m.flags=DkImageFlags_PitchLinear;
     m.format=DkImageFormat_RGBA8_Unorm;
     m.dimensions[0]=t->w; m.dimensions[1]=t->h;
-    m.pitchStride=t->pitch;
+    if(t->tiled) m.mipLevels=t->levels;
+    else{ m.flags=DkImageFlags_PitchLinear; m.pitchStride=t->pitch; }
     DkImageLayout layout;
     dkImageLayoutInitialize(&layout,&m);
     p->mem=memory(dkImageLayoutGetSize(&layout));
@@ -93,14 +123,62 @@ GfxTexture *gfx_texture_create(int w,int h,int levels,int format){
     GfxTexture *t=calloc(1,sizeof *t);
     REQUIRE(t);
     t->w=w; t->h=h; t->pitch=(w*4+63)&~63u; t->levels=levels;
-    if(levels>1 && (mipTextures++<4 || !(mipTextures&(mipTextures-1))))
+    t->tiled=levels>1 && upQueue && tiled_on();
+    if(t->tiled){
+        if(tiledTextures++<2 || !(tiledTextures&(tiledTextures-1)))
+            dlog("[R14] tiled texture %dx%d, %d levels (%u tiled textures, %u level copies)",w,h,levels,tiledTextures,tiledCopies);
+    }else if(levels>1 && (mipTextures++<4 || !(mipTextures&(mipTextures-1))))
         dlog("[R11] texture %dx%d with %d levels: base level only (%u such textures, %u level uploads not stored)",
                 w,h,levels,mipTextures,mipUploadsSkipped);
     t->storage=allocate_storage(t);
     return t;
 }
+// R14: rows of a tiled texture's level: into the level's staging block; the complete level is
+// copied into the image on the render queue (before any later frame's draws).
+static void upload_tiled(GfxTexture *t,int level,int y,int rows,const void *pixels){
+    int lw=t->w>>level, lh=t->h>>level;
+    if(lw<1) lw=1;
+    if(lh<1) lh=1;
+    REQUIRE(y>=0 && rows>0 && rows<=lh-y && (y==0 || (level==t->stLevel && y==t->stRows && t->staging)));
+    if(!y){
+        if(t->staging){ dkMemBlockDestroy(t->staging); t->staging=NULL; } // an unfinished level
+        if(t->storage->refs>1){
+            // still read by a frame in flight: new storage (the game re-uploads every dirty level)
+            Storage *old=t->storage;
+            t->storage=allocate_storage(t);
+            drop(old);
+            t->rows=0;
+        }
+        t->staging=memory((unsigned)lw*lh*4+4096);
+        t->stLevel=level; t->stRows=0;
+    }
+    uint8_t *dst=dkMemBlockGetCpuAddr(t->staging);
+    memcpy(dst+(size_t)y*lw*4,pixels,(size_t)rows*lw*4);
+    t->stRows=y+rows;
+    if(t->stRows<lh) return;
+    // the level is complete: copy it on the GPU
+    unsigned cmdAt=((unsigned)lw*lh*4+255)&~255u;
+    dkCmdBufAddMemory(upCmd,t->staging,cmdAt,4096-(cmdAt-(unsigned)lw*lh*4));
+    DkImageView view;
+    dkImageViewDefaults(&view,&t->storage->image);
+    view.mipLevelOffset=level; view.mipLevelCount=1;
+    DkCopyBuf src={dkMemBlockGetGpuAddr(t->staging),0,0};
+    DkImageRect rect={0,0,0,(uint32_t)lw,(uint32_t)lh,1};
+    dkCmdBufCopyBufferToImage(upCmd,&src,&view,&rect,0);
+    dkCmdBufBarrier(upCmd,DkBarrier_Full,DkInvalidateFlags_Image);
+    dkQueueSubmitCommands(upQueue,dkCmdBufFinishList(upCmd));
+    Pending *p=calloc(1,sizeof *p);
+    REQUIRE(p);
+    p->mem=t->staging; t->staging=NULL;
+    dkQueueSignalFence(upQueue,&p->fence,true);
+    dkCmdBufClear(upCmd);
+    p->next=pending; pending=p;
+    tiledCopies++;
+    if(!level) t->rows=t->h;
+}
 void gfx_texture_upload_rows(GfxTexture *t,int level,int y,int rows,const void *pixels){
     REQUIRE(t && pixels && level>=0 && level<t->levels);
+    if(t->tiled){ upload_tiled(t,level,y,rows,pixels); return; }
     if(level){mipUploadsSkipped++; return;} // R11: see mipTextures
     REQUIRE(y>=0 && rows>0 && rows<=t->h-y && (y==0 || y==t->rows));
     if(!y && t->storage->refs>1){
@@ -117,13 +195,17 @@ void gfx_texture_upload(GfxTexture *t,int level,const void *pixels){
     gfx_texture_upload_rows(t,level,0,t->h,pixels);
 }
 void gfx_texture_destroy(GfxTexture *t){
-    if(t){drop(t->storage); free(t);}
+    if(t){ if(t->staging) dkMemBlockDestroy(t->staging); drop(t->storage); free(t); }
 }
 void nx_record_init(DkDevice dev,unsigned w,unsigned h){
     REQUIRE(!device && dev && w && h);
     device=dev;
     nx_frame_size(w,h);
     for(int i=0;i<2;i++) banks[i]=memory(CAP);
+    DkCmdBufMaker c;
+    dkCmdBufMakerDefaults(&c,device);
+    upCmd=dkCmdBufCreate(&c);
+    REQUIRE(upCmd);
     white=gfx_texture_create(1,1,1,GFX_FORMAT_RGBA8);
     uint32_t pixel=~0u;
     gfx_texture_upload(white,0,&pixel);
@@ -131,6 +213,7 @@ void nx_record_init(DkDevice dev,unsigned w,unsigned h){
 void nx_record_start(DkCmdBuf cmd,unsigned bank){
     REQUIRE(device && cmd && bank<2);
     retire(bank);
+    reap(false);
     active=bank;
     memset(lookup,0,sizeof lookup);
     cb=cmd;
@@ -157,6 +240,8 @@ void nx_record_start(DkCmdBuf cmd,unsigned bank){
 void nx_record_release(void){
     nx_frame_release();
     retire(0); retire(1);
+    reap(true);
+    if(upCmd){ dkCmdBufDestroy(upCmd); upCmd=NULL; }
     gfx_texture_destroy(white);
     for(int i=0;i<2;i++) dkMemBlockDestroy(banks[i]);
     pool=NULL; device=NULL; cb=NULL;
@@ -184,6 +269,7 @@ static DkResHandle texture(GfxTexture *t,unsigned s,unsigned v,bool linear){
     dkSamplerDefaults(&sampler);
     sampler.wrapMode[0]=wrapModes[s]; sampler.wrapMode[1]=wrapModes[v];
     if(linear) sampler.minFilter=sampler.magFilter=DkFilter_Linear;
+    if(t->storage->tiled) sampler.mipFilter=linear?DkMipFilter_Linear:DkMipFilter_Nearest; // R14
     dkSamplerDescriptorInitialize((DkSamplerDescriptor*)(cpu+SLOTS*sizeof(DkImageDescriptor))+slot,&sampler);
     unsigned id=slot++;
     return dkMakeTextureHandle(id,id);

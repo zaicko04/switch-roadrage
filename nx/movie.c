@@ -1,6 +1,7 @@
 #include "frame.h"
 #include "port/platform.h"
 #include <stdlib.h>
+#include <string.h>
 #include <stdint.h>
 
 static uint8_t sat(int n){return n<0?0:n>255?255:n;}
@@ -48,6 +49,18 @@ static GfxTexture *movie_texture(int w,int h){
     ring_w=w;ring_h=h;
     return *slot;
 }
+// R14: PORT_MOVIE_ASPECT = 4:3 (default: the picture as made, black bars on a wide screen),
+// crop (fills the width, the top and bottom cut so nothing is stretched) or stretch (fills the
+// width, stretched). 0 / 1 / 2.
+static int movie_aspect(void){
+    static int mode=-1;
+    if(mode<0){
+        const char *e=getenv("PORT_MOVIE_ASPECT");
+        mode=!e||!*e||!strcmp(e,"4:3")||!strcmp(e,"43")?0:!strcmp(e,"crop")?1:!strcmp(e,"stretch")?2:0;
+        port_log("[R14] movie aspect %s",mode==0?"4:3":mode==1?"crop":"stretch");
+    }
+    return mode;
+}
 static void present(const uint8_t *planar,const uint32_t *xfb,int w,int h,int pitch){
     // PDDI opens the next target immediately after SwapBuffers. Use it
     // for the VI overlay and restore that contract after presentation.
@@ -83,7 +96,15 @@ static void present(const uint8_t *planar,const uint32_t *xfb,int w,int h,int pi
         }
         gfx_texture_upload_rows(tex,0,y0,rows,band);
     }
-    GfxState s={.viewport={0,0,640,528},.scissor={0,0,640,528},.linear={1},
+    int mode=movie_aspect();
+    float ext=mode?gfx_wide_extent():0, v0=0, v1=1;
+    int ie=(int)ext;
+    if(mode) gfx_set_frame_extent((float)ie);
+    if(mode==1){ // keep the aspect: show the middle 640/(640+2E) of the rows
+        float f=640.f/(640.f+2.f*ie);
+        v0=(1.f-f)*.5f; v1=1.f-v0;
+    }
+    GfxState s={.viewport={(float)-ie,0,640.f+2*ie,528},.scissor={-ie,0,640+2*ie,528},.linear={1},
         .stencilFunc=7,.colourWrite=1,.alphaWrite=1,.textures={tex}};
     s.modelview[0]=s.modelview[5]=s.modelview[10]=1;
     s.projection[0]=s.projection[5]=s.projection[10]=s.projection[15]=1;
@@ -91,8 +112,8 @@ static void present(const uint8_t *planar,const uint32_t *xfb,int w,int h,int pi
     s.tev.numStages=s.tev.numTexGens=1;
     s.tev.stages[0]=(GfxTevStage){.channel=255,.colorIn={15,15,15,8},.alphaIn={7,7,7,4}};
     const GfxVertex v[]={
-        {.pos={-1,1,-.5f},.uv={{0,0}}},{.pos={1,1,-.5f},.uv={{1,0}}},
-        {.pos={1,-1,-.5f},.uv={{1,1}}},{.pos={-1,-1,-.5f},.uv={{0,1}}}};
+        {.pos={-1,1,-.5f},.uv={{0,v0}}},{.pos={1,1,-.5f},.uv={{1,v0}}},
+        {.pos={1,-1,-.5f},.uv={{1,v1}}},{.pos={-1,-1,-.5f},.uv={{0,v1}}}};
     const uint16_t idx[]={0,1,2,2,3,0};
     gfx_draw(&s,GFX_PRIM_TRIANGLES,v,4,idx,6);
     gfx_present();

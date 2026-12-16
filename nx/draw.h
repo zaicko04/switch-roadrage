@@ -13,3 +13,4 @@ void nx_lights(const GfxState *s,NxLights *L);
 void nx_record_init(DkDevice dev,unsigned width,unsigned height);
 void nx_record_start(DkCmdBuf cmd,unsigned bank);
 void nx_record_release(void);
+void nx_record_set_queue(DkQueue q); // R14: GPU copies of tiled textures
