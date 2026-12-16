@@ -13,7 +13,14 @@
 #define GAME_IGUISEQUENCERCALLBACK_TODO_GUI3
 class IGuiSequencerCallback {
 public:
+#ifdef PORT
+// PORT: CGuiSequencerAction calls CGuiSequencerCallback::OnUpdate(unsigned elapsed, unsigned duration,
+// float progress). PowerPC passes the float in f1 whatever the order; ARM softfp passes all three in
+// core registers in order, so the provisional order read `elapsed` as the progress.
+    virtual void OnStepUpdate(int unk, int duration, float t) = 0; // +0x8
+#else
     virtual void OnStepUpdate(float t, int unk, int duration) = 0; // +0x8
+#endif
     virtual void OnStepDone() = 0;                                 // +0xC
 };
 #endif
@@ -47,7 +54,11 @@ public:
     virtual void Reset(); // 0x8003F5B0
     virtual void Show();  // 0x8003FA34
     virtual void Hide();  // 0x8003FA74
+#ifdef PORT
+    virtual void OnStepUpdate(int unk, int duration, float t); // 0x80042F60
+#else
     virtual void OnStepUpdate(float t, int unk, int duration); // 0x80042F60
+#endif
     virtual void OnStepDone();                                 // 0x80042E08
     virtual Scrooby::Drawable* GetTitle() { return 0; }
 

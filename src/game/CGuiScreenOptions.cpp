@@ -127,7 +127,14 @@ public:
 #define GAME_IGUISEQUENCERCALLBACK_TODO_GUI3
 class IGuiSequencerCallback {
 public:
+#ifdef PORT
+// PORT: CGuiSequencerAction calls CGuiSequencerCallback::OnUpdate(unsigned elapsed, unsigned duration,
+// float progress). PowerPC passes the float in f1 whatever the order; ARM softfp passes all three in
+// core registers in order, so the provisional order read `elapsed` as the progress.
+    virtual void OnStepUpdate(int unk, int duration, float t) = 0; // +0x8
+#else
     virtual void OnStepUpdate(float t, int unk, int duration) = 0; // +0x8
+#endif
     virtual void OnStepDone() = 0;                                 // +0xC
 };
 #endif
@@ -1314,7 +1321,11 @@ void CGuiScreenOptions::OnStepDone() {
 }
 
 // 0x80042F60
+#ifdef PORT
+void CGuiScreenOptions::OnStepUpdate(int unk, int duration, float t) { // see CGuiScreenOptions.h
+#else
 void CGuiScreenOptions::OnStepUpdate(float t, int unk, int duration) {
+#endif
 }
 
 // (merged from game/CGuiScreenOptions_2.cpp)

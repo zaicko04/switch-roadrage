@@ -146,7 +146,14 @@ public:
 class CGuiWindow;
 class IGuiSequencerCallback {
 public:
+#ifdef PORT
+// PORT: CGuiSequencerAction calls CGuiSequencerCallback::OnUpdate(unsigned elapsed, unsigned duration,
+// float progress). PowerPC passes the float in f1 whatever the order; ARM softfp passes all three in
+// core registers in order, so the provisional order read `elapsed` as the progress.
+    virtual void OnUpdate(unsigned int elapsed, unsigned int duration, float t) = 0; // slot 0
+#else
     virtual void OnUpdate(float t) = 0; // slot 0
+#endif
     virtual void OnComplete() = 0;      // slot 1
 };
 
@@ -286,7 +293,12 @@ public:
     virtual void HandleEvent(int id, void* data, unsigned int userData);
     virtual void Done(int status, unsigned int id, void* user);
     virtual void OnComplete();
+#ifdef PORT
+    virtual void OnUpdate(unsigned int, unsigned int, float t) { OnUpdate(t); }
+    void OnUpdate(float t);
+#else
     virtual void OnUpdate(float t);
+#endif
     void LoadPicture();
 
     Scrooby::Text* m_name;            // 0x38

@@ -25,7 +25,12 @@ public:
     virtual void HandleEvent(int id, void* data, unsigned int userData);
     virtual void Done(int status, unsigned int id, void* user);
     virtual void OnComplete();
+#ifdef PORT
+    virtual void OnUpdate(unsigned int, unsigned int, float t) { OnUpdate(t); } // see CGuiOverlayCtfDestination.h
+    void OnUpdate(float t);
+#else
     virtual void OnUpdate(float t);
+#endif
     void LoadPicture();
 
     Scrooby::Text* m_name;       // 0x38
