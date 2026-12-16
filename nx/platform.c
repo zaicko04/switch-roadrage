@@ -93,29 +93,36 @@ void port_cond_broadcast(PortCond *c){check(condvarWakeAll(&c->cv),"broadcast");
 
 static Mutex splitLock;
 static Thread worker;
-static LEvent start,finish;
+// R8: counting semaphores, not autoclear LEvents. libnx32's leventWait returns true without
+// clearing an autoclear event that is already signalled when the wait starts (levent.c, the
+// val==2 fast path). The helper often finishes its half before the main thread waits, so the
+// stale signal let the next wait return at once: the two threads drifted one job apart and the
+// helper re-ran an old job whose IntraJob was gone from the caller's stack (R8 crash.log:
+// IntraPixPart on core 1 while core 0 decoded a B picture, far=0x3c). Each semaphoreSignal is
+// consumed by exactly one semaphoreWait.
+static Semaphore start,finish;
 static void (*job)(void *,int);
 static void *payload;
 static bool ready;
 static void split_worker(void *unused){
     for(;;){
-        if(!leventWait(&start,UINT64_MAX)) port_fatal("worker wait");
+        semaphoreWait(&start);
         job(payload,1);
-        leventSignal(&finish);
+        semaphoreSignal(&finish);
     }
 }
 void port_split2(void (*fn)(void *,int),void *arg){
     if(!mutexTryLock(&splitLock)){fn(arg,0);fn(arg,1);return;}
     if(!ready){
-        leventInit(&start,false,true);leventInit(&finish,false,true);
+        semaphoreInit(&start,0);semaphoreInit(&finish,0);
         check(threadCreate(&worker,split_worker,NULL,NULL,131072,44,1),"split worker");
         check(threadStart(&worker),"split start");
         ready=true;
     }
     job=fn;payload=arg;
-    leventSignal(&start);
+    semaphoreSignal(&start);
     fn(arg,0);
-    if(!leventWait(&finish,UINT64_MAX)) port_fatal("split wait");
+    semaphoreWait(&finish);
     mutexUnlock(&splitLock);
 }
 void nx_boot_log_failed(void){
