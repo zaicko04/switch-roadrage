@@ -4,7 +4,6 @@
 const char *nx_params(const GfxState *s,NxParams *p){
     const GfxTevKey *k=&s->tev;
     if(!k->numStages || k->numStages>3 || k->numTexGens>2) return "TEV count";
-    if(k->fog) return "fog unsupported";
     if(k->numChans>1) return "second raster channel unsupported";
     if(k->alphaTest && s->alphaFunc>7) return "alpha function";
     memset(p,0,sizeof *p);
@@ -38,6 +37,11 @@ const char *nx_params(const GfxState *s,NxParams *p){
     q[28][0]=k->alphaTest?s->alphaFunc:7; q[28][1]=s->alphaRef;
     for(int j=0;j<4;j++) q[29][j]=s->chans[j==3?2:0].mat[j]/255.f;
     q[30][0]=s->chans[0].matSrc; q[30][1]=s->chans[2].matSrc;
+    if(k->fog){ // R10: linear fog (q[30].zw range, q[31] colour, w = on)
+        q[30][2]=s->fogStart; q[30][3]=s->fogEnd;
+        for(int j=0;j<3;j++) q[31][j]=s->fogColour[j]/255.f;
+        q[31][3]=1;
+    }
     return NULL;
 }
 

@@ -9,6 +9,7 @@ layout(std140,binding=0) uniform Params { vec4 q[32]; };
 layout(std140,binding=1) uniform Lights { vec4 l[50]; };
 layout(location=0) out vec4 raster;
 layout(location=1) out vec4 uv;
+layout(location=2) out float eyeZ; // R10: fog
 
 // attn * diffuse for light i (GX_DF_CLAMP), as the Vita backend's LightTerm().
 float term(float fn,int i,vec3 p,vec3 n){
@@ -45,6 +46,7 @@ void main(){
     vec4 clip=vec4(dot(q[3],eye),dot(q[4],eye),dot(q[5],eye),dot(q[6],eye));
     clip.z+=clip.w;
     gl_Position=clip;
+    eyeZ=-eye.z;
     vec4 a=vec4(q[11].x==0?uv0:uv1,0,1);
     vec4 b=vec4(q[11].y==0?uv0:uv1,0,1);
     uv=vec4(dot(q[7],a),dot(q[8],a),dot(q[9],b),dot(q[10],b));

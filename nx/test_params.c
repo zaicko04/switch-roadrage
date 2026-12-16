@@ -24,9 +24,11 @@ int main(void){
     s.tev.stages[2].alphaIn[0]=8;
     assert(nx_params(&s,&p));
     s.tev.stages[2].alphaIn[0]=7;
-    s.tev.fog=1;
-    assert(nx_params(&s,&p));
+    s.tev.fog=1; s.fogStart=10; s.fogEnd=90; s.fogColour[0]=255;
+    assert(!nx_params(&s,&p)); // R10: fog is drawn
+    assert(p.q[31][3]==1 && p.q[30][2]==10 && p.q[30][3]==90 && p.q[31][0]==1);
     s.tev.fog=0;
+    assert(!nx_params(&s,&p) && p.q[31][3]==0);
     s.chans[0].enable=1;
     assert(!nx_params(&s,&p)); // R10: COLOR0 lighting is drawn
     {   // R10: lighting inputs
@@ -48,5 +50,5 @@ int main(void){
         assert(nx_params(&s,&p)); // COLOR1 still refused explicitly
         s.tev.numChans=1;
     }
-    puts("OK host: TEV parameters, alpha, UV, COLOR0/ALPHA0 lighting inputs, rejection of unsupported states");
+    puts("OK host: TEV parameters, alpha, UV, COLOR0/ALPHA0 lighting inputs, fog, rejection of unsupported states");
 }
