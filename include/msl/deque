@@ -1,0 +1,684 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: <deque>.
+// Layout: { block size 0x0, block map (__deque_map over __cdeque<const void*>) 0x4..0x13, start 0x14,
+// size 0x18 }. deque<T*> wraps __deque_imp<const void*> (same layout, no element destruction).
+// The map always ends with a null sentinel block pointer. Iterators are
+// { map iterator (12 bytes), cur 0xc, block end 0x10, index 0x14 } (24 bytes).
+#ifndef _MSL_DEQUE
+#define _MSL_DEQUE
+
+#include "msl/cdeque"
+
+namespace std {
+
+// The block size lives in the base; the block map is the member at 0x4.
+template <class Size>
+struct __deque_buf_size {
+    __deque_buf_size(const Size& n) : bs_(n) {}
+    Size bs_; // 0x0
+};
+
+// The block map: a member, not a base. Its implicit destructor is one more inline level, which is
+// why the target null-checks deque+4 before calling ~__cdeque (GameLoop), and why under deque<T*>
+// it lands out of line (0x8006D104, called with -1, its body inlines ~__cdeque). The default
+// argument keeps the allocator copy ctor (0x800059C4) out of line in push_back's spare map. The
+// begin()/end() forwarders put the map iterators one level deeper from the deque members (the
+// target's make_iterator calls the iterator ctor and copy ctor out of line).
+template <class T, class Allocator>
+struct __deque_map : public __cdeque<T, Allocator> {
+    typedef __cdeque<T, Allocator> base;
+    explicit __deque_map(const Allocator& a = Allocator()) : base(a) {}
+    typename base::iterator begin() { return base::begin(); }
+    // deque<T> reaches the map's begin through one more level that keeps a local (the target calls
+    // the map-iterator copy ctor out of line there; deque<T*> does not).
+    typename base::iterator lbegin() {
+        typename base::iterator i = base::begin();
+        return i;
+    }
+    typename base::const_iterator begin() const { return base::begin(); }
+    typename base::iterator end() { return base::end(); }
+    typename base::const_iterator end() const { return base::end(); }
+};
+
+// The shared implementation of deque<T*>: the deque<T> code instantiated on const void*, without
+// element destruction (tear_down has no destroy() call, pop_back no destroy step), with a simpler
+// grow_buf_back(from, to) that owns its spare map, and with plain stores in push_back.
+template <class T, class Allocator>
+class __deque_imp : private __deque_buf_size<typename Allocator::size_type> {
+public:
+    typedef Allocator allocator_type;
+    typedef typename Allocator::size_type size_type;
+    typedef typename Allocator::difference_type difference_type;
+    typedef typename Allocator::reference reference;
+    typedef typename Allocator::const_reference const_reference;
+    typedef typename Allocator::pointer pointer;
+    typedef typename Allocator::const_pointer const_pointer;
+    typedef T value_type;
+
+private:
+    typedef __deque_map<const void*, allocator<const void*> > buf_type;
+
+    typedef __deque_buf_size<size_type> bs_type;
+
+public:
+    class iterator {
+    public:
+        typedef T value_type;
+        typedef typename __deque_imp::difference_type difference_type;
+        typedef typename __deque_imp::pointer pointer;
+        typedef typename __deque_imp::reference reference;
+        typedef random_access_iterator_tag iterator_category;
+
+        iterator() {}
+        reference operator*() const { return *cur_; }
+        iterator& operator++() {
+            ++idx_;
+            if (++cur_ == last_) {
+                difference_type n = last_ - (pointer)*i_;
+                ++i_;
+                cur_ = (pointer)*i_;
+                last_ = cur_ + n;
+            }
+            return *this;
+        }
+        bool operator==(const iterator& x) const { return cur_ == x.cur_; }
+        bool operator!=(const iterator& x) const { return cur_ != x.cur_; }
+
+    private:
+        iterator(const typename buf_type::iterator& i, pointer cur, pointer last, size_type idx)
+            : i_(i), cur_(cur), last_(last), idx_(idx) {}
+
+        typename buf_type::iterator i_; // 0x0
+        pointer cur_;                   // 0xc
+        pointer last_;                  // 0x10
+        size_type idx_;                 // 0x14
+
+        friend class __deque_imp;
+    };
+
+    class const_iterator {
+    public:
+        typedef T value_type;
+        typedef typename __deque_imp::difference_type difference_type;
+        typedef typename __deque_imp::const_pointer pointer;
+        typedef typename __deque_imp::const_reference reference;
+        typedef random_access_iterator_tag iterator_category;
+
+        const_iterator() {}
+        reference operator*() const { return *cur_; }
+        const_iterator& operator++() {
+            ++idx_;
+            if (++cur_ == last_) {
+                difference_type n = last_ - (pointer)*i_;
+                ++i_;
+                cur_ = (pointer)*i_;
+                last_ = cur_ + n;
+            }
+            return *this;
+        }
+        bool operator==(const const_iterator& x) const { return cur_ == x.cur_; }
+        bool operator!=(const const_iterator& x) const { return cur_ != x.cur_; }
+
+    private:
+        const_iterator(const typename buf_type::const_iterator& i, pointer cur, pointer last, size_type idx)
+            : i_(i), cur_(cur), last_(last), idx_(idx) {}
+
+        typename buf_type::const_iterator i_; // 0x0
+        pointer cur_;                         // 0xc
+        pointer last_;                        // 0x10
+        size_type idx_;                       // 0x14
+
+        friend class __deque_imp;
+    };
+
+    explicit __deque_imp(const Allocator& a = Allocator());
+    __deque_imp(const __deque_imp& x);
+    ~__deque_imp() { tear_down(); }
+
+    iterator begin() { return make_iterator(start_); }
+    const_iterator begin() const { return make_iterator(start_); }
+    iterator end() { return make_iterator(start_ + size_); }
+    const_iterator end() const { return make_iterator(start_ + size_); }
+
+    size_type size() const { return size_; }
+    size_type max_size() const { return Allocator().max_size(); }
+    bool empty() const { return size_ == 0; }
+
+    reference operator[](size_type n) {
+        n += start_;
+        return ((pointer)buf_[n / bs_type::bs_])[n % bs_type::bs_];
+    }
+    value_type front() { return __front(); }
+    // back() by value: the caller (stack<T*>::top) loads the element with lwzx (DriverAi::NextAction).
+    value_type __back() {
+        size_type n = size_ - 1;
+        n += start_;
+        value_type x = ((pointer)buf_[n / bs_type::bs_])[n % bs_type::bs_];
+        return x;
+    }
+    reference back() { size_type n = size_ - 1; return (*this)[n]; }
+
+    void push_back(const value_type& x);
+    // One more inline level than deque<T>::pop_back: the target calls __cdeque::operator[]
+    // out of line in the block-release loops of pop_back / pop_front (0x800BB9C8, 0x8006E9BC).
+    const void*& last_block() { return buf_.back(); }
+    void pop_back();
+    void pop_front();
+
+private:
+    value_type __front() {
+        value_type x = ((pointer)buf_[start_ / bs_type::bs_])[start_ % bs_type::bs_];
+        return x;
+    }
+    void tear_down();
+    iterator make_iterator(size_type n);
+    const_iterator make_iterator(size_type n) const;
+    void grow_buf_back(size_type from, size_type to);
+    // Extra level so push_back calls __cdeque::operator[] out of line for n >= block size.
+    pointer block(size_type i) { return (pointer)buf_[i]; }
+
+    buf_type buf_;    // 0x4
+    size_type start_; // 0x14
+    size_type size_;  // 0x18
+};
+
+template <class T, class Allocator>
+__deque_imp<T, Allocator>::__deque_imp(const Allocator& a) : bs_type(128), buf_(allocator<const void*>(a)), start_(0), size_(0) {}
+
+template <class T, class Allocator>
+__deque_imp<T, Allocator>::__deque_imp(const __deque_imp& x) : bs_type(128), start_(0), size_(x.size_) {
+    if (size_ != 0) {
+        buf_.reserve(2);
+        buf_.resize(1, 0);
+        if (bs_type::bs_ < size_)
+            bs_type::bs_ = size_;
+        pointer p = Allocator().allocate(bs_type::bs_);
+        buf_.front() = p;
+        buf_.push_back(0);
+        start_ = (bs_type::bs_ - size_) / 2;
+        p += start_;
+        const_iterator last = x.end();
+        for (const_iterator first = x.begin(); first != last; ++first, ++p)
+            new (p) T(*first);
+    }
+}
+
+template <class T, class Allocator>
+void __deque_imp<T, Allocator>::tear_down() {
+    if (buf_.size_ != 0) {
+        typename buf_type::iterator e = buf_.end();
+        --e;
+        for (typename buf_type::iterator i = buf_.begin(); i != e; ++i)
+            Allocator().deallocate((pointer)*i, bs_type::bs_);
+    }
+}
+
+template <class T, class Allocator>
+typename __deque_imp<T, Allocator>::iterator __deque_imp<T, Allocator>::make_iterator(size_type n) {
+    typename buf_type::iterator i = buf_.begin();
+    pointer first;
+    pointer cur;
+    if (n < bs_type::bs_) {
+        first = buf_.size_ != 0 ? (pointer)*i : 0;
+        cur = first + n;
+    } else {
+        i += n / bs_type::bs_;
+        first = (pointer)*i;
+        cur = first + n % bs_type::bs_;
+    }
+    return iterator(i, cur, first + bs_type::bs_, n);
+}
+
+template <class T, class Allocator>
+typename __deque_imp<T, Allocator>::const_iterator __deque_imp<T, Allocator>::make_iterator(size_type n) const {
+    typename buf_type::const_iterator i = buf_.begin();
+    const_pointer first;
+    const_pointer cur;
+    if (n < bs_type::bs_) {
+        first = buf_.size_ != 0 ? (const_pointer)*i : 0;
+        cur = first + n;
+    } else {
+        i += n / bs_type::bs_;
+        first = (const_pointer)*i;
+        cur = first + n % bs_type::bs_;
+    }
+    return const_iterator(i, cur, first + bs_type::bs_, n);
+}
+
+template <class T, class Allocator>
+void __deque_imp<T, Allocator>::grow_buf_back(size_type from, size_type to) {
+    buf_type spare;
+    bool swapped = false;
+    size_type n = to - from;
+    while (true) {
+        pointer p = Allocator().allocate(bs_type::bs_);
+        if (!swapped && buf_.size_ == buf_.cap_.second()) {
+            buf_.swap(spare);
+            swapped = true;
+            buf_.reserve(2 * spare.cap_.second());
+            buf_.do_assign(spare.begin(), spare.end(), forward_iterator_tag());
+        }
+        buf_.back() = p;
+        buf_.push_back(0);
+        if (n <= bs_type::bs_)
+            break;
+        n -= bs_type::bs_;
+    }
+}
+
+template <class T, class Allocator>
+inline void __deque_imp<T, Allocator>::push_back(const value_type& x) {
+    if (size_ > max_size() - 1)
+        __msl_error("deque::push_back length error\n");
+    if (buf_.size_ == 0) {
+        buf_.reserve(2);
+        buf_.resize(1, 0);
+    }
+    if (start_ + size_ == bs_type::bs_ * (buf_.size_ - 1))
+        grow_buf_back(0, 1);
+    size_type n = start_ + size_;
+    if (n < bs_type::bs_)
+        ((pointer)buf_.front())[n] = x;
+    else
+        block(n / bs_type::bs_)[n % bs_type::bs_] = x;
+    ++size_;
+    while (start_ >= bs_type::bs_ * 3 / 2) {
+        Allocator().deallocate((pointer)buf_.front(), bs_type::bs_);
+        buf_.pop_front();
+        start_ -= bs_type::bs_;
+    }
+}
+
+template <class T, class Allocator>
+inline void __deque_imp<T, Allocator>::pop_back() {
+    --size_;
+    while (bs_type::bs_ * (buf_.size_ - 1) - (start_ + size_) >= bs_type::bs_ * 3 / 2) {
+        buf_.pop_back();
+        const void*& b = last_block();
+        Allocator().deallocate((pointer)b, bs_type::bs_);
+        b = 0;
+    }
+    if (size_ == 0) {
+        for (size_type i = buf_.size_ - 2; i != 0; --i) {
+            buf_.pop_back();
+            const void*& b = last_block();
+            Allocator().deallocate((pointer)b, bs_type::bs_);
+            b = 0;
+        }
+        start_ = bs_type::bs_ / 2;
+    }
+}
+
+template <class T, class Allocator>
+inline void __deque_imp<T, Allocator>::pop_front() {
+    ++start_;
+    if (--size_ == 0) {
+        for (size_type i = buf_.size_ - 2; i != 0; --i) {
+            buf_.pop_back();
+            const void*& b = last_block();
+            Allocator().deallocate((pointer)b, bs_type::bs_);
+            b = 0;
+        }
+        start_ = bs_type::bs_ / 2;
+    }
+}
+
+template <class T, class Allocator = allocator<T> >
+class deque : private __deque_buf_size<typename Allocator::size_type> {
+public:
+    typedef Allocator allocator_type;
+    typedef typename Allocator::size_type size_type;
+    typedef typename Allocator::difference_type difference_type;
+    typedef typename Allocator::reference reference;
+    typedef typename Allocator::const_reference const_reference;
+    typedef typename Allocator::pointer pointer;
+    typedef typename Allocator::const_pointer const_pointer;
+    typedef T value_type;
+
+private:
+    typedef __deque_map<const void*, allocator<const void*> > buf_type;
+
+    typedef __deque_buf_size<size_type> bs_type;
+
+public:
+    class iterator {
+    public:
+        typedef T value_type;
+        typedef typename deque::difference_type difference_type;
+        typedef typename deque::pointer pointer;
+        typedef typename deque::reference reference;
+        typedef random_access_iterator_tag iterator_category;
+
+        iterator() {}
+        reference operator*() const { return *cur_; }
+        iterator& operator++() {
+            ++idx_;
+            if (++cur_ == last_) {
+                difference_type n = last_ - (pointer)*i_;
+                ++i_;
+                cur_ = (pointer)*i_;
+                last_ = cur_ + n;
+            }
+            return *this;
+        }
+        bool operator==(const iterator& x) const { return cur_ == x.cur_; }
+        bool operator!=(const iterator& x) const { return cur_ != x.cur_; }
+
+    private:
+        iterator(const typename buf_type::iterator& i, pointer cur, pointer last, size_type idx)
+            : i_(i), cur_(cur), last_(last), idx_(idx) {}
+
+        typename buf_type::iterator i_; // 0x0
+        pointer cur_;                   // 0xc
+        pointer last_;                  // 0x10
+        size_type idx_;                 // 0x14
+
+        friend class deque;
+    };
+
+    class const_iterator {
+    public:
+        typedef T value_type;
+        typedef typename deque::difference_type difference_type;
+        typedef typename deque::const_pointer pointer;
+        typedef typename deque::const_reference reference;
+        typedef random_access_iterator_tag iterator_category;
+
+        const_iterator() {}
+        reference operator*() const { return *cur_; }
+        const_iterator& operator++() {
+            ++idx_;
+            if (++cur_ == last_) {
+                difference_type n = last_ - (pointer)*i_;
+                ++i_;
+                cur_ = (pointer)*i_;
+                last_ = cur_ + n;
+            }
+            return *this;
+        }
+        bool operator==(const const_iterator& x) const { return cur_ == x.cur_; }
+        bool operator!=(const const_iterator& x) const { return cur_ != x.cur_; }
+
+    private:
+        const_iterator(const typename buf_type::const_iterator& i, pointer cur, pointer last, size_type idx)
+            : i_(i), cur_(cur), last_(last), idx_(idx) {}
+
+        typename buf_type::const_iterator i_; // 0x0
+        pointer cur_;                         // 0xc
+        pointer last_;                        // 0x10
+        size_type idx_;                       // 0x14
+
+        friend class deque;
+    };
+
+    explicit deque(const Allocator& a = Allocator());
+    deque(const deque& x);
+    ~deque() { tear_down(); }
+
+    iterator begin() { return make_iterator(start_); }
+    const_iterator begin() const { return make_iterator(start_); }
+    iterator end() { return make_iterator(start_ + size_); }
+    const_iterator end() const { return make_iterator(start_ + size_); }
+
+    size_type size() const { return size_; }
+    size_type max_size() const { return Allocator().max_size(); }
+    bool empty() const { return size_ == 0; }
+
+    reference operator[](size_type n) {
+        n += start_;
+        return ((pointer)buf_[n / bs_type::bs_])[n % bs_type::bs_];
+    }
+    value_type front() { return __front(); }
+    reference back() { size_type n = size_ - 1; return (*this)[n]; }
+
+    void push_back(const value_type& x);
+    void pop_back();
+    void pop_front();
+
+private:
+    value_type __front() {
+        value_type x = ((pointer)buf_[start_ / bs_type::bs_])[start_ % bs_type::bs_];
+        return x;
+    }
+    void tear_down();
+    iterator make_iterator(size_type n);
+    const_iterator make_iterator(size_type n) const;
+    bool grow_buf_back(size_type from, __cdeque<const void*, allocator<const void*> >& spare, size_type& added, size_type to);
+    void destroy(iterator first, iterator last);
+
+    buf_type buf_;    // 0x4
+    size_type start_; // 0x14
+    size_type size_;  // 0x18
+};
+
+template <class T, class Allocator>
+deque<T, Allocator>::deque(const Allocator& a) : bs_type(128), buf_(allocator<const void*>(a)), start_(0), size_(0) {}
+
+template <class T, class Allocator>
+deque<T, Allocator>::deque(const deque& x) : bs_type(128), start_(0), size_(x.size_) {
+    if (size_ != 0) {
+        buf_.reserve(2);
+        buf_.resize(1, 0);
+        if (bs_type::bs_ < size_)
+            bs_type::bs_ = size_;
+        pointer p = Allocator().allocate(bs_type::bs_);
+        buf_.front() = p;
+        buf_.push_back(0);
+        start_ = (bs_type::bs_ - size_) / 2;
+        p += start_;
+        const_iterator last = x.end();
+        for (const_iterator first = x.begin(); first != last; ++first, ++p)
+            new (p) T(*first);
+    }
+}
+
+template <class T, class Allocator>
+void deque<T, Allocator>::tear_down() {
+    if (buf_.size_ != 0) {
+        destroy(make_iterator(start_), make_iterator(start_ + size_));
+        typename buf_type::iterator e = buf_.end();
+        --e;
+        for (typename buf_type::iterator i = buf_.lbegin(); i != e; ++i)
+            Allocator().deallocate((pointer)*i, bs_type::bs_);
+    }
+}
+
+template <class T, class Allocator>
+typename deque<T, Allocator>::iterator deque<T, Allocator>::make_iterator(size_type n) {
+    typename buf_type::iterator i;
+    i = buf_.lbegin();
+    pointer first;
+    pointer cur;
+    if (n < bs_type::bs_) {
+        first = buf_.size_ != 0 ? (pointer)*i : 0;
+        cur = first + n;
+    } else {
+        i += n / bs_type::bs_;
+        first = (pointer)*i;
+        cur = first + n % bs_type::bs_;
+    }
+    return iterator(i, cur, first + bs_type::bs_, n);
+}
+
+template <class T, class Allocator>
+typename deque<T, Allocator>::const_iterator deque<T, Allocator>::make_iterator(size_type n) const {
+    typename buf_type::const_iterator i = buf_.begin();
+    const_pointer first;
+    const_pointer cur;
+    if (n < bs_type::bs_) {
+        first = buf_.size_ != 0 ? (const_pointer)*i : 0;
+        cur = first + n;
+    } else {
+        i += n / bs_type::bs_;
+        first = (const_pointer)*i;
+        cur = first + n % bs_type::bs_;
+    }
+    return const_iterator(i, cur, first + bs_type::bs_, n);
+}
+
+template <class T, class Allocator>
+void deque<T, Allocator>::destroy(iterator first, iterator last) {
+    if (first.cur_ == last.cur_)
+        return;
+    size_type b = first.idx_ / bs_type::bs_;
+    size_type off = first.idx_ - b * bs_type::bs_;
+    size_type n = last.idx_ - first.idx_;
+    size_type e = min(bs_type::bs_, off + n);
+    typename buf_type::iterator i = buf_.lbegin() + b;
+    pointer p = (pointer)*i;
+    for (pointer q = p + off; q < p + e; ++q)
+        Allocator().destroy(q);
+    n -= e - off;
+    if (n == 0)
+        return;
+    ++i;
+    while (n >= bs_type::bs_) {
+        p = (pointer)*i;
+        for (pointer q = p; q < p + bs_type::bs_; ++q)
+            Allocator().destroy(q);
+        ++i;
+        n -= bs_type::bs_;
+    }
+    if (n != 0) {
+        p = (pointer)*i;
+        for (pointer q = p; q < p + n; ++q)
+            Allocator().destroy(q);
+    }
+}
+
+template <class T, class Allocator>
+bool deque<T, Allocator>::grow_buf_back(size_type from, __cdeque<const void*, allocator<const void*> >& spare, size_type& added, size_type to) {
+    bool swapped = false;
+    size_type n = to - from;
+    while (true) {
+        pointer p = Allocator().allocate(bs_type::bs_);
+        if (!swapped && buf_.size_ == buf_.cap_.second()) {
+            buf_.swap(spare);
+            swapped = true;
+            buf_.reserve(2 * spare.cap_.second());
+            buf_.do_assign(spare.begin(), spare.end(), forward_iterator_tag());
+        }
+        buf_.back() = p;
+        buf_.push_back(0);
+        ++added;
+        if (n <= bs_type::bs_)
+            break;
+        n -= bs_type::bs_;
+    }
+    return swapped;
+}
+
+template <class T, class Allocator>
+void deque<T, Allocator>::push_back(const value_type& x) {
+    if (size_ > max_size() - 1)
+        __msl_error("deque::push_back length error\n");
+    if (buf_.size_ == 0) {
+        buf_.reserve(2);
+        buf_.resize(1, 0);
+    }
+    {
+        size_type added = 0;
+        buf_type spare;
+        if (start_ + size_ == bs_type::bs_ * (buf_.size_ - 1))
+            grow_buf_back(0, spare, added, 1);
+        size_type n = start_ + size_;
+        if (n < bs_type::bs_)
+            new ((pointer)buf_.front() + n) T(x);
+        else
+            new ((pointer)buf_[n / bs_type::bs_] + n % bs_type::bs_) T(x);
+        ++size_;
+    }
+    while (start_ >= bs_type::bs_ * 3 / 2) {
+        Allocator().deallocate((pointer)buf_.front(), bs_type::bs_);
+        buf_.pop_front();
+        start_ -= bs_type::bs_;
+    }
+}
+
+template <class T, class Allocator>
+void deque<T, Allocator>::pop_back() {
+    Allocator().destroy(&back());
+    --size_;
+    while (bs_type::bs_ * (buf_.size_ - 1) - (start_ + size_) >= bs_type::bs_ * 3 / 2) {
+        buf_.pop_back();
+        const void*& b = buf_.back();
+        Allocator().deallocate((pointer)b, bs_type::bs_);
+        b = 0;
+    }
+    if (size_ == 0) {
+        for (size_type i = buf_.size_ - 2; i != 0; --i) {
+            buf_.pop_back();
+            const void*& b = buf_.back();
+            Allocator().deallocate((pointer)b, bs_type::bs_);
+            b = 0;
+        }
+        start_ = bs_type::bs_ / 2;
+    }
+}
+
+// Used by std::queue (CSoundWrapper). Pointer elements: nothing to destroy.
+template <class T, class Allocator>
+void deque<T, Allocator>::pop_front() {
+    ++start_;
+    if (--size_ == 0) {
+        for (size_type i = buf_.size_ - 2; i != 0; --i) {
+            buf_.pop_back();
+            const void*& b = buf_.back();
+            Allocator().deallocate((pointer)b, bs_type::bs_);
+            b = 0;
+        }
+        start_ = bs_type::bs_ / 2;
+    }
+}
+
+// deque<T*>: a thin wrapper over the shared implementation __deque_imp<const void*>, which never
+// destroys elements. The wrapper is one more inline level: ~deque<T*> null-checks, ~__deque_imp
+// null-checks and calls tear_down, and the block map's implicit dtor then lands one level too deep
+// and goes out of line (CSoundWrapper fn_8006D104, called with -1). push_back / pop_back /
+// pop_front are out-of-line members of the wrapper (so they keep the deque<T*> symbol names) that
+// inline the __deque_imp bodies; the other weak functions (ctor, copy ctor, tear_down,
+// grow_buf_back, make_iterator) belong to __deque_imp and are shared by every pointer type.
+template <class T, class Allocator>
+class deque<T*, Allocator> {
+    typedef __deque_imp<const void*, allocator<const void*> > imp_type;
+
+public:
+    typedef Allocator allocator_type;
+    typedef typename Allocator::size_type size_type;
+    typedef typename Allocator::difference_type difference_type;
+    typedef T*& reference;
+    typedef T* const& const_reference;
+    typedef T* value_type;
+
+    explicit deque(const Allocator& a = Allocator()) : imp_(allocator<const void*>(a)) {}
+
+    size_type size() const { return imp_.size(); }
+    bool empty() const { return imp_.empty(); }
+    value_type front() { return (value_type)imp_.front(); }
+    value_type back() { return (value_type)imp_.__back(); }
+
+    void push_back(const value_type& x);
+    void pop_back();
+    void pop_front();
+
+private:
+    imp_type imp_; // 0x0
+};
+
+template <class T, class Allocator>
+void deque<T*, Allocator>::push_back(const value_type& x) {
+    imp_.push_back((const void* const&)x);
+}
+
+template <class T, class Allocator>
+void deque<T*, Allocator>::pop_back() {
+    imp_.pop_back();
+}
+
+template <class T, class Allocator>
+void deque<T*, Allocator>::pop_front() {
+    imp_.pop_front();
+}
+
+}  // namespace std
+
+#endif

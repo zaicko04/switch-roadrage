@@ -1,0 +1,56 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: <map>.
+#ifndef _MSL_MAP
+#define _MSL_MAP
+
+#include "msl/tree"
+
+namespace std {
+
+template <class Key, class T, class Compare = less<Key> >
+class map {
+public:
+    typedef Key key_type;
+    typedef T mapped_type;
+    typedef pair<const Key, T> value_type;
+
+    class value_compare {
+    public:
+        value_compare(Compare c) : comp(c) {}
+        bool operator()(const value_type& x, const value_type& y) const { return comp(x.first, y.first); }
+        template <class K>
+        bool operator()(const K& x, const value_type& y) const { return comp(x.first, y.first); }
+        template <class K>
+        bool operator()(const value_type& x, const K& y) const { return comp(x.first, y.first); }
+        Compare comp;
+    };
+
+    typedef __tree<value_type, value_compare> tree_type;
+    typedef typename tree_type::iterator iterator;
+    typedef typename tree_type::const_iterator const_iterator;
+
+    // The lookup key: the key plus a dummy word (the dummy is bound to a literal, hence
+    // the .sdata constant).
+    struct key_holder {
+        key_holder(const Key& k, const int& d) : first(k), second(d) {}
+        Key first;
+        int second;
+    };
+
+    map(const Compare& comp = Compare(), const __tree_allocator& a = __tree_allocator()) : tree_(value_compare(comp), a) {}
+
+    iterator begin() { return tree_.begin(); }
+    iterator end() { return tree_.end(); }
+    const_iterator begin() const { return tree_.begin(); }
+    const_iterator end() const { return tree_.end(); }
+    iterator find(const Key& k) { return tree_.find(key_holder(k, 0)); }
+    const_iterator find(const Key& k) const { return tree_.find(key_holder(k, 0)); }
+    pair<iterator, bool> insert(const value_type& v) { return tree_.insert(v); }
+    // Used by DataLoadManager / DynamicDataObj (map<u64, string>, out-of-line copy 0x800C232C).
+    T& operator[](const Key& k) { return (*((insert(value_type(k, T()))).first)).second; }
+
+    tree_type tree_; // 0x0
+};
+
+}  // namespace std
+
+#endif

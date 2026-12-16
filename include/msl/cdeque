@@ -1,0 +1,400 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: __cdeque, the circular buffer that backs
+// std::deque's block map (and is used directly by some game code).
+// Layout: { capacity (with the allocator as empty base) 0x0, size 0x4, start 0x8, data 0xc }.
+// Iterators are { container*, index, element pointer } (12 bytes).
+// Pointer clients use __cdeque<const void*>, so one set of out-of-line members is shared
+// (push_back 0x80014FB4 and reserve 0x80015218 are also called from CSoundWrapper).
+#ifndef _MSL_CDEQUE
+#define _MSL_CDEQUE
+
+#include "msl/memory"
+#include "msl/algorithm"
+#include "msl/iterator"
+
+namespace std {
+
+template <class T, class Allocator = allocator<T> >
+class __cdeque {
+public:
+    typedef Allocator allocator_type;
+    typedef typename Allocator::size_type size_type;
+    typedef typename Allocator::difference_type difference_type;
+    typedef typename Allocator::reference reference;
+    typedef typename Allocator::const_reference const_reference;
+    typedef typename Allocator::pointer pointer;
+    typedef typename Allocator::const_pointer const_pointer;
+    typedef T value_type;
+
+    class iterator;
+    class const_iterator;
+
+    class iterator {
+    public:
+        typedef typename __cdeque::value_type value_type;
+        typedef typename __cdeque::difference_type difference_type;
+        typedef typename __cdeque::pointer pointer;
+        typedef typename __cdeque::reference reference;
+        typedef random_access_iterator_tag iterator_category;
+
+        iterator() {}
+        reference operator*() const { return *ptr_; }
+        iterator& operator++() {
+            ++idx_;
+            if (++ptr_ == cont_->data_ + cont_->cap_.second())
+                ptr_ = cont_->data_;
+            return *this;
+        }
+        iterator& operator--() {
+            --idx_;
+            if (ptr_ == cont_->data_)
+                ptr_ = cont_->data_ + cont_->cap_.second();
+            --ptr_;
+            return *this;
+        }
+        iterator& operator+=(difference_type n);
+        iterator& operator-=(difference_type n) {
+            if (n < 0)
+                return *this += -n;
+            if (n <= cont_->start_ + idx_)
+                ptr_ -= n;
+            else
+                ptr_ = cont_->data_ + (cont_->cap_.second() - n);
+            idx_ -= n;
+            return *this;
+        }
+        iterator operator+(difference_type n) const {
+            iterator tmp(*this);
+            return tmp += n;
+        }
+        difference_type operator-(const iterator& x) const { return difference_type(idx_ - x.idx_); }
+        bool operator==(const iterator& x) const { return idx_ == x.idx_; }
+        bool operator!=(const iterator& x) const { return idx_ != x.idx_; }
+        bool operator<(const iterator& x) const { return idx_ < x.idx_; }
+
+    private:
+        iterator(__cdeque* cont, size_type idx, pointer ptr) : cont_(cont), idx_(idx), ptr_(ptr) {}
+
+        __cdeque* cont_; // 0x0
+        size_type idx_;  // 0x4
+        pointer ptr_;    // 0x8
+
+        friend class __cdeque;
+        friend class const_iterator;
+    };
+
+    class const_iterator {
+    public:
+        typedef typename __cdeque::value_type value_type;
+        typedef typename __cdeque::difference_type difference_type;
+        typedef typename __cdeque::const_pointer pointer;
+        typedef typename __cdeque::const_reference reference;
+        typedef random_access_iterator_tag iterator_category;
+
+        const_iterator() {}
+        const_iterator(const iterator& i) : cont_(i.cont_), idx_(i.idx_), ptr_(i.ptr_) {}
+        reference operator*() const { return *ptr_; }
+        const_iterator& operator++() {
+            ++idx_;
+            if (++ptr_ == cont_->data_ + cont_->cap_.second())
+                ptr_ = cont_->data_;
+            return *this;
+        }
+        const_iterator& operator--() {
+            --idx_;
+            if (ptr_ == cont_->data_)
+                ptr_ = cont_->data_ + cont_->cap_.second();
+            --ptr_;
+            return *this;
+        }
+        const_iterator& operator+=(difference_type n);
+        const_iterator& operator-=(difference_type n) {
+            if (n < 0)
+                return *this += -n;
+            if (n <= cont_->start_ + idx_)
+                ptr_ -= n;
+            else
+                ptr_ = cont_->data_ + (cont_->cap_.second() - n);
+            idx_ -= n;
+            return *this;
+        }
+        const_iterator operator+(difference_type n) const {
+            const_iterator tmp(*this);
+            return tmp += n;
+        }
+        difference_type operator-(const const_iterator& x) const { return difference_type(idx_ - x.idx_); }
+        bool operator==(const const_iterator& x) const { return idx_ == x.idx_; }
+        bool operator!=(const const_iterator& x) const { return idx_ != x.idx_; }
+        bool operator<(const const_iterator& x) const { return idx_ < x.idx_; }
+
+    private:
+        const_iterator(const __cdeque* cont, size_type idx, const_pointer ptr) : cont_(cont), idx_(idx), ptr_(ptr) {}
+
+        const __cdeque* cont_; // 0x0
+        size_type idx_;        // 0x4
+        const_pointer ptr_;    // 0x8
+
+        friend class __cdeque;
+    };
+
+    explicit __cdeque(const Allocator& a = Allocator()) : cap_(a, 0), size_(0), start_(0), data_(0) {}
+    ~__cdeque() {
+        if (data_)
+            cap_.first().deallocate(data_, cap_.second());
+    }
+
+    iterator begin() { return iterator(this, 0, data_ + start_); }
+    const_iterator begin() const { return const_iterator(this, 0, data_ + start_); }
+    iterator end() {
+        size_type i = start_ + size_;
+        if (i < cap_.second())
+            return iterator(this, size_, data_ + i);
+        return iterator(this, size_, data_ + (i - cap_.second()));
+    }
+    const_iterator end() const {
+        size_type i = start_ + size_;
+        if (i < cap_.second())
+            return const_iterator(this, size_, data_ + i);
+        return const_iterator(this, size_, data_ + (i - cap_.second()));
+    }
+
+    size_type size() const { return size_; }
+    size_type max_size() const;
+    size_type capacity() const { return cap(); }
+    bool empty() const { return size_ == 0; }
+
+    reference operator[](size_type i);
+    const_reference operator[](size_type i) const {
+        i += start_;
+        if (i >= cap_.second())
+            i -= cap_.second();
+        return data_[i];
+    }
+    reference front() { return data_[start_]; }
+    const_reference front() const { return data_[start_]; }
+    reference back() { return (*this)[size_ - 1]; }
+    const_reference back() const { return (*this)[size_ - 1]; }
+
+    void push_back(const value_type& x);
+    void pop_back() { --size_; }
+    void pop_front();
+    void reserve(size_type n);
+    void resize(size_type n, value_type x = value_type());
+    void insert(iterator position, size_type n, const value_type& x);
+    iterator erase(iterator first, iterator last);
+    void swap(__cdeque& x);
+    template <class InputIterator>
+    void do_assign(InputIterator first, InputIterator last, forward_iterator_tag);
+
+    Allocator& alloc() { return cap_.first(); }
+    const Allocator& alloc() const { return cap_.first(); }
+    size_type& cap() { return cap_.second(); }
+    const size_type& cap() const { return cap_.second(); }
+
+    __compressed_pair<Allocator, size_type> cap_; // 0x0
+    size_type size_;                              // 0x4
+    size_type start_;                             // 0x8
+    pointer data_;                                // 0xc
+};
+
+template <class T, class Allocator>
+typename __cdeque<T, Allocator>::iterator& __cdeque<T, Allocator>::iterator::operator+=(difference_type n) {
+    if (n < 0)
+        return *this -= -n;
+    if (cont_->start_ + idx_ + n < cont_->cap_.second())
+        ptr_ += n;
+    else
+        ptr_ = cont_->data_ + (cont_->start_ + idx_ + n - cont_->cap_.second());
+    idx_ += n;
+    return *this;
+}
+
+template <class T, class Allocator>
+typename __cdeque<T, Allocator>::const_iterator&
+__cdeque<T, Allocator>::const_iterator::operator+=(difference_type n) {
+    if (n < 0)
+        return *this -= -n;
+    if (cont_->start_ + idx_ + n < cont_->cap_.second())
+        ptr_ += n;
+    else
+        ptr_ = cont_->data_ + (cont_->start_ + idx_ + n - cont_->cap_.second());
+    idx_ += n;
+    return *this;
+}
+
+template <class T, class Allocator>
+typename __cdeque<T, Allocator>::reference __cdeque<T, Allocator>::operator[](size_type i) {
+    i += start_;
+    if (i >= cap_.second())
+        i -= cap_.second();
+    return data_[i];
+}
+
+template <class T, class Allocator>
+typename __cdeque<T, Allocator>::size_type __cdeque<T, Allocator>::max_size() const {
+    // The target keeps the result in a stack temporary (a min() of two equal values reproduces it;
+    // the original expression is unknown).
+    size_type a = alloc().max_size();
+    size_type b = a;
+    return min(b, a);
+}
+
+template <class T, class Allocator>
+void __cdeque<T, Allocator>::pop_front() {
+    --size_;
+    ++start_;
+    if (start_ >= cap_.second())
+        start_ -= cap_.second();
+}
+
+template <class T, class Allocator>
+void __cdeque<T, Allocator>::push_back(const value_type& x) {
+    if (size_ == max_size())
+        __msl_error("cdeque::push_back length error\n");
+    if (size_ < cap_.second()) {
+        (*this)[size_] = x;
+        ++size_;
+        return;
+    }
+    size_type n = size_ + 1;
+    size_type newcap = max(cap_.second(), size_type(1));
+    if (n > newcap)
+        newcap *= 2;
+    pointer p = Allocator().allocate(newcap);
+    p[size_] = x;
+    if (size_ != 0)
+        copy(begin(), end(), p);
+    if (data_)
+        Allocator().deallocate(data_, cap_.second());
+    data_ = p;
+    ++size_;
+    cap_.second() = newcap;
+    start_ = 0;
+}
+
+template <class T, class Allocator>
+void __cdeque<T, Allocator>::reserve(size_type n) {
+    if (n > max_size())
+        __msl_error("cdeque::reserve length error\n");
+    if (n > cap_.second()) {
+        pointer p = Allocator().allocate(n);
+        if (data_) {
+            copy(begin(), end(), p);
+            if (data_)
+                Allocator().deallocate(data_, cap_.second());
+        }
+        cap_.second() = n;
+        data_ = p;
+        start_ = 0;
+    }
+}
+
+template <class T, class Allocator>
+void __cdeque<T, Allocator>::resize(size_type n, value_type x) {
+    if (n > size_)
+        insert(end(), n - size_, x);
+    else if (n < size_)
+        erase(begin() + n, end());
+}
+
+template <class T, class Allocator>
+void __cdeque<T, Allocator>::swap(__cdeque& x) {
+    if (this != &x) {
+        std::swap(cap_, x.cap_);
+        std::swap(size_, x.size_);
+        std::swap(start_, x.start_);
+        std::swap(data_, x.data_);
+    }
+}
+
+template <class T, class Allocator>
+template <class InputIterator>
+void __cdeque<T, Allocator>::do_assign(InputIterator first, InputIterator last, forward_iterator_tag) {
+    size_type n = size_type(distance(first, last));
+    if (n > max_size())
+        __msl_error("cdeque::assign length error\n");
+    if (n <= cap_.second()) {
+        copy(first, last, data_);
+        start_ = 0;
+        size_ = n;
+    } else {
+        pointer old = data_;
+        data_ = Allocator().allocate(n);
+        copy(first, last, data_);
+        if (old)
+            Allocator().deallocate(old, cap_.second());
+        cap_.second() = n;
+        size_ = n;
+        start_ = 0;
+    }
+}
+
+template <class T, class Allocator>
+typename __cdeque<T, Allocator>::iterator __cdeque<T, Allocator>::erase(iterator first, iterator last) {
+    if (first == last)
+        return first;
+    size_type nbefore = first.idx_;
+    size_type nafter = end().idx_ - last.idx_;
+    size_type n = last.idx_ - first.idx_;
+    if (nbefore < nafter) {
+        if (nbefore != 0)
+            copy_backward(begin(), first, last);
+        start_ += n;
+        if (start_ >= cap_.second())
+            start_ -= cap_.second();
+    } else if (nafter != 0) {
+        copy(last, end(), first);
+    }
+    size_ -= n;
+    return first;
+}
+
+template <class T, class Allocator>
+void __cdeque<T, Allocator>::insert(iterator position, size_type n, const value_type& x) {
+    if (n == 0)
+        return;
+    if (n > max_size() || size_ > max_size() - n)
+        __msl_error("cdeque::insert length error\n");
+    size_type newsize = size_ + n;
+    if (newsize <= cap_.second()) {
+        size_type nbefore = position.idx_;
+        if (nbefore < end().idx_ - position.idx_) {
+            if (start_ >= n)
+                start_ -= n;
+            else
+                start_ = cap_.second() - (n - start_);
+            if (nbefore == 0) {
+                fill_n(begin(), n, x);
+            } else {
+                copy(begin() + n, begin() + (n + nbefore), begin());
+                fill_n(begin() + nbefore, n, x);
+            }
+        } else if (end().idx_ - position.idx_ == 0) {
+            fill_n(end(), n, x);
+        } else {
+            copy_backward(position, end(), end() + n);
+            fill_n(position, n, x);
+        }
+        size_ += n;
+    } else {
+        size_type newcap = max(cap_.second(), size_type(1));
+        while (newcap < newsize)
+            newcap *= 2;
+        size_type nbefore = position.idx_;
+        pointer p = Allocator().allocate(newcap);
+        if (nbefore != 0)
+            copy(begin(), position, p);
+        fill_n(p + nbefore, n, x);
+        if (nbefore < size_)
+            copy(position, end(), p + nbefore + n);
+        if (data_)
+            Allocator().deallocate(data_, cap_.second());
+        data_ = p;
+        size_ = newsize;
+        cap_.second() = newcap;
+        start_ = 0;
+    }
+}
+
+}  // namespace std
+
+#endif

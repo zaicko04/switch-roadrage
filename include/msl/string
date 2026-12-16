@@ -1,0 +1,240 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: <string> (partial).
+// basic_string is a reference-counted (copy-on-write) string holding
+//   __compressed_pair<allocator<__rep>, __rep*> rep_ (0x0)
+// and a shared rep { size 0x0, capacity 0x4 (allocator<charT> as its empty base), refcount 0x8,
+// data 0xc } (allocated through allocator<__rep>, 0x10 bytes). A refcount of 0 marks an
+// unshareable rep. Capacities are rounded to 4n+3 (data blocks of 4n bytes).
+// Only the members the decompiled game code needs are declared. The weak instances were first
+// emitted by cGridLoader (0x800576F8-0x8005869C): default ctor 0x80057FA4, copy/substring ctor
+// 0x80057E30, dtor 0x80057D80, assign(s, n) 0x80057D1C, __init 0x80058064, __reserve_unique
+// 0x8005814C, rep ctor 0x800583CC, rep copy ctor 0x80058458, rep::data 0x800583C4,
+// rep::get_allocator 0x80058450.
+#ifndef _MSL_STRING
+#define _MSL_STRING
+
+#include "msl/mslconfig"
+#include "msl/memory"
+#include "msl/iterator"
+#include "msl/algorithm"
+
+extern "C" void* memcpy(void* dst, const void* src, unsigned long n);
+extern "C" unsigned long strlen(const char* str);
+
+namespace std {
+
+template <class charT>
+struct char_traits {
+    typedef charT char_type;
+    typedef size_t size_type;
+    static void assign(char_type& c1, const char_type& c2) { c1 = c2; }
+    static char_type* copy(char_type* s1, const char_type* s2, size_t n) {
+        return (char_type*)memcpy(s1, s2, n * sizeof(char_type));
+    }
+    static size_t length(const char_type* s) { return strlen(s); }
+};
+
+template <class charT, class traits = char_traits<charT>, class Allocator = allocator<charT> >
+class basic_string {
+public:
+    typedef typename Allocator::size_type size_type;
+    typedef Allocator allocator_type;
+    enum { npos = -1 };
+
+    explicit basic_string(const Allocator& a = Allocator());
+    basic_string(const basic_string& str, size_type pos = 0, size_type n = (size_type)npos);
+    ~basic_string();
+
+    basic_string& operator=(const charT* s) { return assign(s, traits::length(s)); }
+    basic_string& assign(const charT* s, size_type n);
+
+    const charT* c_str() const { return rep_.p_->c_str(); }
+    size_type size() const { return rep_.p_->size_; }
+    size_type max_size() const { return (size_type)-2; }
+    allocator_type get_allocator() const { return rep_.p_->get_allocator(); }
+
+private:
+    struct __rep {
+        __rep(const Allocator& a, size_type n);
+        __rep(const __rep& r);
+        ~__rep() { cap_.deallocate(data_, cap_.n_ + 1); }
+
+        static size_type round(size_type n) { return n + 3 - n % 4; }
+        const charT* c_str() const { return data_; }
+        charT* data() { return data_; }
+        const Allocator& get_allocator() const { return cap_; }
+        charT* allocate(size_type n) { return cap_.allocate(n); }
+        bool is_shareable() const { return refs_ != 0; }
+        void set_shareable() { refs_ = refs_ ? refs_ : 1; }
+        __rep* release() {
+            if (!is_shareable()) {
+                set_shareable();
+            }
+            return --refs_ == 0 ? this : 0;
+        }
+        void reserve(size_type n);
+
+        size_type size_;                              // 0x0
+        struct __cap : public Allocator {
+            __cap(const Allocator& a, size_type n) : Allocator(a), n_(n) {}
+            size_type n_;
+        };
+        __cap cap_;                                   // 0x4 (allocator, capacity)
+        size_type refs_;                              // 0x8
+        charT* data_;                                 // 0xc
+    };
+    typedef allocator<__rep> rep_allocator;
+
+    __rep* share(__rep* r) {
+        if (r->is_shareable()) {
+            ++r->refs_;
+            return r;
+        }
+        __rep* p = rep_.allocate(1);
+        new (p) __rep(*r);
+        return p;
+    }
+    __rep* unshare(__rep* r, size_type n, bool keep);
+    void __reserve_unique(size_type n, bool keep);
+    template <class InputIterator>
+    void __init(InputIterator first, InputIterator last, const Allocator& a, forward_iterator_tag);
+
+    struct __rep_ptr : public rep_allocator {
+        __rep_ptr(const rep_allocator& a, __rep* p) : rep_allocator(a), p_(p) {}
+        __rep* p_;
+    };
+    __rep_ptr rep_; // 0x0
+};
+
+typedef basic_string<char> string;
+
+template <class charT, class traits, class Allocator>
+inline basic_string<charT, traits, Allocator>::__rep::__rep(const Allocator& a, size_type n) : cap_(a, round(n)) {
+    refs_ = 1;
+    data_ = allocate(cap_.n_ + 1);
+}
+
+template <class charT, class traits, class Allocator>
+inline basic_string<charT, traits, Allocator>::__rep::__rep(const __rep& r)
+    : size_(r.size_), cap_(r.get_allocator(), round(r.size_)) {
+    refs_ = 1;
+    data_ = allocate(cap_.n_ + 1);
+    traits::copy(data_, r.data_, size_ + 1);
+}
+
+template <class charT, class traits, class Allocator>
+inline void basic_string<charT, traits, Allocator>::__rep::reserve(size_type n) {
+    if (n < size_) {
+        n = size_;
+    }
+    size_type res = round(n);
+    if (res < cap_.n_) {
+        charT* old = data_;
+        data_ = cap_.allocate(res + 1);
+        traits::copy(data_, old, size_ + 1);
+        cap_.deallocate(old, cap_.n_ + 1);
+        cap_.n_ = res;
+    } else if (res > cap_.n_) {
+        charT* old = data_;
+        data_ = cap_.allocate(res + 1);
+        traits::copy(data_, old, size_ + 1);
+        cap_.deallocate(old, cap_.n_ + 1);
+        cap_.n_ = res;
+    }
+}
+
+template <class charT, class traits, class Allocator>
+basic_string<charT, traits, Allocator>::basic_string(const Allocator& a) : rep_(rep_allocator(), 0) {
+    rep_.p_ = rep_.allocate(1);
+    new (rep_.p_) __rep(a, 0);
+    traits::assign(rep_.p_->data_[0], charT());
+    rep_.p_->size_ = 0;
+}
+
+template <class charT, class traits, class Allocator>
+basic_string<charT, traits, Allocator>::basic_string(const basic_string& str, size_type pos, size_type n)
+    : rep_(str.rep_) {
+    size_type sz = str.size();
+    if (pos > sz) {
+        __msl_error("string copy constructor: pos > str len\n");
+    }
+    size_type len = sz - pos;
+    if (len > n) {
+        len = n;
+    }
+    if (len == sz) {
+        rep_.p_ = share(str.rep_.p_);
+    } else {
+        const charT* p = str.rep_.p_->data_;
+        __init(p + pos, p + (pos + len), get_allocator(), forward_iterator_tag());
+    }
+}
+
+template <class charT, class traits, class Allocator>
+basic_string<charT, traits, Allocator>::~basic_string() {
+    rep_.p_ = rep_.p_->release();
+    if (rep_.p_) {
+        rep_.p_->~__rep();
+        rep_.deallocate(rep_.p_, 1);
+    }
+}
+
+template <class charT, class traits, class Allocator>
+template <class InputIterator>
+void basic_string<charT, traits, Allocator>::__init(InputIterator first, InputIterator last, const Allocator& a,
+                                                    forward_iterator_tag) {
+    rep_.p_ = rep_.allocate(1);
+    size_type n = last - first;
+    new (rep_.p_) __rep(a, n);
+    traits::copy(rep_.p_->data(), first, n);
+    rep_.p_->size_ = n;
+    traits::assign(rep_.p_->data()[n], charT());
+}
+
+template <class charT, class traits, class Allocator>
+inline typename basic_string<charT, traits, Allocator>::__rep*
+basic_string<charT, traits, Allocator>::unshare(__rep* r, size_type n, bool keep) {
+    if (r->refs_ <= 1) {
+        return r;
+    }
+    __rep* p = rep_.allocate(1);
+    new (p) __rep(r->get_allocator(), n);
+    --r->refs_;
+    if (keep) {
+        traits::copy(p->data_, r->data_, min(n, r->size_) + 1);
+        p->size_ = r->size_;
+    }
+    return p;
+}
+
+template <class charT, class traits, class Allocator>
+void basic_string<charT, traits, Allocator>::__reserve_unique(size_type n, bool keep) {
+    if (n > max_size()) {
+        __msl_error("basic_string::length error.  Resizing out of range\n");
+    }
+    if (rep_.p_->refs_ > 1) {
+        rep_.p_ = unshare(rep_.p_, n, keep);
+    }
+    __rep* r = rep_.p_;
+    if (n > r->cap_.n_) {
+        size_type c = r->cap_.n_;
+        while (c < n) {
+            c *= 2;
+        }
+        r->reserve(c);
+    }
+    traits::assign(rep_.p_->data_[n], charT());
+    rep_.p_->size_ = n;
+    rep_.p_->set_shareable();
+}
+
+template <class charT, class traits, class Allocator>
+basic_string<charT, traits, Allocator>& basic_string<charT, traits, Allocator>::assign(const charT* s, size_type n) {
+    size_type unused[4]; // frame filler
+    __reserve_unique(n, false);
+    traits::copy(rep_.p_->data_, s, n);
+    return *this;
+}
+
+}  // namespace std
+
+#endif

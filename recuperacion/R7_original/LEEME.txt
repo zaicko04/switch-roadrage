@@ -1,0 +1,11 @@
+RoadRage-NX R7 · Prueba privada de arranque PAL ARM32 para HBmenu 017DF99724620000
+Con la consola apagada, conserva R6 y su boot.log en el PC y sustituye solo atmosphere/contents/017DF99724620000/exefs.nsp
+No instalar mediante DBI. Extrae los datos propios de GSPP69 a switch/RoadRage-NX/GSPP69/files/ en la SD.
+Respalda save si existe. Abre HBmenu desde HOME sin R.
+Copia switch/RoadRage-NX/boot.log al PC antes de repetir la prueba.
+Si falla antes de abrir el registro, consulta atmosphere/crash_reports/.
+Para restaurar HBmenu retira el archivo de prueba y restaura cualquier respaldo anterior.
+AX queued cuenta bloques de 10 ms enviados. peak mide el máximo absoluto antes del remuestreo en ventanas de 2 segundos.
+H4M registra la cabecera. decode returned indica retorno de la llamada, sin validar su contenido.
+Enviar líneas [R7], últimas 20 líneas y el informe del cierre si existe.
+Sin verificar en hardware. SHA256 del ExeFS e4c67f34ef5480a8bf18393bcba58cde9662f6a67a59bd1ab2d24c22ce5f6a9e

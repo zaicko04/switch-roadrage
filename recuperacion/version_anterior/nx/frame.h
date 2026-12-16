@@ -1,0 +1,8 @@
+#pragma once
+#include "port/gfx.h"
+void nx_frame_size(unsigned w,unsigned h);
+void nx_finish_jobs(void);
+void nx_frame_release(void);
+int nx_map_rect(const float viewport[4],const int scissor[4],float mapped[4],unsigned clipped[4]);
+void nx_clear_target(int color,int depth,const uint8_t rgba[4],float z,const unsigned rect[4]);
+void nx_begin_target(void);

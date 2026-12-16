@@ -1,0 +1,35 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: shared configuration.
+// See include/msl/README.txt.
+#ifndef _MSL_MSLCONFIG
+#define _MSL_MSLCONFIG
+
+// The game is built with -Cpp_exceptions off: MSL then reports a failed check by printing the
+// message to stderr (&__files[2]) and calling abort().
+extern "C" int fprintf(void* stream, const char* format, ...);
+extern "C" void abort();
+
+#ifndef _MSL_FILE_DECLARED
+#define _MSL_FILE_DECLARED
+struct __msl_FILE {
+    unsigned char m_pad[0x48];
+};
+extern "C" __msl_FILE __files[];
+#endif
+
+#define __msl_error(str)                 \
+    {                                    \
+        fprintf(&__files[2], str);       \
+        abort();                         \
+    }
+
+#ifndef _MSL_PLACEMENT_NEW
+#define _MSL_PLACEMENT_NEW
+inline void* operator new(unsigned long, void* p) { return p; }
+#endif
+
+namespace std {
+typedef unsigned long size_t;
+typedef long ptrdiff_t;
+}
+
+#endif

@@ -1,0 +1,63 @@
+# IDE folders
+.idea/
+.vs/
+
+# Caches
+__pycache__
+.mypy_cache
+.cache/
+
+# Original files
+orig/*/*
+!orig/*/.gitkeep
+*.dol
+*.rel
+*.elf
+*.o
+*.map
+*.MAP
+
+# Build files
+build/
+.ninja_*
+build.ninja
+
+# decompctx output
+ctx.*
+*.ctx
+
+# Generated configs
+objdiff.json
+compile_commands.json
+
+# Miscellaneous
+/*.txt
+*.exe
+
+# Local virtualenv
+.venv/
+
+# Disc images and extracted game data (users supply their own copy)
+gcdata/
+ps2data/
+xboxdata/
+xboxdata_prototype/
+Simpsons Road Rage (E3 build*/
+*.iso
+*.gcm
+*.rvz
+*.ciso
+*.wbfs
+*.xbe
+*.rcf
+
+# Port build deps and output
+port/deps/
+port/build*/
+
+# Windows (PC) development backend: kept local, not published
+port/src/pc/
+
+# Local Vita test logs
+port/work/vita_logs/
+port/work/*.log

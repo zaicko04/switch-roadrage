@@ -1,0 +1,3096 @@
+[
+ {
+  "path": "game/CGameControllerSystem.cpp",
+  "start": "800058E0",
+  "end": "80006990",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGameControllerWatcher.cpp",
+  "start": "80006990",
+  "end": "80006E84",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CMappable.cpp",
+  "start": "80006E84",
+  "end": "80006FA8",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CMapper.cpp",
+  "start": "80006FA8",
+  "end": "8000720C",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CUserController.cpp",
+  "start": "8000720C",
+  "end": "80009624",
+  "funcs": 59,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CharacterDB.cpp",
+  "start": "80009624",
+  "end": "8000A244",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_8000A244.cpp",
+  "start": "8000A244",
+  "end": "8000A880",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DBLoader.cpp",
+  "start": "8000A880",
+  "end": "8000B724",
+  "funcs": 18,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DBLoader_3.cpp",
+  "start": "8000B724",
+  "end": "8000C5CC",
+  "funcs": 42,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SimpleLoad.cpp",
+  "start": "8000C5CC",
+  "end": "8000E4A8",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/VehicleDB.cpp",
+  "start": "8000E4A8",
+  "end": "80010B6C",
+  "funcs": 75,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/EventListener.cpp",
+  "start": "80010B6C",
+  "end": "800127B0",
+  "funcs": 42,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/FlowServer.cpp",
+  "start": "800127B0",
+  "end": "800132D8",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/GameLoopInfo.cpp",
+  "start": "800132D8",
+  "end": "8001757C",
+  "funcs": 55,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGameSettings.cpp",
+  "start": "8001757C",
+  "end": "80018C60",
+  "funcs": 50,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PedestrianManager.cpp",
+  "start": "80018C60",
+  "end": "80019240",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PedestrianManager_2.cpp",
+  "start": "80019240",
+  "end": "800193DC",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CAIMessageRouter.cpp",
+  "start": "800193DC",
+  "end": "800197A4",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/GameStateWatcher.cpp",
+  "start": "800197A4",
+  "end": "80019BDC",
+  "funcs": 16,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CMemoryCard.cpp",
+  "start": "80019BDC",
+  "end": "8001BB08",
+  "funcs": 46,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiUserInputHandler.cpp",
+  "start": "8001BB08",
+  "end": "8001BF0C",
+  "funcs": 2,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiHudCtf.cpp",
+  "start": "8001BF0C",
+  "end": "8001D4A0",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiHudIcon.cpp",
+  "start": "8001D4A0",
+  "end": "8001D834",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiHudMissionCounter.cpp",
+  "start": "8001D834",
+  "end": "8001DEF8",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiHudTimer.cpp",
+  "start": "8001DEF8",
+  "end": "8001EBE0",
+  "funcs": 13,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiHudScore.cpp",
+  "start": "8001EBE0",
+  "end": "8001F5A8",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiManagerFrontEnd.cpp",
+  "start": "8001F5A8",
+  "end": "80020650",
+  "funcs": 18,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiManagerInGame.cpp",
+  "start": "80020650",
+  "end": "80020EB0",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiMenu.cpp",
+  "start": "80020EB0",
+  "end": "80022CCC",
+  "funcs": 46,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlay.cpp",
+  "start": "80022CCC",
+  "end": "80022DA0",
+  "funcs": 3,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayAvoidCounter.cpp",
+  "start": "80022DA0",
+  "end": "800235A0",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayBurnsBonus.cpp",
+  "start": "800235A0",
+  "end": "800239FC",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayCollisionCounter.cpp",
+  "start": "800239FC",
+  "end": "80024204",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayCtfDestination.cpp",
+  "start": "80024204",
+  "end": "80024FFC",
+  "funcs": 18,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayCtfGameOver.cpp",
+  "start": "80024FFC",
+  "end": "80025618",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayDestination.cpp",
+  "start": "80025618",
+  "end": "800262A4",
+  "funcs": 17,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayMissionOver.cpp",
+  "start": "800262A4",
+  "end": "8002740C",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayOnePlayerCountdown.cpp",
+  "start": "8002740C",
+  "end": "80027A98",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayOnePlayerGameOver.cpp",
+  "start": "80027A98",
+  "end": "80027FF8",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayPickupWarning.cpp",
+  "start": "80027FF8",
+  "end": "80028444",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayTimeBonus.cpp",
+  "start": "80028444",
+  "end": "80028B74",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayTripBonus.cpp",
+  "start": "80028B74",
+  "end": "80029438",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayTripStyle.cpp",
+  "start": "80029438",
+  "end": "80029990",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiOverlayTripTimer.cpp",
+  "start": "80029990",
+  "end": "8002A1B0",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiPauseMenu.cpp",
+  "start": "8002A1B0",
+  "end": "8002CCF4",
+  "funcs": 51,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiSaveLoad.cpp",
+  "start": "8002CCF4",
+  "end": "800320B4",
+  "funcs": 24,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreen.cpp",
+  "start": "800320B4",
+  "end": "80032230",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenBackground.cpp",
+  "start": "80032230",
+  "end": "80032DF8",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenBurnsNIS.cpp",
+  "start": "80032DF8",
+  "end": "800332D8",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenChooseCharacter.cpp",
+  "start": "800332D8",
+  "end": "8003623C",
+  "funcs": 30,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenChooseCharacterSinglePlayer.cpp",
+  "start": "8003623C",
+  "end": "80036684",
+  "funcs": 24,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenChooseCharacterTwoPlayers.cpp",
+  "start": "80036684",
+  "end": "80036F04",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenChooseLocation.cpp",
+  "start": "80036F04",
+  "end": "80037B38",
+  "funcs": 13,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenCredits.cpp",
+  "start": "80037B38",
+  "end": "800398B4",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenGameLength.cpp",
+  "start": "800398B4",
+  "end": "8003A020",
+  "funcs": 17,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenHighScores.cpp",
+  "start": "8003A020",
+  "end": "8003B100",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenLoad.cpp",
+  "start": "8003B100",
+  "end": "8003D6E0",
+  "funcs": 45,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenMainMenu.cpp",
+  "start": "8003D6E0",
+  "end": "8003E114",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenMenu.cpp",
+  "start": "8003E114",
+  "end": "8003E7C4",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenMissions.cpp",
+  "start": "8003E7C4",
+  "end": "8003EED8",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenOptions.cpp",
+  "start": "8003EED8",
+  "end": "80042FE4",
+  "funcs": 46,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenProgress.cpp",
+  "start": "80042FE4",
+  "end": "80044C40",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenRatings.cpp",
+  "start": "80044C40",
+  "end": "800452D8",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenSave.cpp",
+  "start": "800452D8",
+  "end": "8004736C",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenSplash.cpp",
+  "start": "8004736C",
+  "end": "800478B0",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenUnlock.cpp",
+  "start": "800478B0",
+  "end": "80047EC4",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiScreenUnlockNeighborhood.cpp",
+  "start": "80047EC4",
+  "end": "80048218",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiSequencerAction.cpp",
+  "start": "80048218",
+  "end": "80048E68",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiSpinningDigits_2.cpp",
+  "start": "80048E68",
+  "end": "800496CC",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiSprite.cpp",
+  "start": "800496CC",
+  "end": "80049A48",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiSystem.cpp",
+  "start": "80049A48",
+  "end": "8004B278",
+  "funcs": 43,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNameEntry.cpp",
+  "start": "8004B278",
+  "end": "8004B7BC",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_8004B7BC.cpp",
+  "start": "8004B7BC",
+  "end": "8004B7F8",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CMappable_2.cpp",
+  "start": "8004B7F8",
+  "end": "8004BFA8",
+  "funcs": 21,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGuiWindow.cpp",
+  "start": "8004BFA8",
+  "end": "8004C6C4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNis.cpp",
+  "start": "8004C6C4",
+  "end": "8004CD18",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNisPlayer.cpp",
+  "start": "8004CD18",
+  "end": "8004D8E0",
+  "funcs": 31,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNisManager.cpp",
+  "start": "8004D8E0",
+  "end": "8004E470",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/FMVPlayer.cpp",
+  "start": "8004E470",
+  "end": "8004ED28",
+  "funcs": 15,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/FMVControllerWatcher.cpp",
+  "start": "8004ED28",
+  "end": "8004EF4C",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CPresentationManager.cpp",
+  "start": "8004EF4C",
+  "end": "8004F888",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LoadManager.cpp",
+  "start": "8004F888",
+  "end": "80050E40",
+  "funcs": 25,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cProfiler.cpp",
+  "start": "80050E40",
+  "end": "80050EFC",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DebugInfo.cpp",
+  "start": "80050EFC",
+  "end": "800527D0",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tSafeEntityCaster_tTypeFace_.cpp",
+  "start": "800527D0",
+  "end": "80052A8C",
+  "funcs": 3,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DrawPassenger.cpp",
+  "start": "80052A8C",
+  "end": "80053090",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DrawTraffic.cpp",
+  "start": "80053090",
+  "end": "800538F0",
+  "funcs": 13,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DrawTrigger.cpp",
+  "start": "800538F0",
+  "end": "8005460C",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/GeoSorter.cpp",
+  "start": "8005460C",
+  "end": "8005479C",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cGridCell.cpp",
+  "start": "8005479C",
+  "end": "80054B5C",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cGridLoader.cpp",
+  "start": "80054B5C",
+  "end": "8005879C",
+  "funcs": 59,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/tIntersectMesh.cpp",
+  "start": "8005879C",
+  "end": "80059F20",
+  "funcs": 23,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cRenderEngine.cpp",
+  "start": "80059F20",
+  "end": "8005BAA0",
+  "funcs": 34,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SimpsonGeometry.cpp",
+  "start": "8005BAA0",
+  "end": "8005C68C",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cGridManager.cpp",
+  "start": "8005C68C",
+  "end": "8005D7D4",
+  "funcs": 23,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cGridRenderable.cpp",
+  "start": "8005D7D4",
+  "end": "8005E048",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/VehicleRender.cpp",
+  "start": "8005E048",
+  "end": "8005E280",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/cDrawObject.cpp",
+  "start": "8005E280",
+  "end": "8005ECE0",
+  "funcs": 26,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TireSFX.cpp",
+  "start": "8005ECE0",
+  "end": "80061D60",
+  "funcs": 26,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Horizon.cpp",
+  "start": "80061D60",
+  "end": "80062244",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/ParticleEffects.cpp",
+  "start": "80062244",
+  "end": "80062D34",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SFXManager.cpp",
+  "start": "80062D34",
+  "end": "8006355C",
+  "funcs": 15,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/duckInfo.cpp",
+  "start": "8006355C",
+  "end": "800637DC",
+  "funcs": 10,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/GlobalSound.cpp",
+  "start": "800637DC",
+  "end": "80065518",
+  "funcs": 85,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LevelSound.cpp",
+  "start": "80065518",
+  "end": "80066D24",
+  "funcs": 85,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PlayerManager.cpp",
+  "start": "80066D24",
+  "end": "80067904",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/soundPlayer.cpp",
+  "start": "80067904",
+  "end": "8006A870",
+  "funcs": 51,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PlayList.cpp",
+  "start": "8006A870",
+  "end": "8006B9D8",
+  "funcs": 34,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/ragePlayList.cpp",
+  "start": "8006B9D8",
+  "end": "8006C500",
+  "funcs": 21,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/soundInfo.cpp",
+  "start": "8006C500",
+  "end": "8006CFDC",
+  "funcs": 60,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CSoundWrapper.cpp",
+  "start": "8006CFDC",
+  "end": "8006F370",
+  "funcs": 51,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CSoundWrapper_2.cpp",
+  "start": "8006F370",
+  "end": "8006F614",
+  "funcs": 13,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/tWorldObjectCollisionSound.cpp",
+  "start": "8006F614",
+  "end": "80070364",
+  "funcs": 20,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/voiceDialogManager.cpp",
+  "start": "80070364",
+  "end": "80071214",
+  "funcs": 29,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DialogQueue.cpp",
+  "start": "80071214",
+  "end": "80073470",
+  "funcs": 54,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/driverDialog.cpp",
+  "start": "80073470",
+  "end": "800739BC",
+  "funcs": 29,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/passengerDialog.cpp",
+  "start": "800739BC",
+  "end": "800744C4",
+  "funcs": 52,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/pedestrianDialog.cpp",
+  "start": "800744C4",
+  "end": "800749F4",
+  "funcs": 35,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/QueueItem.cpp",
+  "start": "800749F4",
+  "end": "80075560",
+  "funcs": 31,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_800757A4.cpp",
+  "start": "80075560",
+  "end": "800757E0",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_800757E0.cpp",
+  "start": "800757E0",
+  "end": "80076E80",
+  "funcs": 27,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CCarEngineController.cpp",
+  "start": "80076E80",
+  "end": "8007760C",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CCarEngineSoundRender.cpp",
+  "start": "8007760C",
+  "end": "800786F0",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CarSound.cpp",
+  "start": "800786F0",
+  "end": "80078EF0",
+  "funcs": 27,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/ClipInfo.cpp",
+  "start": "80078EF0",
+  "end": "80079714",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/fCarPlayer.cpp",
+  "start": "80079714",
+  "end": "8007B550",
+  "funcs": 61,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CGameTimer.cpp",
+  "start": "8007B550",
+  "end": "8007B690",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNavArrow.cpp",
+  "start": "8007B690",
+  "end": "8007BBD4",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/NavSolver.cpp",
+  "start": "8007BBD4",
+  "end": "8007C7B8",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNavManager.cpp",
+  "start": "8007C7B8",
+  "end": "8007DE1C",
+  "funcs": 24,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CNavMap.cpp",
+  "start": "8007DE1C",
+  "end": "8007F2EC",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/NAVLoader.cpp",
+  "start": "8007F2EC",
+  "end": "8007F8AC",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CameraSpline.cpp",
+  "start": "8007F8AC",
+  "end": "8007FCE4",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CameraSplineLoader.cpp",
+  "start": "8007FCE4",
+  "end": "8008010C",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CAIMessageRouter_2.cpp",
+  "start": "8008010C",
+  "end": "8008027C",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/tAIMoveableObject.cpp",
+  "start": "8008027C",
+  "end": "80082484",
+  "funcs": 68,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/tAITarget.cpp",
+  "start": "80082484",
+  "end": "800827B0",
+  "funcs": 2,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/tMoveableObject.cpp",
+  "start": "800827B0",
+  "end": "80082D44",
+  "funcs": 20,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Passenger_2.cpp",
+  "start": "80082D44",
+  "end": "8008696C",
+  "funcs": 54,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Pedestrian.cpp",
+  "start": "8008696C",
+  "end": "80087A54",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PedestrianManager_3.cpp",
+  "start": "80087A54",
+  "end": "80088B54",
+  "funcs": 15,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhBasicObjParam.cpp",
+  "start": "80088B54",
+  "end": "8008AB38",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/tWorldObject.cpp",
+  "start": "8008AB38",
+  "end": "8008C1AC",
+  "funcs": 48,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/BurnsAi.cpp",
+  "start": "8008C1AC",
+  "end": "8008CEEC",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/AvoidObstacles.cpp",
+  "start": "8008CEEC",
+  "end": "8008DB0C",
+  "funcs": 16,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DialogManager.cpp",
+  "start": "8008DB0C",
+  "end": "8008F350",
+  "funcs": 30,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhizAICollSolver.cpp",
+  "start": "8008F350",
+  "end": "80090D14",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhizSim.cpp",
+  "start": "80090D14",
+  "end": "80091DB8",
+  "funcs": 17,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Traffic.cpp",
+  "start": "80091DB8",
+  "end": "80093368",
+  "funcs": 29,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TrafficManager.cpp",
+  "start": "80093368",
+  "end": "800950CC",
+  "funcs": 34,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Lane.cpp",
+  "start": "800950CC",
+  "end": "80096EF0",
+  "funcs": 62,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LaneManager.cpp",
+  "start": "80096EF0",
+  "end": "800978BC",
+  "funcs": 18,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TripManager.cpp",
+  "start": "800978BC",
+  "end": "8009AD20",
+  "funcs": 43,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CtfManager.cpp",
+  "start": "8009AD20",
+  "end": "8009CE10",
+  "funcs": 33,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TripMission.cpp",
+  "start": "8009CE10",
+  "end": "8009DBE4",
+  "funcs": 30,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/MissionManager.cpp",
+  "start": "8009DBE4",
+  "end": "8009F4B0",
+  "funcs": 39,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Player.cpp",
+  "start": "8009F4B0",
+  "end": "8009FCFC",
+  "funcs": 17,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SuperCam.cpp",
+  "start": "8009FCFC",
+  "end": "800A2E60",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_800A35F8.cpp",
+  "start": "800A2E60",
+  "end": "800A3618",
+  "funcs": 13,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_800A3618.cpp",
+  "start": "800A3618",
+  "end": "800A427C",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SuperCam_2.cpp",
+  "start": "800A427C",
+  "end": "800A4B0C",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SuperCamDefLoader.cpp",
+  "start": "800A4B0C",
+  "end": "800A4F90",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Locator.cpp",
+  "start": "800A4F90",
+  "end": "800A533C",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LocatorLoader.cpp",
+  "start": "800A533C",
+  "end": "800A635C",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LocatorCountLoader.cpp",
+  "start": "800A635C",
+  "end": "800A6544",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Locator_2.cpp",
+  "start": "800A6544",
+  "end": "800A7B34",
+  "funcs": 51,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TriggerVolume.cpp",
+  "start": "800A7B34",
+  "end": "800A86E0",
+  "funcs": 18,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TriggerVolumeLoader.cpp",
+  "start": "800A86E0",
+  "end": "800A8CB4",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TriggerVolumeTracker.cpp",
+  "start": "800A8CB4",
+  "end": "800AA0A4",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SplineLoader.cpp",
+  "start": "800AA0A4",
+  "end": "800AA5AC",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/VehicleAIRenderData.cpp",
+  "start": "800AA5AC",
+  "end": "800AE3EC",
+  "funcs": 22,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_800AE3EC.cpp",
+  "start": "800AE3EC",
+  "end": "800B0D1C",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Vehicle.cpp",
+  "start": "800B0D1C",
+  "end": "800B4F3C",
+  "funcs": 42,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/VehicleWheel.cpp",
+  "start": "800B4F3C",
+  "end": "800B5E40",
+  "funcs": 13,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/AiPlayer.cpp",
+  "start": "800B5E40",
+  "end": "800B64CC",
+  "funcs": 15,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DriverScript.cpp",
+  "start": "800B64CC",
+  "end": "800B9870",
+  "funcs": 66,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/AiVehicle.cpp",
+  "start": "800B9870",
+  "end": "800B9A94",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/BurnsDriverAi.cpp",
+  "start": "800B9A94",
+  "end": "800BA654",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/BusDriverAi.cpp",
+  "start": "800BA654",
+  "end": "800BAF4C",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DriverAi.cpp",
+  "start": "800BAF4C",
+  "end": "800BBB04",
+  "funcs": 16,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDriverScriptLoader.cpp",
+  "start": "800BBB04",
+  "end": "800BC160",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tScriptLoader.cpp",
+  "start": "800BC160",
+  "end": "800BC38C",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CPrimGroupShadow.cpp",
+  "start": "800BC38C",
+  "end": "800BE7D0",
+  "funcs": 47,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/AnimatingObject.cpp",
+  "start": "800BE7D0",
+  "end": "800BF0DC",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CameraChain.cpp",
+  "start": "800BF0DC",
+  "end": "800C0370",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CameraChainLoader.cpp",
+  "start": "800C0370",
+  "end": "800C0868",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DataLoadManager.cpp",
+  "start": "800C0868",
+  "end": "800C23E0",
+  "funcs": 27,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DynamicDataObj.cpp",
+  "start": "800C23E0",
+  "end": "800C3D44",
+  "funcs": 35,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DynamicEventTriggerMaker.cpp",
+  "start": "800C3D44",
+  "end": "800C4DC8",
+  "funcs": 15,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/CMemoryCardManager.cpp",
+  "start": "800C4DC8",
+  "end": "800C5960",
+  "funcs": 23,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/BlackMagicLoader.cpp",
+  "start": "800C5960",
+  "end": "800C5AE0",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/malloc.cpp",
+  "start": "800C5AE0",
+  "end": "800C69AC",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/BootCheck.cpp",
+  "start": "800C69AC",
+  "end": "800C6BFC",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/MCControllerWatcher.cpp",
+  "start": "800C6BFC",
+  "end": "800C6E3C",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/GCNManager.cpp",
+  "start": "800C6E3C",
+  "end": "800C78CC",
+  "funcs": 25,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/GCNErrorScreen.cpp",
+  "start": "800C78CC",
+  "end": "800C8298",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LanguageSelect.cpp",
+  "start": "800C8298",
+  "end": "800C8E14",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/LanguageSelectControllerWatcher.cpp",
+  "start": "800C8E14",
+  "end": "800C9178",
+  "funcs": 844,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/TextBible.cpp",
+  "start": "800C9178",
+  "end": "800C9730",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeBoundedDrawable.cpp",
+  "start": "801053E0",
+  "end": "80105C2C",
+  "funcs": 38,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/Scrooby_FeProjectChunkHandler.cpp",
+  "start": "80105C2C",
+  "end": "8010788C",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeDrawable.cpp",
+  "start": "8010788C",
+  "end": "80108AB0",
+  "funcs": 64,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeEntity.cpp",
+  "start": "80108AB0",
+  "end": "80108C48",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeGroup.cpp",
+  "start": "80108C48",
+  "end": "80109430",
+  "funcs": 34,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeLayer.cpp",
+  "start": "80109430",
+  "end": "80109830",
+  "funcs": 26,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeMovie.cpp",
+  "start": "80109830",
+  "end": "80109EF4",
+  "funcs": 51,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeOwner.cpp",
+  "start": "80109EF4",
+  "end": "8010AA6C",
+  "funcs": 37,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FePage.cpp",
+  "start": "8010AA6C",
+  "end": "8010B50C",
+  "funcs": 64,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeParent.cpp",
+  "start": "8010B50C",
+  "end": "8010C164",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FePolygon.cpp",
+  "start": "8010C164",
+  "end": "8010CE20",
+  "funcs": 71,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeProject.cpp",
+  "start": "8010CE20",
+  "end": "8010DD24",
+  "funcs": 39,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeProjectLoader.cpp",
+  "start": "8010DD24",
+  "end": "8011022C",
+  "funcs": 25,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FePure3dObject.cpp",
+  "start": "8011022C",
+  "end": "80111208",
+  "funcs": 59,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeResourceEntry.cpp",
+  "start": "80111208",
+  "end": "801112DC",
+  "funcs": 2,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeResourceUser.cpp",
+  "start": "801112DC",
+  "end": "80111A38",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeScreen.cpp",
+  "start": "80111A38",
+  "end": "801121DC",
+  "funcs": 56,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeSprite.cpp",
+  "start": "801121DC",
+  "end": "80112B2C",
+  "funcs": 42,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeText.cpp",
+  "start": "80112B2C",
+  "end": "801142A0",
+  "funcs": 72,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeResourceTextBible.cpp",
+  "start": "801142A0",
+  "end": "8011492C",
+  "funcs": 77,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/tLinearTable.cpp",
+  "start": "8011492C",
+  "end": "8011513C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeTextBibleTable.cpp",
+  "start": "8011513C",
+  "end": "80115628",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/Pure2D_Core.cpp",
+  "start": "80115628",
+  "end": "80117114",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDrawable.cpp",
+  "start": "80117114",
+  "end": "80117528",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeResourceManager.cpp",
+  "start": "80117528",
+  "end": "8011C350",
+  "funcs": 107,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeTextStyle.cpp",
+  "start": "8011C350",
+  "end": "8011C50C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/App.cpp",
+  "start": "8011C50C",
+  "end": "8011C5D0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/UnicodeChar.cpp",
+  "start": "8011C5D0",
+  "end": "8011C720",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeStringBuffer.cpp",
+  "start": "8011C720",
+  "end": "8011D2F0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeString.cpp",
+  "start": "8011D2F0",
+  "end": "8011D890",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/AsyncFileLoader.cpp",
+  "start": "8011D890",
+  "end": "8011DD8C",
+  "funcs": 81,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeDebug.cpp",
+  "start": "8011DD8C",
+  "end": "8011DD98",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeJustification.cpp",
+  "start": "8011DD98",
+  "end": "8011DE4C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "scrooby/FeAllocatesMemory.cpp",
+  "start": "8011DE4C",
+  "end": "8011DF58",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/XMLNode.cpp",
+  "start": "8011DF58",
+  "end": "8011EC3C",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/XMLTree.cpp",
+  "start": "8011EC3C",
+  "end": "8011F438",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Console_tFunction.cpp",
+  "start": "8011F438",
+  "end": "8011FC64",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Console_ObjectScripter.cpp",
+  "start": "8011FC64",
+  "end": "8012167C",
+  "funcs": 71,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Console_ObjectScripterTypes.cpp",
+  "start": "8012167C",
+  "end": "80122020",
+  "funcs": 23,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_80122020.cpp",
+  "start": "80122020",
+  "end": "801224EC",
+  "funcs": 6,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhPairEl.cpp",
+  "start": "801224EC",
+  "end": "80122EB0",
+  "funcs": 1,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhCollDetect.cpp",
+  "start": "80122EB0",
+  "end": "80124EB8",
+  "funcs": 21,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhCollDetectSub.cpp",
+  "start": "80124EB8",
+  "end": "80128404",
+  "funcs": 25,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhCollEl.cpp",
+  "start": "80128404",
+  "end": "8012BA5C",
+  "funcs": 68,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhCollSolver.cpp",
+  "start": "8012BA5C",
+  "end": "8012C930",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhComposite.cpp",
+  "start": "8012C930",
+  "end": "8012D808",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhOneDOFData.cpp",
+  "start": "8012D808",
+  "end": "8012FD3C",
+  "funcs": 103,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhLoader.cpp",
+  "start": "8012FD3C",
+  "end": "80131B9C",
+  "funcs": 27,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhLRgdBody.cpp",
+  "start": "80131B9C",
+  "end": "8013263C",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhMovObj.cpp",
+  "start": "8013263C",
+  "end": "80132E98",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhBasicObj.cpp",
+  "start": "80132E98",
+  "end": "80133F54",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhParticle.cpp",
+  "start": "80133F54",
+  "end": "801348B8",
+  "funcs": 83,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhRgdBody.cpp",
+  "start": "801348B8",
+  "end": "80136414",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhSubSTreeObj.cpp",
+  "start": "80136414",
+  "end": "80139624",
+  "funcs": 43,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhWorldState.cpp",
+  "start": "80139624",
+  "end": "80139708",
+  "funcs": 2,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhSTreeObj.cpp",
+  "start": "80139708",
+  "end": "8013BE24",
+  "funcs": 92,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhSymMat.cpp",
+  "start": "8013BE24",
+  "end": "8013C65C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhWorld.cpp",
+  "start": "8013C65C",
+  "end": "8013DBD4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhCollElDraw.cpp",
+  "start": "8013DBD4",
+  "end": "8013E678",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/Scenegraph_Drawable.cpp",
+  "start": "8013E678",
+  "end": "8013E794",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/AccessCounter.cpp",
+  "start": "8013E794",
+  "end": "8013EDD0",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/PhUnits.cpp",
+  "start": "8013EDD0",
+  "end": "8013F83C",
+  "funcs": 28,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/VoidPList.cpp",
+  "start": "8013F83C",
+  "end": "8013FCD0",
+  "funcs": 38,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/DebugStream.cpp",
+  "start": "8013FCD0",
+  "end": "801400C0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPlatform.cpp",
+  "start": "801400C0",
+  "end": "8014057C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tBillboardQuad.cpp",
+  "start": "8014057C",
+  "end": "80140F64",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tBMPHandler.cpp",
+  "start": "80140F64",
+  "end": "80141AF4",
+  "funcs": 12,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tCamera.cpp",
+  "start": "80141AF4",
+  "end": "80142780",
+  "funcs": 26,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tChunkFile.cpp",
+  "start": "80142780",
+  "end": "80142CA8",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tContext.cpp",
+  "start": "80142CA8",
+  "end": "80143594",
+  "funcs": 15,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDebugDraw.cpp",
+  "start": "80143594",
+  "end": "80145608",
+  "funcs": 7,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDirectionalLight.cpp",
+  "start": "80145608",
+  "end": "801457E4",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDrawable_2.cpp",
+  "start": "801457E4",
+  "end": "80146390",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDrawList.cpp",
+  "start": "80146390",
+  "end": "80146A00",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDXTNHandler.cpp",
+  "start": "80146A00",
+  "end": "80146E40",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tEntity.cpp",
+  "start": "80146E40",
+  "end": "80146FA4",
+  "funcs": 5,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tEntityTable.cpp",
+  "start": "80146FA4",
+  "end": "80147B10",
+  "funcs": 17,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tFile.cpp",
+  "start": "80147B10",
+  "end": "801482F0",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tFileFTT.cpp",
+  "start": "801482F0",
+  "end": "8014910C",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tFont.cpp",
+  "start": "8014910C",
+  "end": "80149D48",
+  "funcs": 11,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tGlyphArray.cpp",
+  "start": "80149D48",
+  "end": "8014A474",
+  "funcs": 16,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tGameAttr.cpp",
+  "start": "8014A474",
+  "end": "8014AED4",
+  "funcs": 8,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tGeometry.cpp",
+  "start": "8014AED4",
+  "end": "8014B9E4",
+  "funcs": 14,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tImage.cpp",
+  "start": "8014B9E4",
+  "end": "8014CCE0",
+  "funcs": 42,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tImageConverter.cpp",
+  "start": "8014CCE0",
+  "end": "8014DF40",
+  "funcs": 17,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tImageHandler.cpp",
+  "start": "8014DF40",
+  "end": "8014F88C",
+  "funcs": 37,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tImageFont.cpp",
+  "start": "8014F88C",
+  "end": "8014FD2C",
+  "funcs": 4,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tInventory.cpp",
+  "start": "8014FD2C",
+  "end": "8015099C",
+  "funcs": 21,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tIPUHandler.cpp",
+  "start": "8015099C",
+  "end": "80150CD8",
+  "funcs": 9,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tLight.cpp",
+  "start": "80150CD8",
+  "end": "80151BF0",
+  "funcs": 19,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tLoadManager.cpp",
+  "start": "80151BF0",
+  "end": "80153368",
+  "funcs": 32,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tLocator.cpp",
+  "start": "80153368",
+  "end": "801535EC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/lzr.cpp",
+  "start": "801535EC",
+  "end": "801537EC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tMatrixStack.cpp",
+  "start": "801537EC",
+  "end": "801545B4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tMemHeap.cpp",
+  "start": "801545B4",
+  "end": "8015491C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPNGHandler.cpp",
+  "start": "8015491C",
+  "end": "80155774",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPointCamera.cpp",
+  "start": "80155774",
+  "end": "80155ADC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPointLight.cpp",
+  "start": "80155ADC",
+  "end": "80155D3C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPrimGroup.cpp",
+  "start": "80155D3C",
+  "end": "8015A268",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tRawImageHandler.cpp",
+  "start": "8015A268",
+  "end": "8015A45C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tRefCounted.cpp",
+  "start": "8015A45C",
+  "end": "8015A510",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tShader.cpp",
+  "start": "8015A510",
+  "end": "8015B94C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tSpotLight.cpp",
+  "start": "8015B94C",
+  "end": "8015BCD8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tSprite.cpp",
+  "start": "8015BCD8",
+  "end": "8015E2F0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tTargaHandler.cpp",
+  "start": "8015E2F0",
+  "end": "8015E958",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tTextString.cpp",
+  "start": "8015E958",
+  "end": "8015EDAC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tTexture.cpp",
+  "start": "8015EDAC",
+  "end": "8015FC48",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tTextureFont.cpp",
+  "start": "8015FC48",
+  "end": "80161C50",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tTypeFace.cpp",
+  "start": "80161C50",
+  "end": "801633CC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/utility.cpp",
+  "start": "801633CC",
+  "end": "80163530",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tVectorCamera.cpp",
+  "start": "80163530",
+  "end": "80163758",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tVertexList.cpp",
+  "start": "80163758",
+  "end": "8016443C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tView.cpp",
+  "start": "8016443C",
+  "end": "80164B58",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tFrameController.cpp",
+  "start": "80164B58",
+  "end": "80166CBC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tCameraAnimation.cpp",
+  "start": "80166CBC",
+  "end": "80167820",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tChannel.cpp",
+  "start": "80167820",
+  "end": "8016A570",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tCompoundMesh.cpp",
+  "start": "8016A570",
+  "end": "8016B028",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tCompositeDrawable.cpp",
+  "start": "8016B028",
+  "end": "8016C7AC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tDrawablePose.cpp",
+  "start": "8016C7AC",
+  "end": "8016C950",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tEvent.cpp",
+  "start": "8016C950",
+  "end": "8016CBAC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tEventAnimation.cpp",
+  "start": "8016CBAC",
+  "end": "8016D2C4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tExpression.cpp",
+  "start": "8016D2C4",
+  "end": "8016E6B0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tExpressionAnimation.cpp",
+  "start": "8016E6B0",
+  "end": "8016F630",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tLightAnimation.cpp",
+  "start": "8016F630",
+  "end": "8017020C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tMultiController.cpp",
+  "start": "8017020C",
+  "end": "80170C90",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPolySkin.cpp",
+  "start": "80170C90",
+  "end": "8017159C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPose.cpp",
+  "start": "8017159C",
+  "end": "8017198C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPoseAnimation.cpp",
+  "start": "8017198C",
+  "end": "80172EBC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tPoseExpressionMixer.cpp",
+  "start": "80172EBC",
+  "end": "801738F8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tSequencer.cpp",
+  "start": "801738F8",
+  "end": "80178BB8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tSkeleton.cpp",
+  "start": "80178BB8",
+  "end": "801793B0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tTextureAnimation.cpp",
+  "start": "801793B0",
+  "end": "80179A44",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tVertexOffsetAnimation.cpp",
+  "start": "80179A44",
+  "end": "80179DAC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tVertexOffsetExpression.cpp",
+  "start": "80179DAC",
+  "end": "8017B180",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tVisibilityAnimation.cpp",
+  "start": "8017B180",
+  "end": "8017BDB0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tOpticEffect.cpp",
+  "start": "8017BDB0",
+  "end": "8017C3F0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tCorona.cpp",
+  "start": "8017C3F0",
+  "end": "8017CB04",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tLensFlare.cpp",
+  "start": "8017CB04",
+  "end": "8017D33C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tCoronaLoader.cpp",
+  "start": "8017D33C",
+  "end": "8017E4A8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tEffectController.cpp",
+  "start": "8017E4A8",
+  "end": "8017E85C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticleArray.cpp",
+  "start": "8017E85C",
+  "end": "8017F178",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tGenerator.cpp",
+  "start": "8017F178",
+  "end": "80180530",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticleSystemLoader.cpp",
+  "start": "80180530",
+  "end": "80184EF0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticleSystem.cpp",
+  "start": "80184EF0",
+  "end": "801861A0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticle.cpp",
+  "start": "801861A0",
+  "end": "801863E0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticleForce.cpp",
+  "start": "801863E0",
+  "end": "80188520",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticleUtil.cpp",
+  "start": "80188520",
+  "end": "80188A28",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tEmitter.cpp",
+  "start": "80188A28",
+  "end": "8018E1B0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/tParticleCollision.cpp",
+  "start": "8018E1B0",
+  "end": "8018FC1C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/sgTransformAnimation.cpp",
+  "start": "8018FC1C",
+  "end": "801907B0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "pure3d/scenegraph.cpp",
+  "start": "801907B0",
+  "end": "80193550",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcContext.cpp",
+  "start": "80193550",
+  "end": "801963DC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcDevice.cpp",
+  "start": "801963DC",
+  "end": "801967E0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcDisplay.cpp",
+  "start": "801967E0",
+  "end": "80196D9C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcSurface.cpp",
+  "start": "80196D9C",
+  "end": "80196FF0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcSkinBuffer.cpp",
+  "start": "80196FF0",
+  "end": "80198EF4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcMISkinBuffer.cpp",
+  "start": "80198EF4",
+  "end": "80199864",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcTexture.cpp",
+  "start": "80199864",
+  "end": "8019AFB4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcExtBufferCopy.cpp",
+  "start": "8019AFB4",
+  "end": "8019B7D4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/SimpleShader.cpp",
+  "start": "8019B7D4",
+  "end": "8019C984",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/ShadowShader.cpp",
+  "start": "8019C984",
+  "end": "8019CE30",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcLightMapShader.cpp",
+  "start": "8019CE30",
+  "end": "8019DFD8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/gcErrorShader.cpp",
+  "start": "8019DFD8",
+  "end": "8019E218",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/pddiBaseContext.cpp",
+  "start": "8019E218",
+  "end": "801A0D4C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/pddiExtMemRegistration.cpp",
+  "start": "801A0D4C",
+  "end": "801A0E9C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/pddiBaseShader.cpp",
+  "start": "801A0E9C",
+  "end": "801A18F4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/pddiDebugFont.cpp",
+  "start": "801A18F4",
+  "end": "801A1D94",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/pddiObject.cpp",
+  "start": "801A1D94",
+  "end": "801A1EEC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radmath/matrix.cpp",
+  "start": "801A1EEC",
+  "end": "801A2E08",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radmath/quaternion.cpp",
+  "start": "801A2E08",
+  "end": "801A35A8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radmath/random.cpp",
+  "start": "801A35A8",
+  "end": "801A3770",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radmath/util.cpp",
+  "start": "801A3770",
+  "end": "801A3AF8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radmath/vector.cpp",
+  "start": "801A3AF8",
+  "end": "801A3F00",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "game/unk_801D03E4.cpp",
+  "start": "801D03E4",
+  "end": "801D0420",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/dispatcher.cpp",
+  "start": "801D0420",
+  "end": "801D0844",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/externalmemoryheap.cpp",
+  "start": "801D0844",
+  "end": "801D1340",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/externalmemoryobject.cpp",
+  "start": "801D1340",
+  "end": "801D148C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/memorymanager.cpp",
+  "start": "801D148C",
+  "end": "801D16B0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/memorypool.cpp",
+  "start": "801D16B0",
+  "end": "801D1D78",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radobjectbtree.cpp",
+  "start": "801D1D78",
+  "end": "801D2C80",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radobjectlist.cpp",
+  "start": "801D2C80",
+  "end": "801D31E0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radweakcallbackwrapper.cpp",
+  "start": "801D31E0",
+  "end": "801D33A8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radweakinterfacewrapper.cpp",
+  "start": "801D33A8",
+  "end": "801D355C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/debugconsole.cpp",
+  "start": "801D355C",
+  "end": "801D4260",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/functionlist.cpp",
+  "start": "801D4260",
+  "end": "801D45B8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/remotecommandserver.cpp",
+  "start": "801D45B8",
+  "end": "801D4CEC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/remotecommandtarget.cpp",
+  "start": "801D4CEC",
+  "end": "801D56E0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/controllerbuffer.cpp",
+  "start": "801D56E0",
+  "end": "801D5AEC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radcontrollergcn.cpp",
+  "start": "801D5AEC",
+  "end": "801D7F08",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radremotedrive.cpp",
+  "start": "801D7F08",
+  "end": "801D9260",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radcementlibrary.cpp",
+  "start": "801D9260",
+  "end": "801DA12C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/raddrive.cpp",
+  "start": "801DA12C",
+  "end": "801DB0CC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radrequests.cpp",
+  "start": "801DB0CC",
+  "end": "801DDD40",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radfile.cpp",
+  "start": "801DDD40",
+  "end": "801DE440",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radinstancedrive.cpp",
+  "start": "801DE440",
+  "end": "801DEBF0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radgcndvddrive.cpp",
+  "start": "801DEBF0",
+  "end": "801DF3AC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radgcnmemcarddrive.cpp",
+  "start": "801DF3AC",
+  "end": "801E29A8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radstring.cpp",
+  "start": "801E29A8",
+  "end": "801E33B0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radplatform.cpp",
+  "start": "801E33B0",
+  "end": "801E3854",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radtimer.cpp",
+  "start": "801E3854",
+  "end": "801E40D8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/raddbgcomstubs.cpp",
+  "start": "801E40D8",
+  "end": "801E40E8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radscript.cpp",
+  "start": "801E40E8",
+  "end": "801E5A00",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radremotescript.cpp",
+  "start": "801E5A00",
+  "end": "801E5F70",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radnamespace.cpp",
+  "start": "801E5F70",
+  "end": "801E6BB8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radfactory.cpp",
+  "start": "801E6BB8",
+  "end": "801E6EA4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfoinstancemethod.cpp",
+  "start": "801E6EA4",
+  "end": "801E7218",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfo.cpp",
+  "start": "801E7218",
+  "end": "801E789C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfoloader.cpp",
+  "start": "801E789C",
+  "end": "801E85D0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfomethod.cpp",
+  "start": "801E85D0",
+  "end": "801E8AE8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfoenum.cpp",
+  "start": "801E8AE8",
+  "end": "801E8FB4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfoparam.cpp",
+  "start": "801E8FB4",
+  "end": "801E9368",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfointliteral.cpp",
+  "start": "801E9368",
+  "end": "801E95D4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfosystem.cpp",
+  "start": "801E95D4",
+  "end": "801EA22C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/typeinfodistributor.cpp",
+  "start": "801EA22C",
+  "end": "801EA770",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundmath.cpp",
+  "start": "801EA770",
+  "end": "801EA8D0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundjukebox.cpp",
+  "start": "801EA8D0",
+  "end": "801EB4F8",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundfade.cpp",
+  "start": "801EB4F8",
+  "end": "801EC104",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundmultiplier.cpp",
+  "start": "801EC104",
+  "end": "801EC4C4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundknob.cpp",
+  "start": "801EC4C4",
+  "end": "801EC7F0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundutilregistration.cpp",
+  "start": "801EC7F0",
+  "end": "801EC8EC",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundplaylist.cpp",
+  "start": "801EC8EC",
+  "end": "801ED048",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundchannelswitch.cpp",
+  "start": "801ED048",
+  "end": "801ED42C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundutilenvelope.cpp",
+  "start": "801ED42C",
+  "end": "801ED864",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundutileventsequencer.cpp",
+  "start": "801ED864",
+  "end": "801EE7C0",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundhallistener.cpp",
+  "start": "801EE7C0",
+  "end": "801EF478",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundheader.cpp",
+  "start": "801EF478",
+  "end": "801EFD84",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundmemoryregion.cpp",
+  "start": "801EFD84",
+  "end": "801F0640",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundclip.cpp",
+  "start": "801F0640",
+  "end": "801F17A4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundclipplayer.cpp",
+  "start": "801F17A4",
+  "end": "801F2C18",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundstreamplayer.cpp",
+  "start": "801F2C18",
+  "end": "801F5248",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundbuffergcn.cpp",
+  "start": "801F5248",
+  "end": "801F5998",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundbufferasyncloadergcn.cpp",
+  "start": "801F5998",
+  "end": "801F6410",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundbufferasyncrequestgcn.cpp",
+  "start": "801F6410",
+  "end": "801F6930",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundbufferasyncclearergcn.cpp",
+  "start": "801F6930",
+  "end": "801F6E24",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundeffectgcn.cpp",
+  "start": "801F6E24",
+  "end": "801F6EE4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundhalsystemgcn.cpp",
+  "start": "801F6EE4",
+  "end": "801F7A7C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundvoicegcn.cpp",
+  "start": "801F7A7C",
+  "end": "801F97B4",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radsoundeffectstdreverbgcn.cpp",
+  "start": "801F97B4",
+  "end": "801F9D84",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/radmovie.cpp",
+  "start": "801F9D84",
+  "end": "801F9E1C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/moviereadbuffer.cpp",
+  "start": "801F9E1C",
+  "end": "801FA34C",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/movieplayerutil.cpp",
+  "start": "801FA34C",
+  "end": "801FA684",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/movieplayer.cpp",
+  "start": "801FA684",
+  "end": "801FB800",
+  "funcs": 0,
+  "status": "NonMatching"
+ },
+ {
+  "path": "radcore/movieaudiobuffer.cpp",
+  "start": "801FB800",
+  "end": "801FC300",
+  "funcs": 0,
+  "status": "NonMatching"
+ }
+]

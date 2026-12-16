@@ -1,0 +1,220 @@
+#include "frame.h"
+#include "draw.h"
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
+#define REQUIRE(x) do {if(!(x)){fprintf(stderr,"NX draw failed at %d: %s\n",__LINE__,#x);abort();}}while(0)
+enum { CAP=4*1024*1024, SLOTS=2048 };
+typedef struct Storage {
+    DkMemBlock mem;
+    DkImage image;
+    unsigned refs;
+} Storage;
+struct GfxTexture {
+    Storage *storage;
+    unsigned pitch;
+    int w,h,rows;
+};
+static DkDevice device;
+static DkCmdBuf cb;
+static DkMemBlock pool,banks[2];
+static unsigned draws,vertices;
+static unsigned used,slot,active;
+typedef struct { Storage *storage; unsigned mode; } Binding;
+static Binding held[2][SLOTS];
+static unsigned count[2];
+// A bank retains each descriptor's backing store until its GPU fence completes.
+static void drop(Storage *p){
+    if(!--p->refs){dkMemBlockDestroy(p->mem); free(p);}
+}
+static void retire(unsigned bank){
+    for(unsigned i=0;i<count[bank];i++) drop(held[bank][i].storage);
+    count[bank]=0;
+}
+static unsigned lookup[4096];
+static GfxTexture *white;
+static uint8_t *cpu;
+static DkGpuAddr gpu;
+
+static unsigned reserve(unsigned n){
+    unsigned offset=(used+255)&~255u;
+    REQUIRE(offset<=CAP && n<=CAP-offset);
+    used=offset+n;
+    return offset;
+}
+static DkMemBlock memory(unsigned size){
+    DkMemBlockMaker m;
+    dkMemBlockMakerDefaults(&m,device,(size+4095)&~4095u);
+    DkMemBlock b=dkMemBlockCreate(&m);
+    REQUIRE(b && dkMemBlockGetCpuAddr(b));
+    return b;
+}
+static Storage *allocate_storage(GfxTexture *t){
+    Storage *p=malloc(sizeof *p);
+    REQUIRE(p);
+    p->refs=1;
+    DkImageLayoutMaker m;
+    dkImageLayoutMakerDefaults(&m,device);
+    m.flags=DkImageFlags_PitchLinear;
+    m.format=DkImageFormat_RGBA8_Unorm;
+    m.dimensions[0]=t->w; m.dimensions[1]=t->h;
+    m.pitchStride=t->pitch;
+    DkImageLayout layout;
+    dkImageLayoutInitialize(&layout,&m);
+    p->mem=memory(dkImageLayoutGetSize(&layout));
+    dkImageInitialize(&p->image,&layout,p->mem,0);
+    return p;
+}
+GfxTexture *gfx_texture_create(int w,int h,int levels,int format){
+    REQUIRE(device && levels==1 && format==GFX_FORMAT_RGBA8 && w>0 && h>0 && w<=4096 && h<=4096);
+    GfxTexture *t=calloc(1,sizeof *t);
+    REQUIRE(t);
+    t->w=w; t->h=h; t->pitch=(w*4+63)&~63u;
+    t->storage=allocate_storage(t);
+    return t;
+}
+void gfx_texture_upload_rows(GfxTexture *t,int level,int y,int rows,const void *pixels){
+    REQUIRE(t && pixels && !level && y>=0 && rows>0 && rows<=t->h-y && (y==0 || y==t->rows));
+    if(!y && t->storage->refs>1){
+        Storage *old=t->storage;
+        t->storage=allocate_storage(t);
+        drop(old);
+    }
+    uint8_t *dst=dkMemBlockGetCpuAddr(t->storage->mem);
+    for(int i=0;i<rows;i++) memcpy(dst+(y+i)*t->pitch,(const uint8_t*)pixels+i*4*t->w,4*t->w);
+    t->rows=y+rows;
+}
+void gfx_texture_upload(GfxTexture *t,int level,const void *pixels){
+    REQUIRE(t);
+    gfx_texture_upload_rows(t,level,0,t->h,pixels);
+}
+void gfx_texture_destroy(GfxTexture *t){
+    if(t){drop(t->storage); free(t);}
+}
+void nx_record_init(DkDevice dev,unsigned w,unsigned h){
+    REQUIRE(!device && dev && w && h);
+    device=dev;
+    nx_frame_size(w,h);
+    for(int i=0;i<2;i++) banks[i]=memory(CAP);
+    white=gfx_texture_create(1,1,1,GFX_FORMAT_RGBA8);
+    uint32_t pixel=~0u;
+    gfx_texture_upload(white,0,&pixel);
+}
+void nx_record_start(DkCmdBuf cmd,unsigned bank){
+    REQUIRE(device && cmd && bank<2);
+    retire(bank);
+    active=bank;
+    memset(lookup,0,sizeof lookup);
+    cb=cmd;
+    pool=banks[bank];
+    cpu=dkMemBlockGetCpuAddr(pool);
+    gpu=dkMemBlockGetGpuAddr(pool);
+    used=slot=0;
+    unsigned images=reserve(SLOTS*sizeof(DkImageDescriptor));
+    unsigned samplers=reserve(SLOTS*sizeof(DkSamplerDescriptor));
+    dkCmdBufBindImageDescriptorSet(cb,gpu+images,SLOTS);
+    dkCmdBufBindSamplerDescriptorSet(cb,gpu+samplers,SLOTS);
+    const DkVtxBufferState buffer={sizeof(GfxVertex),0};
+    const DkVtxAttribState a[]={
+        {.offset=offsetof(GfxVertex,pos),.size=DkVtxAttribSize_3x32,.type=DkVtxAttribType_Float},
+        {.offset=offsetof(GfxVertex,colour),.size=DkVtxAttribSize_4x8,.type=DkVtxAttribType_Unorm},
+        {.offset=offsetof(GfxVertex,uv),.size=DkVtxAttribSize_2x32,.type=DkVtxAttribType_Float},
+        {.offset=offsetof(GfxVertex,uv)+8,.size=DkVtxAttribSize_2x32,.type=DkVtxAttribType_Float}};
+    dkCmdBufBindVtxBufferState(cb,&buffer,1);
+    dkCmdBufBindVtxAttribState(cb,a,4);
+}
+// The caller must have waited for queue completion before releasing a recording.
+void nx_record_release(void){
+    nx_frame_release();
+    retire(0); retire(1);
+    gfx_texture_destroy(white);
+    for(int i=0;i<2;i++) dkMemBlockDestroy(banks[i]);
+    pool=NULL; device=NULL; cb=NULL;
+}
+static DkResHandle texture(GfxTexture *t,unsigned s,unsigned v,bool linear){
+    REQUIRE(t && s<3 && v<3 && t->rows==t->h);
+    unsigned mode=s+3*v+9*linear;
+    unsigned at=(((uintptr_t)t->storage>>3)*2654435761u+mode)&4095;
+    while(lookup[at]){
+        unsigned i=lookup[at]-1;
+        Binding entry=held[active][i];
+        if(entry.storage==t->storage && entry.mode==mode) return dkMakeTextureHandle(i,i);
+        at=(at+1)&4095;
+    }
+    REQUIRE(slot<SLOTS);
+    lookup[at]=slot+1;
+    held[active][slot]=(Binding){t->storage,mode};
+    count[active]=slot+1;
+    t->storage->refs++;
+    DkImageView view;
+    dkImageViewDefaults(&view,&t->storage->image);
+    dkImageDescriptorInitialize((DkImageDescriptor*)cpu+slot,&view,false,false);
+    static const DkWrapMode wrapModes[]={DkWrapMode_ClampToEdge,DkWrapMode_Repeat,DkWrapMode_MirroredRepeat};
+    DkSampler sampler;
+    dkSamplerDefaults(&sampler);
+    sampler.wrapMode[0]=wrapModes[s]; sampler.wrapMode[1]=wrapModes[v];
+    if(linear) sampler.minFilter=sampler.magFilter=DkFilter_Linear;
+    dkSamplerDescriptorInitialize((DkSamplerDescriptor*)(cpu+SLOTS*sizeof(DkImageDescriptor))+slot,&sampler);
+    unsigned id=slot++;
+    return dkMakeTextureHandle(id,id);
+}
+void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uint16_t *idx,int ni){
+    nx_finish_jobs();
+    REQUIRE(pool && s && verts && nv>0 && nv<=65536 && ni>=0 && ni<=CAP/2 && (!ni || idx));
+    REQUIRE(prim>=0 && prim<=2 && s->cull<=2);
+    for(int i=0;i<ni;i++) REQUIRE(idx[i]<nv);
+    NxParams params;
+    const char *error=nx_params(s,&params);
+    if(error){fprintf(stderr,"NX draw: %s\n",error);abort();}
+    NxOutput output;
+    REQUIRE(nx_output(s,&output)==NX_OK);
+    nx_bind_output(cb,&output);
+    DkRasterizerState rs;
+    dkRasterizerStateDefaults(&rs);
+    rs.frontFace=DkFrontFace_CW;
+    rs.cullMode=s->cull;
+    dkCmdBufBindRasterizerState(cb,&rs);
+    float v[4];
+    unsigned r[4];
+    if(!nx_map_rect(s->viewport,s->scissor,v,r)) return;
+    DkViewport vp={v[0],v[1],v[2],v[3],0,1};
+    DkScissor sc={r[0],r[1],r[2],r[3]};
+    dkCmdBufSetViewports(cb,0,&vp,1);
+    dkCmdBufSetScissors(cb,0,&sc,1);
+    DkResHandle handles[2];
+    for(int i=0;i<2;i++){
+        bool active=false;
+        for(int j=0;j<s->tev.numStages;j++) active|=s->tev.stages[j].texMap==i;
+        handles[i]=active?texture(s->textures[i],s->wrapS[i],s->wrapT[i],s->linear[i]):texture(white,0,0,false);
+    }
+    dkCmdBufBindTextures(cb,DkStage_Fragment,0,handles,2);
+    unsigned u=reserve(sizeof params),b=reserve(nv*sizeof *verts);
+    memcpy(cpu+u,&params,sizeof params);
+    memcpy(cpu+b,verts,nv*sizeof *verts);
+    dkCmdBufBindUniformBuffer(cb,DkStage_Vertex,0,gpu+u,sizeof params);
+    dkCmdBufBindUniformBuffer(cb,DkStage_Fragment,0,gpu+u,sizeof params);
+    dkCmdBufBindVtxBuffer(cb,0,gpu+b,nv*sizeof *verts);
+    static const DkPrimitive primitives[]={DkPrimitive_Triangles,DkPrimitive_Lines,DkPrimitive_Points};
+    draws++; vertices+=ni?ni:nv;
+    if(ni){
+        unsigned off=reserve(ni*2);
+        memcpy(cpu+off,idx,ni*2);
+        dkCmdBufBindIdxBuffer(cb,DkIdxFormat_Uint16,gpu+off);
+        dkCmdBufDrawIndexed(cb,primitives[prim],ni,1,0,0,0);
+    }else dkCmdBufDraw(cb,primitives[prim],nv,1,0,0);
+}
+
+void nx_clear_target(int color,int depth,const uint8_t rgba[4],float z,const unsigned r[4]){
+    REQUIRE(cb && pool);
+    DkScissor sc={r[0],r[1],r[2],r[3]};
+    dkCmdBufSetScissors(cb,0,&sc,1);
+    if(color) dkCmdBufClearColorFloat(cb,0,DkColorMask_RGBA,rgba[0]/255.f,rgba[1]/255.f,rgba[2]/255.f,rgba[3]/255.f);
+    if(depth) dkCmdBufClearDepthStencil(cb,true,z,255,0);
+}
+
+void gfx_take_stats(int *count,int *verts){
+    if(count) *count=(int)draws;
+    if(verts) *verts=(int)vertices;
+    draws=vertices=0;
+}

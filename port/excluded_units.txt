@@ -1,0 +1,17 @@
+# Decompiled units (paths under src/) that the port does not compile. Each one is GameCube
+# hardware code that the port replaces with its own implementation in port/src/.
+# One path per line; '#' starts a comment.
+
+# GameCube renderer units the port's renderer (src/pddi) replaces.
+game/gcContext.cpp
+game/gcTexture.cpp
+game/gcDisplay.cpp
+# GX write-gather FIFO users (GC renderer internals); replaced by the port's renderer.
+game/gcSkinBuffer.cpp
+game/gcMISkinBuffer.cpp
+pure3d/tSafeEntityCaster_tTypeFace_.cpp
+
+# Units that only #include another unit to place the GameCube build's weak inline copies at
+# their original addresses; the port compiles the included unit once.
+game/CAIMessageRouter.cpp
+game/PedestrianManager_2.cpp

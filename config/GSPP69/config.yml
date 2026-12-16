@@ -1,0 +1,15 @@
+# See config.example.yml (decomp-toolkit template docs) for documentation.
+# The disc image (any dtk-supported format: ISO/GCM/RVZ/CISO/...) goes in orig/GSPP69/.
+object_base: orig/GSPP69
+object: sys/main.dol
+hash: 069b611284864ec68e54001e2ef1b916d756f4cb
+symbols: config/GSPP69/symbols.txt
+splits: config/GSPP69/splits.txt
+# Early-2001 SDK (Dolphin OS r49, MetroTRK 0.8) -> CodeWarrior for GameCube 1.x.
+# Confirm during analysis; 8 = CW GC 1.0+, 10 = CW GC 1.3.2+
+mw_comment_version: 8
+detect_objects: true
+detect_strings: true
+write_asm: true
+fill_gaps: true
+export_all: true

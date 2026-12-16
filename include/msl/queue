@@ -1,0 +1,30 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: <queue> (std::queue only).
+#ifndef _MSL_QUEUE
+#define _MSL_QUEUE
+
+#include "msl/deque"
+
+namespace std {
+
+template <class T, class Container = deque<T> >
+class queue {
+public:
+    typedef typename Container::value_type value_type;
+    typedef typename Container::size_type size_type;
+    typedef Container container_type;
+
+    explicit queue(const Container& x = Container()) : c(x) {}
+
+    bool empty() const { return c.empty(); }
+    size_type size() const { return c.size(); }
+    value_type front() { return c.front(); }
+    void push(const value_type& x) { c.push_back(x); }
+    void pop() { c.pop_front(); }
+
+protected:
+    Container c; // 0x0
+};
+
+}  // namespace std
+
+#endif

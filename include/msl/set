@@ -1,0 +1,42 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: <set>.
+#ifndef _MSL_SET
+#define _MSL_SET
+
+#include "msl/tree"
+
+namespace std {
+
+template <class Key, class Compare = less<Key> >
+class set {
+public:
+    typedef Key value_type;
+    typedef __tree<Key, Compare> tree_type;
+    typedef typename tree_type::iterator iterator;
+    typedef typename tree_type::const_iterator const_iterator;
+
+    set(const Compare& comp = Compare(), const __tree_allocator& a = __tree_allocator()) : tree_(comp, a) {}
+
+    // (the extra forwarding layers reproduce the original inlining depth)
+    iterator end() { return end1(); }
+    const_iterator begin() const { return const_iterator(leftmost1()); }
+    const_iterator end() const { return end1(); }
+    iterator find(const Key& k) { return tree_.find(k); }
+    const_iterator find(const Key& k) const { return tree_.find(k); }
+
+    iterator end1() { return tree_.end(); }
+    const_iterator end1() const { return tree_.end(); }
+    __tree_node_base* leftmost1() const { return tree_.leftmost(); }
+    // (the tree's result is copied into a new pair: two extra frame slots per call)
+    pair<iterator, bool> insert(const Key& k) {
+        pair<iterator, bool> r = tree_.insert(k);
+        return pair<iterator, bool>(iterator(r.first), r.second);
+    }
+    unsigned int erase(const Key& k) { return tree_.erase(k); }
+    void clear() { tree_.clear(); }
+
+    tree_type tree_; // 0x0
+};
+
+}  // namespace std
+
+#endif

@@ -1,0 +1,1517 @@
+Sections:
+	.init       type:code align:4
+	extab       type:rodata align:32
+	extabindex  type:rodata align:4
+	.text       type:code align:32
+	.ctors      type:rodata align:4
+	.dtors      type:rodata align:16
+	.rodata     type:rodata align:32
+	.data       type:data align:4
+	.bss        type:bss align:32
+	.sdata      type:data align:16
+	.sbss       type:bss align:16
+	.sdata2     type:rodata align:16
+
+game/CGameControllerSystem.cpp:
+	.text       start:0x800058E0 end:0x80006990
+	.ctors      start:0x801FC304 end:0x801FC308
+
+game/CGameControllerWatcher.cpp:
+	.text       start:0x80006990 end:0x80006E84
+	.ctors      start:0x801FC308 end:0x801FC30C
+
+game/CMappable.cpp:
+	.text       start:0x80006E84 end:0x80006FA8
+
+game/CMapper.cpp:
+	.text       start:0x80006FA8 end:0x8000720C
+
+game/CUserController.cpp:
+	.text       start:0x8000720C end:0x80009624
+
+game/CharacterDB.cpp:
+	.text       start:0x80009624 end:0x8000A244
+	.ctors      start:0x801FC30C end:0x801FC310
+
+game/unk_8000A244.cpp:
+	.text       start:0x8000A244 end:0x8000A880
+	.ctors      start:0x801FC310 end:0x801FC314
+
+game/DBLoader.cpp:
+	.text       start:0x8000A880 end:0x8000B724
+	.ctors      start:0x801FC314 end:0x801FC318
+
+game/DBLoader_3.cpp:
+	.text       start:0x8000B724 end:0x8000C5CC
+	.ctors      start:0x801FC318 end:0x801FC31C
+
+game/SimpleLoad.cpp:
+	.text       start:0x8000C5CC end:0x8000E4A8
+	.ctors      start:0x801FC31C end:0x801FC320
+
+game/VehicleDB.cpp:
+	.text       start:0x8000E4A8 end:0x80010B6C
+	.ctors      start:0x801FC320 end:0x801FC324
+
+game/EventListener.cpp:
+	.text       start:0x80010B6C end:0x800127B0
+
+game/FlowServer.cpp:
+	.text       start:0x800127B0 end:0x800132D8
+	.ctors      start:0x801FC324 end:0x801FC328
+
+game/GameLoopInfo.cpp:
+	.text       start:0x800132D8 end:0x8001757C
+	.ctors      start:0x801FC328 end:0x801FC32C
+
+game/CGameSettings.cpp:
+	.text       start:0x8001757C end:0x80018C60
+
+game/PedestrianManager.cpp:
+	.text       start:0x80018C60 end:0x80019240
+	.ctors      start:0x801FC32C end:0x801FC330
+
+game/PedestrianManager_2.cpp:
+	.text       start:0x80019240 end:0x800193DC
+
+game/CAIMessageRouter.cpp:
+	.text       start:0x800193DC end:0x800197A4
+
+game/GameStateWatcher.cpp:
+	.text       start:0x800197A4 end:0x80019BDC
+	.ctors      start:0x801FC330 end:0x801FC334
+
+game/CMemoryCard.cpp:
+	.text       start:0x80019BDC end:0x8001BB08
+
+game/CGuiUserInputHandler.cpp:
+	.text       start:0x8001BB08 end:0x8001BF0C
+
+game/CGuiHudCtf.cpp:
+	.text       start:0x8001BF0C end:0x8001D4A0
+
+game/CGuiHudIcon.cpp:
+	.text       start:0x8001D4A0 end:0x8001D834
+	.ctors      start:0x801FC334 end:0x801FC338
+
+game/CGuiHudMissionCounter.cpp:
+	.text       start:0x8001D834 end:0x8001DEF8
+	.ctors      start:0x801FC338 end:0x801FC33C
+
+game/CGuiHudTimer.cpp:
+	.text       start:0x8001DEF8 end:0x8001EBE0
+	.ctors      start:0x801FC33C end:0x801FC340
+
+game/CGuiHudScore.cpp:
+	.text       start:0x8001EBE0 end:0x8001F5A8
+	.ctors      start:0x801FC340 end:0x801FC344
+
+game/CGuiManagerFrontEnd.cpp:
+	.text       start:0x8001F5A8 end:0x80020650
+	.ctors      start:0x801FC344 end:0x801FC348
+
+game/CGuiManagerInGame.cpp:
+	.text       start:0x80020650 end:0x80020EB0
+
+game/CGuiMenu.cpp:
+	.text       start:0x80020EB0 end:0x80022CCC
+	.ctors      start:0x801FC348 end:0x801FC34C
+
+game/CGuiOverlay.cpp:
+	.text       start:0x80022CCC end:0x80022DA0
+
+game/CGuiOverlayAvoidCounter.cpp:
+	.text       start:0x80022DA0 end:0x800235A0
+
+game/CGuiOverlayBurnsBonus.cpp:
+	.text       start:0x800235A0 end:0x800239FC
+
+game/CGuiOverlayCollisionCounter.cpp:
+	.text       start:0x800239FC end:0x80024204
+
+game/CGuiOverlayCtfDestination.cpp:
+	.text       start:0x80024204 end:0x80024FFC
+	.ctors      start:0x801FC34C end:0x801FC350
+
+game/CGuiOverlayCtfGameOver.cpp:
+	.text       start:0x80024FFC end:0x80025618
+
+game/CGuiOverlayDestination.cpp:
+	.text       start:0x80025618 end:0x800262A4
+	.ctors      start:0x801FC350 end:0x801FC354
+
+game/CGuiOverlayMissionOver.cpp:
+	.text       start:0x800262A4 end:0x8002740C
+	.ctors      start:0x801FC354 end:0x801FC358
+
+game/CGuiOverlayOnePlayerCountdown.cpp:
+	.text       start:0x8002740C end:0x80027A98
+
+game/CGuiOverlayOnePlayerGameOver.cpp:
+	.text       start:0x80027A98 end:0x80027FF8
+
+game/CGuiOverlayPickupWarning.cpp:
+	.text       start:0x80027FF8 end:0x80028444
+
+game/CGuiOverlayTimeBonus.cpp:
+	.text       start:0x80028444 end:0x80028B74
+	.ctors      start:0x801FC358 end:0x801FC35C
+
+game/CGuiOverlayTripBonus.cpp:
+	.text       start:0x80028B74 end:0x80029438
+	.ctors      start:0x801FC35C end:0x801FC360
+
+game/CGuiOverlayTripStyle.cpp:
+	.text       start:0x80029438 end:0x80029990
+
+game/CGuiOverlayTripTimer.cpp:
+	.text       start:0x80029990 end:0x8002A1B0
+
+game/CGuiPauseMenu.cpp:
+	.text       start:0x8002A1B0 end:0x8002CCF4
+	.ctors      start:0x801FC360 end:0x801FC364
+
+game/CGuiSaveLoad.cpp:
+	.text       start:0x8002CCF4 end:0x800320B4
+	.ctors      start:0x801FC364 end:0x801FC368
+
+game/CGuiScreen.cpp:
+	.text       start:0x800320B4 end:0x80032230
+
+game/CGuiScreenBackground.cpp:
+	.text       start:0x80032230 end:0x80032DF8
+	.ctors      start:0x801FC368 end:0x801FC36C
+
+game/CGuiScreenBurnsNIS.cpp:
+	.text       start:0x80032DF8 end:0x800332D8
+	.ctors      start:0x801FC36C end:0x801FC370
+
+game/CGuiScreenChooseCharacter.cpp:
+	.text       start:0x800332D8 end:0x8003623C
+	.ctors      start:0x801FC370 end:0x801FC374
+
+game/CGuiScreenChooseCharacterSinglePlayer.cpp:
+	.text       start:0x8003623C end:0x80036684
+	.ctors      start:0x801FC374 end:0x801FC378
+
+game/CGuiScreenChooseCharacterTwoPlayers.cpp:
+	.text       start:0x80036684 end:0x80036F04
+	.ctors      start:0x801FC378 end:0x801FC37C
+
+game/CGuiScreenChooseLocation.cpp:
+	.text       start:0x80036F04 end:0x80037B38
+	.ctors      start:0x801FC37C end:0x801FC380
+
+game/CGuiScreenCredits.cpp:
+	.text       start:0x80037B38 end:0x800398B4
+	.ctors      start:0x801FC380 end:0x801FC384
+
+game/CGuiScreenGameLength.cpp:
+	.text       start:0x800398B4 end:0x8003A020
+	.ctors      start:0x801FC384 end:0x801FC388
+
+game/CGuiScreenHighScores.cpp:
+	.text       start:0x8003A020 end:0x8003B100
+	.ctors      start:0x801FC388 end:0x801FC38C
+
+game/CGuiScreenLoad.cpp:
+	.text       start:0x8003B100 end:0x8003D6E0
+	.ctors      start:0x801FC38C end:0x801FC390
+
+game/CGuiScreenMainMenu.cpp:
+	.text       start:0x8003D6E0 end:0x8003E114
+	.ctors      start:0x801FC390 end:0x801FC394
+
+game/CGuiScreenMenu.cpp:
+	.text       start:0x8003E114 end:0x8003E7C4
+	.ctors      start:0x801FC394 end:0x801FC398
+
+game/CGuiScreenMissions.cpp:
+	.text       start:0x8003E7C4 end:0x8003EED8
+	.ctors      start:0x801FC398 end:0x801FC39C
+
+game/CGuiScreenOptions.cpp:
+	.text       start:0x8003EED8 end:0x80042FE4
+	.ctors      start:0x801FC39C end:0x801FC3A0
+
+game/CGuiScreenProgress.cpp:
+	.text       start:0x80042FE4 end:0x80044C40
+	.ctors      start:0x801FC3A0 end:0x801FC3A4
+
+game/CGuiScreenRatings.cpp:
+	.text       start:0x80044C40 end:0x800452D8
+	.ctors      start:0x801FC3A4 end:0x801FC3A8
+
+game/CGuiScreenSave.cpp:
+	.text       start:0x800452D8 end:0x8004736C
+	.ctors      start:0x801FC3A8 end:0x801FC3AC
+
+game/CGuiScreenSplash.cpp:
+	.text       start:0x8004736C end:0x800478B0
+	.ctors      start:0x801FC3AC end:0x801FC3B0
+
+game/CGuiScreenUnlock.cpp:
+	.text       start:0x800478B0 end:0x80047EC4
+	.ctors      start:0x801FC3B0 end:0x801FC3B4
+
+game/CGuiScreenUnlockNeighborhood.cpp:
+	.text       start:0x80047EC4 end:0x80048218
+	.ctors      start:0x801FC3B4 end:0x801FC3B8
+
+game/CGuiSequencerAction.cpp:
+	.text       start:0x80048218 end:0x80048E68
+
+game/CGuiSpinningDigits_2.cpp:
+	.text       start:0x80048E68 end:0x800496CC
+	.ctors      start:0x801FC3B8 end:0x801FC3BC
+
+game/CGuiSprite.cpp:
+	.text       start:0x800496CC end:0x80049A48
+	.ctors      start:0x801FC3BC end:0x801FC3C0
+
+game/CGuiSystem.cpp:
+	.text       start:0x80049A48 end:0x8004B278
+	.ctors      start:0x801FC3C0 end:0x801FC3C4
+
+game/CNameEntry.cpp:
+	.text       start:0x8004B278 end:0x8004B7BC
+
+game/unk_8004B7BC.cpp:
+	.text       start:0x8004B7BC end:0x8004B7F8
+	.ctors      start:0x801FC3C4 end:0x801FC3C8
+
+game/CMappable_2.cpp:
+	.text       start:0x8004B7F8 end:0x8004BFA8
+
+game/CGuiWindow.cpp:
+	.text       start:0x8004BFA8 end:0x8004C6C4
+
+game/CNis.cpp:
+	.text       start:0x8004C6C4 end:0x8004CD18
+	.ctors      start:0x801FC3C8 end:0x801FC3CC
+
+game/CNisPlayer.cpp:
+	.text       start:0x8004CD18 end:0x8004D8E0
+	.ctors      start:0x801FC3CC end:0x801FC3D0
+
+game/CNisManager.cpp:
+	.text       start:0x8004D8E0 end:0x8004E470
+	.ctors      start:0x801FC3D0 end:0x801FC3D4
+
+game/FMVPlayer.cpp:
+	.text       start:0x8004E470 end:0x8004ED28
+	.ctors      start:0x801FC3D4 end:0x801FC3D8
+
+game/FMVControllerWatcher.cpp:
+	.text       start:0x8004ED28 end:0x8004EF4C
+
+game/CPresentationManager.cpp:
+	.text       start:0x8004EF4C end:0x8004F888
+
+game/LoadManager.cpp:
+	.text       start:0x8004F888 end:0x80050E40
+	.ctors      start:0x801FC3D8 end:0x801FC3DC
+
+game/cProfiler.cpp:
+	.text       start:0x80050E40 end:0x80050EFC
+	.ctors      start:0x801FC3DC end:0x801FC3E0
+
+game/DebugInfo.cpp:
+	.text       start:0x80050EFC end:0x800527D0
+	.ctors      start:0x801FC3E0 end:0x801FC3E4
+
+pure3d/tSafeEntityCaster_tTypeFace_.cpp:
+	.text       start:0x800527D0 end:0x80052A8C
+
+game/DrawPassenger.cpp:
+	.text       start:0x80052A8C end:0x80053090
+	.ctors      start:0x801FC3E4 end:0x801FC3E8
+
+game/DrawTraffic.cpp:
+	.text       start:0x80053090 end:0x800538F0
+	.ctors      start:0x801FC3E8 end:0x801FC3EC
+
+game/DrawTrigger.cpp:
+	.text       start:0x800538F0 end:0x8005460C
+	.ctors      start:0x801FC3EC end:0x801FC3F0
+
+game/GeoSorter.cpp:
+	.text       start:0x8005460C end:0x8005479C
+	.ctors      start:0x801FC3F0 end:0x801FC3F4
+
+game/cGridCell.cpp:
+	.text       start:0x8005479C end:0x80054B5C
+
+game/cGridLoader.cpp:
+	.text       start:0x80054B5C end:0x8005879C
+	.ctors      start:0x801FC3F4 end:0x801FC3F8
+
+game/tIntersectMesh.cpp:
+	.text       start:0x8005879C end:0x80059F20
+	.ctors      start:0x801FC3F8 end:0x801FC3FC
+
+game/cRenderEngine.cpp:
+	.text       start:0x80059F20 end:0x8005BAA0
+	.ctors      start:0x801FC3FC end:0x801FC400
+
+game/SimpsonGeometry.cpp:
+	.text       start:0x8005BAA0 end:0x8005C68C
+	.ctors      start:0x801FC400 end:0x801FC404
+
+game/cGridManager.cpp:
+	.text       start:0x8005C68C end:0x8005D7D4
+	.ctors      start:0x801FC404 end:0x801FC408
+
+game/cGridRenderable.cpp:
+	.text       start:0x8005D7D4 end:0x8005E048
+	.ctors      start:0x801FC408 end:0x801FC40C
+
+game/VehicleRender.cpp:
+	.text       start:0x8005E048 end:0x8005E280
+	.ctors      start:0x801FC40C end:0x801FC410
+
+game/cDrawObject.cpp:
+	.text       start:0x8005E280 end:0x8005ECE0
+	.ctors      start:0x801FC410 end:0x801FC414
+
+game/TireSFX.cpp:
+	.text       start:0x8005ECE0 end:0x80061D60
+	.ctors      start:0x801FC414 end:0x801FC418
+
+game/Horizon.cpp:
+	.text       start:0x80061D60 end:0x80062244
+	.ctors      start:0x801FC418 end:0x801FC41C
+
+game/ParticleEffects.cpp:
+	.text       start:0x80062244 end:0x80062D34
+	.ctors      start:0x801FC41C end:0x801FC420
+
+game/SFXManager.cpp:
+	.text       start:0x80062D34 end:0x8006355C
+	.ctors      start:0x801FC420 end:0x801FC424
+
+game/duckInfo.cpp:
+	.text       start:0x8006355C end:0x800637DC
+
+game/GlobalSound.cpp:
+	.text       start:0x800637DC end:0x80065518
+
+game/LevelSound.cpp:
+	.text       start:0x80065518 end:0x80066D24
+
+game/PlayerManager.cpp:
+	.text       start:0x80066D24 end:0x80067904
+
+game/soundPlayer.cpp:
+	.text       start:0x80067904 end:0x8006A870
+
+game/PlayList.cpp:
+	.text       start:0x8006A870 end:0x8006B9D8
+
+game/ragePlayList.cpp:
+	.text       start:0x8006B9D8 end:0x8006C500
+
+game/soundInfo.cpp:
+	.text       start:0x8006C500 end:0x8006CFDC
+
+game/CSoundWrapper.cpp:
+	.text       start:0x8006CFDC end:0x8006F370
+	.ctors      start:0x801FC424 end:0x801FC428
+
+game/CSoundWrapper_2.cpp:
+	.text       start:0x8006F370 end:0x8006F614
+	.ctors      start:0x801FC428 end:0x801FC42C
+
+game/tWorldObjectCollisionSound.cpp:
+	.text       start:0x8006F614 end:0x80070364
+	.ctors      start:0x801FC42C end:0x801FC430
+
+game/voiceDialogManager.cpp:
+	.text       start:0x80070364 end:0x80071214
+
+game/DialogQueue.cpp:
+	.text       start:0x80071214 end:0x80073470
+
+game/driverDialog.cpp:
+	.text       start:0x80073470 end:0x800739BC
+
+game/passengerDialog.cpp:
+	.text       start:0x800739BC end:0x800744C4
+
+game/pedestrianDialog.cpp:
+	.text       start:0x800744C4 end:0x800749F4
+
+game/QueueItem.cpp:
+	.text       start:0x800749F4 end:0x80075560
+
+game/unk_800757A4.cpp:
+	.text       start:0x80075560 end:0x800757E0
+	.ctors      start:0x801FC430 end:0x801FC434
+
+game/unk_800757E0.cpp:
+	.text       start:0x800757E0 end:0x80076E80
+	.ctors      start:0x801FC434 end:0x801FC438
+
+game/CCarEngineController.cpp:
+	.text       start:0x80076E80 end:0x8007760C
+
+game/CCarEngineSoundRender.cpp:
+	.text       start:0x8007760C end:0x800786F0
+	.ctors      start:0x801FC438 end:0x801FC43C
+
+game/CarSound.cpp:
+	.text       start:0x800786F0 end:0x80078EF0
+
+game/ClipInfo.cpp:
+	.text       start:0x80078EF0 end:0x80079714
+
+game/fCarPlayer.cpp:
+	.text       start:0x80079714 end:0x8007B550
+
+game/CGameTimer.cpp:
+	.text       start:0x8007B550 end:0x8007B690
+
+game/CNavArrow.cpp:
+	.text       start:0x8007B690 end:0x8007BBD4
+	.ctors      start:0x801FC43C end:0x801FC440
+
+game/NavSolver.cpp:
+	.text       start:0x8007BBD4 end:0x8007C7B8
+	.ctors      start:0x801FC440 end:0x801FC444
+
+game/CNavManager.cpp:
+	.text       start:0x8007C7B8 end:0x8007DE1C
+	.ctors      start:0x801FC444 end:0x801FC448
+
+game/CNavMap.cpp:
+	.text       start:0x8007DE1C end:0x8007F2EC
+	.ctors      start:0x801FC448 end:0x801FC44C
+
+game/NAVLoader.cpp:
+	.text       start:0x8007F2EC end:0x8007F8AC
+	.ctors      start:0x801FC44C end:0x801FC450
+
+game/CameraSpline.cpp:
+	.text       start:0x8007F8AC end:0x8007FCE4
+
+game/CameraSplineLoader.cpp:
+	.text       start:0x8007FCE4 end:0x8008010C
+	.ctors      start:0x801FC450 end:0x801FC454
+
+game/CAIMessageRouter_2.cpp:
+	.text       start:0x8008010C end:0x8008027C
+	.ctors      start:0x801FC454 end:0x801FC458
+
+game/tAIMoveableObject.cpp:
+	.text       start:0x8008027C end:0x80082484
+	.ctors      start:0x801FC458 end:0x801FC45C
+
+game/tAITarget.cpp:
+	.text       start:0x80082484 end:0x800827B0
+	.ctors      start:0x801FC45C end:0x801FC460
+
+game/tMoveableObject.cpp:
+	.text       start:0x800827B0 end:0x80082D44
+
+game/Passenger_2.cpp:
+	.text       start:0x80082D44 end:0x8008696C
+	.ctors      start:0x801FC460 end:0x801FC464
+
+game/Pedestrian.cpp:
+	.text       start:0x8008696C end:0x80087A54
+	.ctors      start:0x801FC464 end:0x801FC468
+
+game/PedestrianManager_3.cpp:
+	.text       start:0x80087A54 end:0x80088B54
+	.ctors      start:0x801FC468 end:0x801FC46C
+
+game/PhBasicObjParam.cpp:
+	.text       start:0x80088B54 end:0x8008AB38
+	.ctors      start:0x801FC46C end:0x801FC470
+
+game/tWorldObject.cpp:
+	.text       start:0x8008AB38 end:0x8008C1AC
+	.ctors      start:0x801FC470 end:0x801FC474
+
+game/BurnsAi.cpp:
+	.text       start:0x8008C1AC end:0x8008CEEC
+	.ctors      start:0x801FC474 end:0x801FC478
+
+game/AvoidObstacles.cpp:
+	.text       start:0x8008CEEC end:0x8008DB0C
+	.ctors      start:0x801FC478 end:0x801FC47C
+
+game/DialogManager.cpp:
+	.text       start:0x8008DB0C end:0x8008F350
+	.ctors      start:0x801FC47C end:0x801FC480
+
+game/PhizAICollSolver.cpp:
+	.text       start:0x8008F350 end:0x80090D14
+	.ctors      start:0x801FC480 end:0x801FC484
+
+game/PhizSim.cpp:
+	.text       start:0x80090D14 end:0x80091DB8
+	.ctors      start:0x801FC484 end:0x801FC488
+
+game/Traffic.cpp:
+	.text       start:0x80091DB8 end:0x80093368
+	.ctors      start:0x801FC488 end:0x801FC48C
+
+game/TrafficManager.cpp:
+	.text       start:0x80093368 end:0x800950CC
+	.ctors      start:0x801FC48C end:0x801FC490
+
+game/Lane.cpp:
+	.text       start:0x800950CC end:0x80096EF0
+	.ctors      start:0x801FC490 end:0x801FC494
+
+game/LaneManager.cpp:
+	.text       start:0x80096EF0 end:0x800978BC
+	.ctors      start:0x801FC494 end:0x801FC498
+
+game/TripManager.cpp:
+	.text       start:0x800978BC end:0x8009AD20
+	.ctors      start:0x801FC498 end:0x801FC49C
+
+game/CtfManager.cpp:
+	.text       start:0x8009AD20 end:0x8009CE10
+	.ctors      start:0x801FC49C end:0x801FC4A0
+
+game/TripMission.cpp:
+	.text       start:0x8009CE10 end:0x8009DBE4
+	.ctors      start:0x801FC4A0 end:0x801FC4A4
+
+game/MissionManager.cpp:
+	.text       start:0x8009DBE4 end:0x8009F4B0
+	.ctors      start:0x801FC4A4 end:0x801FC4A8
+
+game/Player.cpp:
+	.text       start:0x8009F4B0 end:0x8009FCFC
+	.ctors      start:0x801FC4A8 end:0x801FC4AC
+
+game/SuperCam.cpp:
+	.text       start:0x8009FCFC end:0x800A2E60
+	.ctors      start:0x801FC4AC end:0x801FC4B0
+
+game/unk_800A35F8.cpp:
+	.text       start:0x800A2E60 end:0x800A3618
+	.ctors      start:0x801FC4B0 end:0x801FC4B4
+
+game/unk_800A3618.cpp:
+	.text       start:0x800A3618 end:0x800A427C
+	.ctors      start:0x801FC4B4 end:0x801FC4B8
+
+game/SuperCam_2.cpp:
+	.text       start:0x800A427C end:0x800A4B0C
+	.ctors      start:0x801FC4B8 end:0x801FC4BC
+
+game/SuperCamDefLoader.cpp:
+	.text       start:0x800A4B0C end:0x800A4F90
+	.ctors      start:0x801FC4BC end:0x801FC4C0
+
+game/Locator.cpp:
+	.text       start:0x800A4F90 end:0x800A533C
+
+game/LocatorLoader.cpp:
+	.text       start:0x800A533C end:0x800A635C
+	.ctors      start:0x801FC4C0 end:0x801FC4C4
+
+game/LocatorCountLoader.cpp:
+	.text       start:0x800A635C end:0x800A6544
+	.ctors      start:0x801FC4C4 end:0x801FC4C8
+
+game/Locator_2.cpp:
+	.text       start:0x800A6544 end:0x800A7B34
+	.ctors      start:0x801FC4C8 end:0x801FC4CC
+
+game/TriggerVolume.cpp:
+	.text       start:0x800A7B34 end:0x800A86E0
+
+game/TriggerVolumeLoader.cpp:
+	.text       start:0x800A86E0 end:0x800A8CB4
+	.ctors      start:0x801FC4CC end:0x801FC4D0
+
+game/TriggerVolumeTracker.cpp:
+	.text       start:0x800A8CB4 end:0x800AA0A4
+	.ctors      start:0x801FC4D0 end:0x801FC4D4
+
+game/SplineLoader.cpp:
+	.text       start:0x800AA0A4 end:0x800AA5AC
+	.ctors      start:0x801FC4D4 end:0x801FC4D8
+
+game/VehicleAIRenderData.cpp:
+	.text       start:0x800AA5AC end:0x800AE3EC
+	.ctors      start:0x801FC4D8 end:0x801FC4DC
+
+game/unk_800AE3EC.cpp:
+	.text       start:0x800AE3EC end:0x800B0D1C
+	.ctors      start:0x801FC4DC end:0x801FC4E0
+
+game/Vehicle.cpp:
+	.text       start:0x800B0D1C end:0x800B4F3C
+	.ctors      start:0x801FC4E0 end:0x801FC4E4
+
+game/VehicleWheel.cpp:
+	.text       start:0x800B4F3C end:0x800B5E40
+	.ctors      start:0x801FC4E4 end:0x801FC4E8
+
+game/AiPlayer.cpp:
+	.text       start:0x800B5E40 end:0x800B64CC
+	.ctors      start:0x801FC4E8 end:0x801FC4EC
+
+game/DriverScript.cpp:
+	.text       start:0x800B64CC end:0x800B9870
+	.ctors      start:0x801FC4EC end:0x801FC4F0
+
+game/AiVehicle.cpp:
+	.text       start:0x800B9870 end:0x800B9A94
+	.ctors      start:0x801FC4F0 end:0x801FC4F4
+
+game/BurnsDriverAi.cpp:
+	.text       start:0x800B9A94 end:0x800BA654
+	.ctors      start:0x801FC4F4 end:0x801FC4F8
+
+game/BusDriverAi.cpp:
+	.text       start:0x800BA654 end:0x800BAF4C
+	.ctors      start:0x801FC4F8 end:0x801FC4FC
+
+game/DriverAi.cpp:
+	.text       start:0x800BAF4C end:0x800BBB04
+	.ctors      start:0x801FC4FC end:0x801FC500
+
+pure3d/tDriverScriptLoader.cpp:
+	.text       start:0x800BBB04 end:0x800BC160
+	.ctors      start:0x801FC500 end:0x801FC504
+
+pure3d/tScriptLoader.cpp:
+	.text       start:0x800BC160 end:0x800BC38C
+	.ctors      start:0x801FC504 end:0x801FC508
+
+game/CPrimGroupShadow.cpp:
+	.text       start:0x800BC38C end:0x800BE7D0
+	.ctors      start:0x801FC508 end:0x801FC50C
+
+game/AnimatingObject.cpp:
+	.text       start:0x800BE7D0 end:0x800BF0DC
+	.ctors      start:0x801FC50C end:0x801FC510
+
+game/CameraChain.cpp:
+	.text       start:0x800BF0DC end:0x800C0370
+	.ctors      start:0x801FC510 end:0x801FC514
+
+game/CameraChainLoader.cpp:
+	.text       start:0x800C0370 end:0x800C0868
+	.ctors      start:0x801FC514 end:0x801FC518
+
+game/DataLoadManager.cpp:
+	.text       start:0x800C0868 end:0x800C23E0
+	.ctors      start:0x801FC518 end:0x801FC51C
+
+game/DynamicDataObj.cpp:
+	.text       start:0x800C23E0 end:0x800C3D44
+	.ctors      start:0x801FC51C end:0x801FC520
+
+game/DynamicEventTriggerMaker.cpp:
+	.text       start:0x800C3D44 end:0x800C4DC8
+	.ctors      start:0x801FC520 end:0x801FC524
+
+game/CMemoryCardManager.cpp:
+	.text       start:0x800C4DC8 end:0x800C5960
+
+game/BlackMagicLoader.cpp:
+	.text       start:0x800C5960 end:0x800C5AE0
+	.ctors      start:0x801FC524 end:0x801FC528
+
+game/malloc.cpp:
+	.text       start:0x800C5AE0 end:0x800C69AC
+
+game/BootCheck.cpp:
+	.text       start:0x800C69AC end:0x800C6BFC
+	.ctors      start:0x801FC528 end:0x801FC52C
+
+game/MCControllerWatcher.cpp:
+	.text       start:0x800C6BFC end:0x800C6E3C
+
+game/GCNManager.cpp:
+	.text       start:0x800C6E3C end:0x800C78CC
+	.ctors      start:0x801FC52C end:0x801FC530
+
+game/GCNErrorScreen.cpp:
+	.text       start:0x800C78CC end:0x800C8298
+
+game/LanguageSelect.cpp:
+	.text       start:0x800C8298 end:0x800C8E14
+	.ctors      start:0x801FC530 end:0x801FC534
+
+game/LanguageSelectControllerWatcher.cpp:
+	.text       start:0x800C8E14 end:0x800C9178
+
+game/TextBible.cpp:
+	.text       start:0x800C9178 end:0x800C9730
+
+scrooby/FeBoundedDrawable.cpp:
+	.text       start:0x801053E0 end:0x80105C2C
+
+scrooby/Scrooby_FeProjectChunkHandler.cpp:
+	.text       start:0x80105C2C end:0x8010788C
+
+scrooby/FeDrawable.cpp:
+	.text       start:0x8010788C end:0x80108AB0
+	.ctors      start:0x801FC538 end:0x801FC53C
+
+scrooby/FeEntity.cpp:
+	.text       start:0x80108AB0 end:0x80108C48
+
+scrooby/FeGroup.cpp:
+	.text       start:0x80108C48 end:0x80109430
+
+scrooby/FeLayer.cpp:
+	.text       start:0x80109430 end:0x80109830
+
+scrooby/FeMovie.cpp:
+	.text       start:0x80109830 end:0x80109EF4
+
+scrooby/FeOwner.cpp:
+	.text       start:0x80109EF4 end:0x8010AA6C
+
+scrooby/FePage.cpp:
+	.text       start:0x8010AA6C end:0x8010B50C
+
+scrooby/FeParent.cpp:
+	.text       start:0x8010B50C end:0x8010C164
+
+scrooby/FePolygon.cpp:
+	.text       start:0x8010C164 end:0x8010CE20
+
+scrooby/FeProject.cpp:
+	.text       start:0x8010CE20 end:0x8010DD24
+
+scrooby/FeProjectLoader.cpp:
+	.text       start:0x8010DD24 end:0x8011022C
+
+scrooby/FePure3dObject.cpp:
+	.text       start:0x8011022C end:0x80111208
+
+scrooby/FeResourceEntry.cpp:
+	.text       start:0x80111208 end:0x801112DC
+
+scrooby/FeResourceUser.cpp:
+	.text       start:0x801112DC end:0x80111A38
+
+scrooby/FeScreen.cpp:
+	.text       start:0x80111A38 end:0x801121DC
+
+scrooby/FeSprite.cpp:
+	.text       start:0x801121DC end:0x80112B2C
+
+scrooby/FeText.cpp:
+	.text       start:0x80112B2C end:0x801142A0
+
+scrooby/FeResourceTextBible.cpp:
+	.text       start:0x801142A0 end:0x8011492C
+
+scrooby/tLinearTable.cpp:
+	.text       start:0x8011492C end:0x8011513C
+
+scrooby/FeTextBibleTable.cpp:
+	.text       start:0x8011513C end:0x80115628
+
+scrooby/Pure2D_Core.cpp:
+	.text       start:0x80115628 end:0x80117114
+
+pure3d/tDrawable.cpp:
+	.text       start:0x80117114 end:0x80117528
+
+scrooby/FeResourceManager.cpp:
+	.text       start:0x80117528 end:0x8011C350
+	.ctors      start:0x801FC53C end:0x801FC540
+
+scrooby/FeTextStyle.cpp:
+	.text       start:0x8011C350 end:0x8011C50C
+
+scrooby/App.cpp:
+	.text       start:0x8011C50C end:0x8011C5D0
+
+scrooby/UnicodeChar.cpp:
+	.text       start:0x8011C5D0 end:0x8011C720
+
+scrooby/FeStringBuffer.cpp:
+	.text       start:0x8011C720 end:0x8011D2F0
+
+scrooby/FeString.cpp:
+	.text       start:0x8011D2F0 end:0x8011D890
+
+game/AsyncFileLoader.cpp:
+	.text       start:0x8011D890 end:0x8011DD8C
+
+scrooby/FeDebug.cpp:
+	.text       start:0x8011DD8C end:0x8011DD98
+
+scrooby/FeJustification.cpp:
+	.text       start:0x8011DD98 end:0x8011DE4C
+
+scrooby/FeAllocatesMemory.cpp:
+	.text       start:0x8011DE4C end:0x8011DF58
+
+game/XMLNode.cpp:
+	.text       start:0x8011DF58 end:0x8011EC3C
+
+game/XMLTree.cpp:
+	.text       start:0x8011EC3C end:0x8011F438
+
+game/Console_tFunction.cpp:
+	.text       start:0x8011F438 end:0x8011FC64
+
+game/Console_ObjectScripter.cpp:
+	.text       start:0x8011FC64 end:0x8012167C
+
+game/Console_ObjectScripterTypes.cpp:
+	.text       start:0x8012167C end:0x80122020
+
+game/unk_80122020.cpp:
+	.text       start:0x80122020 end:0x801224EC
+
+game/PhPairEl.cpp:
+	.text       start:0x801224EC end:0x80122EB0
+
+game/PhCollDetect.cpp:
+	.text       start:0x80122EB0 end:0x80124EB8
+
+game/PhCollDetectSub.cpp:
+	.text       start:0x80124EB8 end:0x80128404
+
+game/PhCollEl.cpp:
+	.text       start:0x80128404 end:0x8012BA5C
+
+game/PhCollSolver.cpp:
+	.text       start:0x8012BA5C end:0x8012C930
+
+game/PhComposite.cpp:
+	.text       start:0x8012C930 end:0x8012D808
+
+game/PhOneDOFData.cpp:
+	.text       start:0x8012D808 end:0x8012FD3C
+
+game/PhLoader.cpp:
+	.text       start:0x8012FD3C end:0x80131B9C
+
+game/PhLRgdBody.cpp:
+	.text       start:0x80131B9C end:0x8013263C
+
+game/PhMovObj.cpp:
+	.text       start:0x8013263C end:0x80132E98
+
+game/PhBasicObj.cpp:
+	.text       start:0x80132E98 end:0x80133F54
+
+game/PhParticle.cpp:
+	.text       start:0x80133F54 end:0x801348B8
+
+game/PhRgdBody.cpp:
+	.text       start:0x801348B8 end:0x80136414
+
+game/PhSubSTreeObj.cpp:
+	.text       start:0x80136414 end:0x80139624
+
+game/PhWorldState.cpp:
+	.text       start:0x80139624 end:0x80139708
+
+game/PhSTreeObj.cpp:
+	.text       start:0x80139708 end:0x8013BE24
+
+game/PhSymMat.cpp:
+	.text       start:0x8013BE24 end:0x8013C65C
+
+game/PhWorld.cpp:
+	.text       start:0x8013C65C end:0x8013DBD4
+
+game/PhCollElDraw.cpp:
+	.text       start:0x8013DBD4 end:0x8013E678
+	.ctors      start:0x801FC540 end:0x801FC544
+
+game/Scenegraph_Drawable.cpp:
+	.text       start:0x8013E678 end:0x8013E794
+	.ctors      start:0x801FC544 end:0x801FC548
+
+game/AccessCounter.cpp:
+	.text       start:0x8013E794 end:0x8013EDD0
+	.ctors      start:0x801FC548 end:0x801FC54C
+
+game/PhUnits.cpp:
+	.text       start:0x8013EDD0 end:0x8013F83C
+
+game/VoidPList.cpp:
+	.text       start:0x8013F83C end:0x8013FCD0
+
+game/DebugStream.cpp:
+	.text       start:0x8013FCD0 end:0x801400C0
+
+pure3d/tPlatform.cpp:
+	.text       start:0x801400C0 end:0x8014057C
+
+pure3d/tBillboardQuad.cpp:
+	.text       start:0x8014057C end:0x80140F64
+
+pure3d/tBMPHandler.cpp:
+	.text       start:0x80140F64 end:0x80141AF4
+
+pure3d/tCamera.cpp:
+	.text       start:0x80141AF4 end:0x80142780
+
+pure3d/tChunkFile.cpp:
+	.text       start:0x80142780 end:0x80142CA8
+
+pure3d/tContext.cpp:
+	.text       start:0x80142CA8 end:0x80143594
+
+pure3d/tDebugDraw.cpp:
+	.text       start:0x80143594 end:0x80145608
+	.ctors      start:0x801FC54C end:0x801FC550
+
+pure3d/tDirectionalLight.cpp:
+	.text       start:0x80145608 end:0x801457E4
+
+pure3d/tDrawable_2.cpp:
+	.text       start:0x801457E4 end:0x80146390
+	.ctors      start:0x801FC550 end:0x801FC554
+
+pure3d/tDrawList.cpp:
+	.text       start:0x80146390 end:0x80146A00
+
+pure3d/tDXTNHandler.cpp:
+	.text       start:0x80146A00 end:0x80146E40
+
+pure3d/tEntity.cpp:
+	.text       start:0x80146E40 end:0x80146FA4
+
+pure3d/tEntityTable.cpp:
+	.text       start:0x80146FA4 end:0x80147B10
+
+pure3d/tFile.cpp:
+	.text       start:0x80147B10 end:0x801482F0
+
+pure3d/tFileFTT.cpp:
+	.text       start:0x801482F0 end:0x8014910C
+
+pure3d/tFont.cpp:
+	.text       start:0x8014910C end:0x80149D48
+
+pure3d/tGlyphArray.cpp:
+	.text       start:0x80149D48 end:0x8014A474
+
+pure3d/tGameAttr.cpp:
+	.text       start:0x8014A474 end:0x8014AED4
+
+pure3d/tGeometry.cpp:
+	.text       start:0x8014AED4 end:0x8014B9E4
+
+pure3d/tImage.cpp:
+	.text       start:0x8014B9E4 end:0x8014CCE0
+
+pure3d/tImageConverter.cpp:
+	.text       start:0x8014CCE0 end:0x8014DF40
+
+pure3d/tImageHandler.cpp:
+	.text       start:0x8014DF40 end:0x8014F88C
+
+pure3d/tImageFont.cpp:
+	.text       start:0x8014F88C end:0x8014FD2C
+
+pure3d/tInventory.cpp:
+	.text       start:0x8014FD2C end:0x8015099C
+
+pure3d/tIPUHandler.cpp:
+	.text       start:0x8015099C end:0x80150CD8
+
+pure3d/tLight.cpp:
+	.text       start:0x80150CD8 end:0x80151BF0
+
+pure3d/tLoadManager.cpp:
+	.text       start:0x80151BF0 end:0x80153368
+	.ctors      start:0x801FC554 end:0x801FC558
+
+pure3d/tLocator.cpp:
+	.text       start:0x80153368 end:0x801535EC
+
+pure3d/lzr.cpp:
+	.text       start:0x801535EC end:0x801537EC
+
+pure3d/tMatrixStack.cpp:
+	.text       start:0x801537EC end:0x801545B4
+	.ctors      start:0x801FC558 end:0x801FC55C
+
+pure3d/tMemHeap.cpp:
+	.text       start:0x801545B4 end:0x8015491C
+
+pure3d/tPNGHandler.cpp:
+	.text       start:0x8015491C end:0x80155774
+
+pure3d/tPointCamera.cpp:
+	.text       start:0x80155774 end:0x80155ADC
+
+pure3d/tPointLight.cpp:
+	.text       start:0x80155ADC end:0x80155D3C
+
+pure3d/tPrimGroup.cpp:
+	.text       start:0x80155D3C end:0x8015A268
+
+pure3d/tRawImageHandler.cpp:
+	.text       start:0x8015A268 end:0x8015A45C
+
+pure3d/tRefCounted.cpp:
+	.text       start:0x8015A45C end:0x8015A510
+
+pure3d/tShader.cpp:
+	.text       start:0x8015A510 end:0x8015B94C
+
+pure3d/tSpotLight.cpp:
+	.text       start:0x8015B94C end:0x8015BCD8
+
+pure3d/tSprite.cpp:
+	.text       start:0x8015BCD8 end:0x8015E2F0
+
+pure3d/tTargaHandler.cpp:
+	.text       start:0x8015E2F0 end:0x8015E958
+
+pure3d/tTextString.cpp:
+	.text       start:0x8015E958 end:0x8015EDAC
+
+pure3d/tTexture.cpp:
+	.text       start:0x8015EDAC end:0x8015FC48
+
+pure3d/tTextureFont.cpp:
+	.text       start:0x8015FC48 end:0x80161C50
+
+pure3d/tTypeFace.cpp:
+	.text       start:0x80161C50 end:0x801633CC
+
+pure3d/utility.cpp:
+	.text       start:0x801633CC end:0x80163530
+
+pure3d/tVectorCamera.cpp:
+	.text       start:0x80163530 end:0x80163758
+
+pure3d/tVertexList.cpp:
+	.text       start:0x80163758 end:0x8016443C
+
+pure3d/tView.cpp:
+	.text       start:0x8016443C end:0x80164B58
+
+pure3d/tFrameController.cpp:
+	.text       start:0x80164B58 end:0x80166CBC
+	.ctors      start:0x801FC55C end:0x801FC560
+
+pure3d/tCameraAnimation.cpp:
+	.text       start:0x80166CBC end:0x80167820
+
+pure3d/tChannel.cpp:
+	.text       start:0x80167820 end:0x8016A570
+
+pure3d/tCompoundMesh.cpp:
+	.text       start:0x8016A570 end:0x8016B028
+
+pure3d/tCompositeDrawable.cpp:
+	.text       start:0x8016B028 end:0x8016C7AC
+
+pure3d/tDrawablePose.cpp:
+	.text       start:0x8016C7AC end:0x8016C950
+
+pure3d/tEvent.cpp:
+	.text       start:0x8016C950 end:0x8016CBAC
+
+pure3d/tEventAnimation.cpp:
+	.text       start:0x8016CBAC end:0x8016D2C4
+
+pure3d/tExpression.cpp:
+	.text       start:0x8016D2C4 end:0x8016E6B0
+
+pure3d/tExpressionAnimation.cpp:
+	.text       start:0x8016E6B0 end:0x8016F630
+
+pure3d/tLightAnimation.cpp:
+	.text       start:0x8016F630 end:0x8017020C
+
+pure3d/tMultiController.cpp:
+	.text       start:0x8017020C end:0x80170C90
+
+pure3d/tPolySkin.cpp:
+	.text       start:0x80170C90 end:0x8017159C
+
+pure3d/tPose.cpp:
+	.text       start:0x8017159C end:0x8017198C
+
+pure3d/tPoseAnimation.cpp:
+	.text       start:0x8017198C end:0x80172EBC
+
+pure3d/tPoseExpressionMixer.cpp:
+	.text       start:0x80172EBC end:0x801738F8
+
+pure3d/tSequencer.cpp:
+	.text       start:0x801738F8 end:0x80178BB8
+
+pure3d/tSkeleton.cpp:
+	.text       start:0x80178BB8 end:0x801793B0
+
+pure3d/tTextureAnimation.cpp:
+	.text       start:0x801793B0 end:0x80179A44
+
+pure3d/tVertexOffsetAnimation.cpp:
+	.text       start:0x80179A44 end:0x80179DAC
+
+pure3d/tVertexOffsetExpression.cpp:
+	.text       start:0x80179DAC end:0x8017B180
+
+pure3d/tVisibilityAnimation.cpp:
+	.text       start:0x8017B180 end:0x8017BDB0
+
+pure3d/tOpticEffect.cpp:
+	.text       start:0x8017BDB0 end:0x8017C3F0
+
+pure3d/tCorona.cpp:
+	.text       start:0x8017C3F0 end:0x8017CB04
+
+pure3d/tLensFlare.cpp:
+	.text       start:0x8017CB04 end:0x8017D33C
+
+pure3d/tCoronaLoader.cpp:
+	.text       start:0x8017D33C end:0x8017E4A8
+
+pure3d/tEffectController.cpp:
+	.text       start:0x8017E4A8 end:0x8017E85C
+
+pure3d/tParticleArray.cpp:
+	.text       start:0x8017E85C end:0x8017F178
+	.ctors      start:0x801FC560 end:0x801FC564
+
+pure3d/tGenerator.cpp:
+	.text       start:0x8017F178 end:0x80180530
+	.ctors      start:0x801FC564 end:0x801FC568
+
+pure3d/tParticleSystemLoader.cpp:
+	.text       start:0x80180530 end:0x80184EF0
+	.ctors      start:0x801FC568 end:0x801FC56C
+
+pure3d/tParticleSystem.cpp:
+	.text       start:0x80184EF0 end:0x801861A0
+	.ctors      start:0x801FC56C end:0x801FC570
+
+pure3d/tParticle.cpp:
+	.text       start:0x801861A0 end:0x801863E0
+	.ctors      start:0x801FC570 end:0x801FC574
+
+pure3d/tParticleForce.cpp:
+	.text       start:0x801863E0 end:0x80188520
+	.ctors      start:0x801FC574 end:0x801FC578
+
+pure3d/tParticleUtil.cpp:
+	.text       start:0x80188520 end:0x80188A28
+	.ctors      start:0x801FC578 end:0x801FC57C
+
+pure3d/tEmitter.cpp:
+	.text       start:0x80188A28 end:0x8018E1B0
+	.ctors      start:0x801FC57C end:0x801FC580
+
+pure3d/tParticleCollision.cpp:
+	.text       start:0x8018E1B0 end:0x8018FC1C
+	.ctors      start:0x801FC580 end:0x801FC584
+
+pure3d/sgTransformAnimation.cpp:
+	.text       start:0x8018FC1C end:0x801907B0
+
+pure3d/scenegraph.cpp:
+	.text       start:0x801907B0 end:0x80193550
+	.ctors      start:0x801FC584 end:0x801FC588
+
+game/gcContext.cpp:
+	.text       start:0x80193550 end:0x801963DC
+	.ctors      start:0x801FC588 end:0x801FC58C
+
+game/gcDevice.cpp:
+	.text       start:0x801963DC end:0x801967E0
+	.ctors      start:0x801FC58C end:0x801FC590
+
+game/gcDisplay.cpp:
+	.text       start:0x801967E0 end:0x80196D9C
+
+game/gcSurface.cpp:
+	.text       start:0x80196D9C end:0x80196FF0
+
+game/gcSkinBuffer.cpp:
+	.text       start:0x80196FF0 end:0x80198EF4
+	.ctors      start:0x801FC590 end:0x801FC594
+
+game/gcMISkinBuffer.cpp:
+	.text       start:0x80198EF4 end:0x80199864
+	.ctors      start:0x801FC594 end:0x801FC598
+
+game/gcTexture.cpp:
+	.text       start:0x80199864 end:0x8019AFB4
+	.ctors      start:0x801FC598 end:0x801FC59C
+
+game/gcExtBufferCopy.cpp:
+	.text       start:0x8019AFB4 end:0x8019B7D4
+
+game/SimpleShader.cpp:
+	.text       start:0x8019B7D4 end:0x8019C984
+	.ctors      start:0x801FC59C end:0x801FC5A0
+
+game/ShadowShader.cpp:
+	.text       start:0x8019C984 end:0x8019CE30
+	.ctors      start:0x801FC5A0 end:0x801FC5A4
+
+game/gcLightMapShader.cpp:
+	.text       start:0x8019CE30 end:0x8019DFD8
+	.ctors      start:0x801FC5A4 end:0x801FC5A8
+
+game/gcErrorShader.cpp:
+	.text       start:0x8019DFD8 end:0x8019E218
+
+game/pddiBaseContext.cpp:
+	.text       start:0x8019E218 end:0x801A0D4C
+
+game/pddiExtMemRegistration.cpp:
+	.text       start:0x801A0D4C end:0x801A0E9C
+	.ctors      start:0x801FC5A8 end:0x801FC5AC
+
+game/pddiBaseShader.cpp:
+	.text       start:0x801A0E9C end:0x801A18F4
+
+game/pddiDebugFont.cpp:
+	.text       start:0x801A18F4 end:0x801A1D94
+
+game/pddiObject.cpp:
+	.text       start:0x801A1D94 end:0x801A1EEC
+
+radcore/radmath/matrix.cpp:
+	.text       start:0x801A1EEC end:0x801A2E08
+
+radcore/radmath/quaternion.cpp:
+	.text       start:0x801A2E08 end:0x801A35A8
+
+radcore/radmath/random.cpp:
+	.text       start:0x801A35A8 end:0x801A3770
+
+radcore/radmath/util.cpp:
+	.text       start:0x801A3770 end:0x801A3AF8
+
+radcore/radmath/vector.cpp:
+	.text       start:0x801A3AF8 end:0x801A3F00
+
+game/unk_801D03E4.cpp:
+	.text       start:0x801D03E4 end:0x801D0420
+	.ctors      start:0x801FC5AC end:0x801FC5B0
+
+radcore/dispatcher.cpp:
+	.text       start:0x801D0420 end:0x801D0844
+
+radcore/externalmemoryheap.cpp:
+	.text       start:0x801D0844 end:0x801D1340
+
+radcore/externalmemoryobject.cpp:
+	.text       start:0x801D1340 end:0x801D148C
+
+radcore/memorymanager.cpp:
+	.text       start:0x801D148C end:0x801D16B0
+
+radcore/memorypool.cpp:
+	.text       start:0x801D16B0 end:0x801D1D78
+
+radcore/radobjectbtree.cpp:
+	.text       start:0x801D1D78 end:0x801D2C80
+
+radcore/radobjectlist.cpp:
+	.text       start:0x801D2C80 end:0x801D31E0
+
+radcore/radweakcallbackwrapper.cpp:
+	.text       start:0x801D31E0 end:0x801D33A8
+
+radcore/radweakinterfacewrapper.cpp:
+	.text       start:0x801D33A8 end:0x801D355C
+
+radcore/debugconsole.cpp:
+	.text       start:0x801D355C end:0x801D4260
+
+radcore/functionlist.cpp:
+	.text       start:0x801D4260 end:0x801D45B8
+
+radcore/remotecommandserver.cpp:
+	.text       start:0x801D45B8 end:0x801D4CEC
+
+radcore/remotecommandtarget.cpp:
+	.text       start:0x801D4CEC end:0x801D56E0
+
+radcore/controllerbuffer.cpp:
+	.text       start:0x801D56E0 end:0x801D5AEC
+
+radcore/radcontrollergcn.cpp:
+	.text       start:0x801D5AEC end:0x801D7F08
+	.ctors      start:0x801FC5B0 end:0x801FC5B4
+
+radcore/radremotedrive.cpp:
+	.text       start:0x801D7F08 end:0x801D9260
+
+radcore/radcementlibrary.cpp:
+	.text       start:0x801D9260 end:0x801DA12C
+
+radcore/raddrive.cpp:
+	.text       start:0x801DA12C end:0x801DB0CC
+
+radcore/radrequests.cpp:
+	.text       start:0x801DB0CC end:0x801DDD40
+
+radcore/radfile.cpp:
+	.text       start:0x801DDD40 end:0x801DE440
+
+radcore/radinstancedrive.cpp:
+	.text       start:0x801DE440 end:0x801DEBF0
+
+radcore/radgcndvddrive.cpp:
+	.text       start:0x801DEBF0 end:0x801DF3AC
+
+radcore/radgcnmemcarddrive.cpp:
+	.text       start:0x801DF3AC end:0x801E29A8
+
+radcore/radstring.cpp:
+	.text       start:0x801E29A8 end:0x801E33B0
+
+radcore/radplatform.cpp:
+	.text       start:0x801E33B0 end:0x801E3854
+	.ctors      start:0x801FC5B4 end:0x801FC5B8
+
+radcore/radtimer.cpp:
+	.text       start:0x801E3854 end:0x801E40D8
+
+radcore/raddbgcomstubs.cpp:
+	.text       start:0x801E40D8 end:0x801E40E8
+
+radcore/radscript.cpp:
+	.text       start:0x801E40E8 end:0x801E5A00
+
+radcore/radremotescript.cpp:
+	.text       start:0x801E5A00 end:0x801E5F70
+
+radcore/radnamespace.cpp:
+	.text       start:0x801E5F70 end:0x801E6BB8
+
+radcore/radfactory.cpp:
+	.text       start:0x801E6BB8 end:0x801E6EA4
+
+radcore/typeinfoinstancemethod.cpp:
+	.text       start:0x801E6EA4 end:0x801E7218
+
+radcore/typeinfo.cpp:
+	.text       start:0x801E7218 end:0x801E789C
+
+radcore/typeinfoloader.cpp:
+	.text       start:0x801E789C end:0x801E85D0
+
+radcore/typeinfomethod.cpp:
+	.text       start:0x801E85D0 end:0x801E8AE8
+
+radcore/typeinfoenum.cpp:
+	.text       start:0x801E8AE8 end:0x801E8FB4
+
+radcore/typeinfoparam.cpp:
+	.text       start:0x801E8FB4 end:0x801E9368
+
+radcore/typeinfointliteral.cpp:
+	.text       start:0x801E9368 end:0x801E95D4
+
+radcore/typeinfosystem.cpp:
+	.text       start:0x801E95D4 end:0x801EA22C
+	.ctors      start:0x801FC5B8 end:0x801FC5BC
+
+radcore/typeinfodistributor.cpp:
+	.text       start:0x801EA22C end:0x801EA770
+
+radcore/radsoundmath.cpp:
+	.text       start:0x801EA770 end:0x801EA8D0
+	.ctors      start:0x801FC5BC end:0x801FC5C0
+
+radcore/radsoundjukebox.cpp:
+	.text       start:0x801EA8D0 end:0x801EB4F8
+
+radcore/radsoundfade.cpp:
+	.text       start:0x801EB4F8 end:0x801EC104
+
+radcore/radsoundmultiplier.cpp:
+	.text       start:0x801EC104 end:0x801EC4C4
+
+radcore/radsoundknob.cpp:
+	.text       start:0x801EC4C4 end:0x801EC7F0
+
+radcore/radsoundutilregistration.cpp:
+	.text       start:0x801EC7F0 end:0x801EC8EC
+
+radcore/radsoundplaylist.cpp:
+	.text       start:0x801EC8EC end:0x801ED048
+
+radcore/radsoundchannelswitch.cpp:
+	.text       start:0x801ED048 end:0x801ED42C
+
+radcore/radsoundutilenvelope.cpp:
+	.text       start:0x801ED42C end:0x801ED864
+
+radcore/radsoundutileventsequencer.cpp:
+	.text       start:0x801ED864 end:0x801EE7C0
+
+radcore/radsoundhallistener.cpp:
+	.text       start:0x801EE7C0 end:0x801EF478
+
+radcore/radsoundheader.cpp:
+	.text       start:0x801EF478 end:0x801EFD84
+
+radcore/radsoundmemoryregion.cpp:
+	.text       start:0x801EFD84 end:0x801F0640
+
+radcore/radsoundclip.cpp:
+	.text       start:0x801F0640 end:0x801F17A4
+
+radcore/radsoundclipplayer.cpp:
+	.text       start:0x801F17A4 end:0x801F2C18
+
+radcore/radsoundstreamplayer.cpp:
+	.text       start:0x801F2C18 end:0x801F5248
+
+radcore/radsoundbuffergcn.cpp:
+	.text       start:0x801F5248 end:0x801F5998
+
+radcore/radsoundbufferasyncloadergcn.cpp:
+	.text       start:0x801F5998 end:0x801F6410
+
+radcore/radsoundbufferasyncrequestgcn.cpp:
+	.text       start:0x801F6410 end:0x801F6930
+
+radcore/radsoundbufferasyncclearergcn.cpp:
+	.text       start:0x801F6930 end:0x801F6E24
+
+radcore/radsoundeffectgcn.cpp:
+	.text       start:0x801F6E24 end:0x801F6EE4
+
+radcore/radsoundhalsystemgcn.cpp:
+	.text       start:0x801F6EE4 end:0x801F7A7C
+
+radcore/radsoundvoicegcn.cpp:
+	.text       start:0x801F7A7C end:0x801F97B4
+	.ctors      start:0x801FC5C0 end:0x801FC5C4
+
+radcore/radsoundeffectstdreverbgcn.cpp:
+	.text       start:0x801F97B4 end:0x801F9D84
+
+radcore/radmovie.cpp:
+	.text       start:0x801F9D84 end:0x801F9E1C
+	.ctors      start:0x801FC5C4 end:0x801FC5C8
+
+radcore/moviereadbuffer.cpp:
+	.text       start:0x801F9E1C end:0x801FA34C
+
+radcore/movieplayerutil.cpp:
+	.text       start:0x801FA34C end:0x801FA684
+	.ctors      start:0x801FC5C8 end:0x801FC5CC
+
+radcore/movieplayer.cpp:
+	.text       start:0x801FA684 end:0x801FB800
+	.ctors      start:0x801FC5CC end:0x801FC5D0
+
+radcore/movieaudiobuffer.cpp:
+	.text       start:0x801FB800 end:0x801FC300

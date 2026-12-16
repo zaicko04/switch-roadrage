@@ -1,0 +1,258 @@
+hit triangle_vsh.glsl 804035f568988c455ea0753186a9a4d18c149ece7085323e63cabd062087ce3d
+hit color_fsh.glsl 8a4c44297e336abd288589cb8d06473f3b3abd893654016451544b005851e1a7
+hit pddi.vert 9f10a12fdd6cead3a48c7d7f8919c666ded1e2577ce12a9bf47f066c9ad093cf
+hit pddi.frag 8dc8aef5ccaa5ca07b618d3fe988d820f396dadfba7fdb73c7684dd7bb670556
+arm-none-eabi-gcc (devkitARM) 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          3678944 (bytes into file)
+  Flags:                             0x5000200, Version5 EABI, soft-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         4
+  Size of section headers:           40 (bytes)
+  Number of section headers:         37
+  Section header string table index: 36
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "8-A"
+  Tag_CPU_arch: v8
+  Tag_CPU_arch_profile: Application
+  Tag_ARM_ISA_use: Yes
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: FP for ARMv8
+  Tag_Advanced_SIMD_arch: NEON for ARMv8
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: small
+  Tag_CPU_unaligned_access: v6
+  Tag_MPextension_use: Allowed
+  Tag_Virtualization_use: TrustZone and Virtualization Extensions
+main.npdm 1104 b'META'
+main 130982 b'NSO0'
+main.npdm 1104 b'META'
+main 159887 b'NSO0'
+    6 consumers.txt
+   18 uses.txt
+    9 tables.txt
+  297 pending.txt
+  330 total
+OK: no unresolved gfx_ in draw_partial.o
+ 26 required.txt
+ 26 provided.txt
+ 52 total
+OK: no unresolved gfx_ across four PDDI objects
+1076 whole_pending.txt
+In file included from include/msl/tree:9,
+                 from include/msl/map:5,
+                 from include/game/EventListener.h:4,
+                 from nx/out/local/abi/Passenger_2.cpp:54:
+include/msl/mslconfig:27:14: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   27 | inline void* operator new(unsigned long, void* p) { return p; }
+      |              ^~~~~~~~
+src/pure3d/tSequencer.cpp:11:18: warning: declaration of 'void* memcpy(void*, const void*, long unsigned int)' conflicts with built-in declaration 'void* memcpy(void*, const void*, unsigned int)' [-Wbuiltin-declaration-mismatch]
+   11 | extern "C" void* memcpy(void* dst, const void* src, unsigned long n);
+      |                  ^~~~~~
+src/pure3d/tSequencer.cpp:12:26: warning: declaration of 'long unsigned int strlen(const char*)' conflicts with built-in declaration 'unsigned int strlen(const char*)' [-Wbuiltin-declaration-mismatch]
+   12 | extern "C" unsigned long strlen(const char* s);
+      |                          ^~~~~~
+In file included from include/game/duckInfo.h:4,
+                 from include/radcore/radmovie.h:8,
+                 from include/radcore/movieplayer.h:11,
+                 from nx/out/local/abi/movieplayer.cpp:3:
+include/radcore/radobject.hpp:32:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   32 |     static void* operator new(unsigned long size, radMemoryAllocator allocator) {
+      |                  ^~~~~~~~
+In file included from include/radcore/moviereadbuffer.h:9,
+                 from include/radcore/movieplayer.h:13:
+include/radcore/radmemory.h:115:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+  115 |     static void* operator new(unsigned long size, radMemoryAllocator allocator);
+      |                  ^~~~~~~~
+include/radcore/radmemory.h:176:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+  176 |     static void* operator new(unsigned long size, radMemoryAllocator allocator);
+      |                  ^~~~~~~~
+include/radcore/moviereadbuffer.h:12:7: warning: direct base 'IRefCount' inaccessible in 'MovieReadBuffer' due to ambiguity [-Winaccessible-base]
+   12 | class MovieReadBuffer : public IRadFileCompletionCallback, public radObject, public IRefCount {
+      |       ^~~~~~~~~~~~~~~
+In file included from include/radcore/radsoundstreamplayer.h:12,
+                 from include/radcore/movieaudiobuffer.h:10,
+                 from include/radcore/movieplayer.h:14:
+include/radcore/radtimer.h:56:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   56 |     static void* operator new(unsigned long size, radTimerList* list);
+      |                  ^~~~~~~~
+In file included from include/radcore/radobjectlist.h:6,
+                 from include/radcore/radsoundutil.h:21,
+                 from include/radcore/radsoundclip.h:13,
+                 from include/radcore/radsoundstreamplayer.h:15:
+include/radcore/radobjectbtree.h:10:18: warning: declaration of 'void* memcpy(void*, const void*, long unsigned int)' conflicts with built-in declaration 'void* memcpy(void*, const void*, unsigned int)' [-Wbuiltin-declaration-mismatch]
+   10 | extern "C" void* memcpy(void* dst, const void* src, unsigned long n);
+      |                  ^~~~~~
+include/radcore/movieaudiobuffer.h:30:7: warning: direct base 'IRefCount' inaccessible in 'MovieAudioBuffer' due to ambiguity [-Winaccessible-base]
+   30 | class MovieAudioBuffer : public IRadFile, public radObject, public IRefCount {
+      |       ^~~~~~~~~~~~~~~~
+include/radcore/movieplayer.h:56:7: warning: direct base 'IRefCount' inaccessible in 'MoviePlayer' due to ambiguity [-Winaccessible-base]
+   56 | class MoviePlayer : public IRadMovieTexturePlayer,
+      |       ^~~~~~~~~~~
+nx/out/local/abi/movieplayer.cpp:5:18: warning: declaration of 'void* memset(void*, int, long unsigned int)' conflicts with built-in declaration 'void* memset(void*, int, unsigned int)' [-Wbuiltin-declaration-mismatch]
+    5 | extern "C" void* memset(void* dst, int c, unsigned long n);
+      |                  ^~~~~~
+In file included from include/radcore/radmemory.h:9,
+                 from include/radcore/radtimer.h:10,
+                 from include/radcore/radsoundstreamplayer.h:12,
+                 from include/radcore/movieaudiobuffer.h:10,
+                 from nx/out/local/abi/movieaudiobuffer.cpp:3:
+include/radcore/radobject.hpp:32:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   32 |     static void* operator new(unsigned long size, radMemoryAllocator allocator) {
+      |                  ^~~~~~~~
+include/radcore/radmemory.h:115:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+  115 |     static void* operator new(unsigned long size, radMemoryAllocator allocator);
+      |                  ^~~~~~~~
+include/radcore/radmemory.h:176:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+  176 |     static void* operator new(unsigned long size, radMemoryAllocator allocator);
+      |                  ^~~~~~~~
+include/radcore/radtimer.h:56:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   56 |     static void* operator new(unsigned long size, radTimerList* list);
+      |                  ^~~~~~~~
+In file included from include/radcore/radobjectlist.h:6,
+                 from include/radcore/radsoundutil.h:21,
+                 from include/radcore/radsoundclip.h:13,
+                 from include/radcore/radsoundstreamplayer.h:15:
+include/radcore/radobjectbtree.h:10:18: warning: declaration of 'void* memcpy(void*, const void*, long unsigned int)' conflicts with built-in declaration 'void* memcpy(void*, const void*, unsigned int)' [-Wbuiltin-declaration-mismatch]
+   10 | extern "C" void* memcpy(void* dst, const void* src, unsigned long n);
+      |                  ^~~~~~
+include/radcore/movieaudiobuffer.h:30:7: warning: direct base 'IRefCount' inaccessible in 'MovieAudioBuffer' due to ambiguity [-Winaccessible-base]
+   30 | class MovieAudioBuffer : public IRadFile, public radObject, public IRefCount {
+      |       ^~~~~~~~~~~~~~~~
+nx/out/local/abi/movieaudiobuffer.cpp:6:18: warning: declaration of 'void* memset(void*, int, long unsigned int)' conflicts with built-in declaration 'void* memset(void*, int, unsigned int)' [-Wbuiltin-declaration-mismatch]
+    6 | extern "C" void* memset(void* dst, int c, unsigned long n);
+      |                  ^~~~~~
+In file included from include/radcore/radfile.h:9,
+                 from include/radcore/moviereadbuffer.h:8,
+                 from nx/out/local/abi/moviereadbuffer.cpp:2:
+include/radcore/radobject.hpp:32:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   32 |     static void* operator new(unsigned long size, radMemoryAllocator allocator) {
+      |                  ^~~~~~~~
+In file included from include/radcore/moviereadbuffer.h:9:
+include/radcore/radmemory.h:115:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+  115 |     static void* operator new(unsigned long size, radMemoryAllocator allocator);
+      |                  ^~~~~~~~
+include/radcore/radmemory.h:176:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+  176 |     static void* operator new(unsigned long size, radMemoryAllocator allocator);
+      |                  ^~~~~~~~
+include/radcore/moviereadbuffer.h:12:7: warning: direct base 'IRefCount' inaccessible in 'MovieReadBuffer' due to ambiguity [-Winaccessible-base]
+   12 | class MovieReadBuffer : public IRadFileCompletionCallback, public radObject, public IRefCount {
+      |       ^~~~~~~~~~~~~~~
+nx/out/local/abi/moviereadbuffer.cpp:3:18: warning: declaration of 'void* memcpy(void*, const void*, long unsigned int)' conflicts with built-in declaration 'void* memcpy(void*, const void*, unsigned int)' [-Wbuiltin-declaration-mismatch]
+    3 | extern "C" void* memcpy(void* dst, const void* src, unsigned long n);
+      |                  ^~~~~~
+port/src/sdk/os.c
+port/src/sdk/ar.c
+port/src/sdk/ax.c
+port/src/sdk/card.c
+port/src/sdk/dvd.c
+port/src/sdk/hvqm4.c
+port/src/sdk/msl.c
+port/src/sdk/pad.c
+port/src/sdk/vi.c
+port/src/sdk/pure3d_weak.cpp
+port/src/sdk/radcore_invoke.cpp
+port/src/host/world.c
+port/src/host/rtti.cpp
+nx/platform.c
+nx/io.c
+nx/movie.c
+nx/entry.c
+nx/runtime.c
+nx/destructors.cpp
+nx/save_views.cpp
+In file included from include/scrooby/FeEntity.h:9,
+                 from include/scrooby/Page.h:9,
+                 from port/include/port/scrooby_iface.h:33,
+                 from include/game/CGuiScreen.h:33,
+                 from include/game/CGuiSaveLoad.h:5,
+                 from nx/save_views.cpp:1:
+include/scrooby/FeAllocatesMemory.h:18:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   18 |     static void* operator new(size_t size);           // 0x8011DEAC
+      |                  ^~~~~~~~
+include/scrooby/FeAllocatesMemory.h:19:18: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   19 |     static void* operator new(size_t size, int heap); // 0x8011DEE0
+      |                  ^~~~~~~~
+In file included from include/msl/memory:5,
+                 from include/msl/list:9,
+                 from include/game/CGuiSaveLoad.h:9:
+include/msl/mslconfig:27:14: warning: 'operator new' takes type 'size_t' ('unsigned int') as first parameter [-fpermissive]
+   27 | inline void* operator new(unsigned long, void* p) { return p; }
+      |              ^~~~~~~~
+nx/statics.cpp
+nx/ft_native.c
+nx/png_native.c
+951 nx/out/engine_pending.txt
+164 additional PAL signature matches
+520 unique address mappings from 6004 annotated functions
+Restored 51 of 51 data symbols
+ 1077 whole_pending.txt
+  951 engine_pending.txt
+  215 mapped_pending.txt
+   35 linked_pending.txt
+ 2278 total
+main.npdm 1156 b'META'
+main 1946179 b'NSO0'
+Verified ELF address equality: 685
+Verified PAL object sizes: 51
+Verified PAL string references: 1575 and 4 resource pointers
+Remaining by nm type: {'U': 20, 'w': 15}
+ELF32 ARM, zero undefined symbols, deko3d, PAL null slot, shared Scrooby singleton OK
+PFS0 and NSO magic OK
+Source units 439 distinct annotations 222 restored records 51
+Additional exact address candidates []
+nx/out/local/services/linked.o shared keywords 8/8, shared Scrooby pointer OK
+Aliases present with equal addresses 685 of 685
+Different addresses []
+Missing restored labels []
+nx/out/RoadRage-NX.elf shared keywords 8/8, shared Scrooby pointer OK
+Aliases present with equal addresses 685 of 685
+Different addresses []
+Missing restored labels []
+R4 type=create name=named create=1
+R4 type=with name=named create=1
+R5 type=Sound name=Test create=1
+R5 type=Sound name=Test create=0
+MSL 42
+Host runtime and destructor tests passed
+OK host: 3 standalone and 240 interleaved PDDI/VI frames, no double acquire
+OK host: axis, 32->48 kHz stereo, BT.601 YUV420, YUY2 with stride, draw order
+[card] created nx-test (8192 bytes) as file 0
+[card] write file 0: 8192 bytes at 0 -> 0
+[card] write file 0: 10 bytes at 0 rejected (not whole blocks)
+[card] read file 0: 8192 bytes at 0 -> 0
+OK host: PAL save roundtrip across processes, 8192 bytes
+NX mesh: invalid geometry (0,3,3)
+OK mesh CPU: copies, index rejection, streams, shared state, culling
+OK CPU 720p/1080p, 4:3/16:9, negative clipping, clear, ordered jobs, arena
+OK host: 56 PAL blend/depth combinations, stencil, invalid states
+OK PAL -> ARM32, values checked: 1098
+OK host: TEV parameters, alpha, UV, rejection of unsupported states
+OK ISO sintética en ZIP y rechazo SHA-1
+OK ELF32 ARM, relocaciones en RW 382
+OK ELF32 ARM, relocaciones en RW 382
+OK triangle
+OK checker
+OK librr.a 439
+R7-OK

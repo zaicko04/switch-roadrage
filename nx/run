@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+docker run --rm -v "${REFS:-/tmp/refs}:/refs" -v "$PWD:/rr" -w /rr ${IMAGE:-ghcr.io/vita2hos/devcontainer/vita2hos@sha256:57c943a13613b4f3f8417957f5e608f86132d89e6aeebf3fb19e14868a50bda5} bash -lc "$*"

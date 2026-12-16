@@ -1,0 +1,16 @@
+// MSL C++ (CodeWarrior GC 1.2.5) reconstruction: <functional>.
+#ifndef _MSL_FUNCTIONAL
+#define _MSL_FUNCTIONAL
+
+#include "msl/mslconfig"
+
+namespace std {
+
+template <class T>
+struct less {
+    bool operator()(const T& x, const T& y) const { return x < y; }
+};
+
+}  // namespace std
+
+#endif
