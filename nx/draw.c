@@ -44,7 +44,9 @@ static unsigned pendingCount; // R16: staging blocks whose copies may still be r
 static unsigned tiledTextures,tiledCopies;
 static int tiled_on(void){
     static int on=-1;
-    if(on<0){ const char *e=getenv("PORT_TILED"); on=!(e&&e[0]=='0'); }
+    // R17: off by default until it is proven on console (R15 and R16 closed loading a race with
+    // it). PORT_TILED=1 in env.txt turns it on for testing; off is R13's base-level path.
+    if(on<0){ const char *e=getenv("PORT_TILED"); on=e&&e[0]=='1'; dlog("[R17] tiled mip textures %s",on?"ON (PORT_TILED=1)":"off"); }
     return on;
 }
 void nx_record_set_queue(DkQueue q){ upQueue=q; }
