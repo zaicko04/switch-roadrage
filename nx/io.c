@@ -94,10 +94,19 @@ int port_pad_read(int chan,PortPad *p){
         extern int port_ws_in_race(void);
         const int k=JOYSTICK_MAX/2;
         if(!port_ws_in_race()){
-            if(x<-k&&x<-abs(y))p->buttons|=PAD_BUTTON_LEFT;
-            if(x>k&&x>abs(y))p->buttons|=PAD_BUTTON_RIGHT;
-            if(y>k&&y>abs(x))p->buttons|=PAD_BUTTON_UP;
-            if(y<-k&&y<-abs(x))p->buttons|=PAD_BUTTON_DOWN;
+            // R28: the stick as a + pad gives one press per push, then after 0.45 s one press every
+            // 0.18 s while held (R26 held the button down every frame: the menus ran past the choice,
+            // the user's report). Hysteresis: pushed past half, released below a quarter.
+            static unsigned dirOf[4]; static u64 since[4], last[4];
+            unsigned d=0;
+            int lim=dirOf[chan]?JOYSTICK_MAX/4:k;
+            if(x<-lim&&x<-abs(y))d=PAD_BUTTON_LEFT;
+            else if(x>lim&&x>abs(y))d=PAD_BUTTON_RIGHT;
+            else if(y>lim&&y>abs(x))d=PAD_BUTTON_UP;
+            else if(y<-lim&&y<-abs(x))d=PAD_BUTTON_DOWN;
+            u64 now=armTicksToNs(armGetSystemTick())/1000000ULL;
+            if(d!=dirOf[chan]){ dirOf[chan]=d; since[chan]=last[chan]=now; if(d)p->buttons|=d; }
+            else if(d&&now-since[chan]>=450&&now-last[chan]>=180){ last[chan]=now; p->buttons|=d; }
         }
     }
     p->stick_x=nx_axis(l.x);p->stick_y=nx_axis(l.y);
