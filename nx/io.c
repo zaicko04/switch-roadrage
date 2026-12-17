@@ -75,6 +75,31 @@ int port_pad_read(int chan,PortPad *p){
     p->trigger_l=(p->buttons&PAD_TRIGGER_L)?255:0;
     p->trigger_r=(p->buttons&PAD_TRIGGER_R)?255:0;
     HidAnalogStickState l=padGetStickPos(pad,0),r=padGetStickPos(pad,1);
+    u32 set=padGetStyleSet(pad);
+    if(!(set&(HidNpadStyleTag_NpadFullKey|HidNpadStyleTag_NpadHandheld|HidNpadStyleTag_NpadJoyDual))&&
+       (set&(HidNpadStyleTag_NpadJoyLeft|HidNpadStyleTag_NpadJoyRight))){
+        // R26: a single Joy-Con held sideways. Its stick comes as if held upright (the user: left drove
+        // backwards, right forwards), so it is turned a quarter: the left Joy-Con turned anticlockwise,
+        // the right one clockwise (PORT_JOYCON_STICK=flip: the other way, =0: not turned). Its stick may
+        // come in either slot. Menus move with the + pad, which a sideways Joy-Con uses as A/B/X/Y: outside
+        // races the stick also presses the + pad.
+        static int turn=-1;
+        if(turn<0){ const char *e=getenv("PORT_JOYCON_STICK"); turn=e&&!strcmp(e,"0")?0:e&&!strcmp(e,"flip")?2:1;
+            port_log("[R26] single Joy-Con stick: %s",turn==0?"not turned":turn==2?"turned (flipped)":"turned"); }
+        HidAnalogStickState st=(long)r.x*r.x+(long)r.y*r.y>(long)l.x*l.x+(long)l.y*l.y?r:l;
+        int x=st.x,y=st.y,left=(set&HidNpadStyleTag_NpadJoyLeft)!=0;
+        if(turn==2)left=!left;
+        if(turn){ if(left){ x=-st.y; y=st.x; } else { x=st.y; y=-st.x; } }
+        l.x=x;l.y=y;r.x=r.y=0;
+        extern int port_ws_in_race(void);
+        const int k=JOYSTICK_MAX/2;
+        if(!port_ws_in_race()){
+            if(x<-k&&x<-abs(y))p->buttons|=PAD_BUTTON_LEFT;
+            if(x>k&&x>abs(y))p->buttons|=PAD_BUTTON_RIGHT;
+            if(y>k&&y>abs(x))p->buttons|=PAD_BUTTON_UP;
+            if(y<-k&&y<-abs(x))p->buttons|=PAD_BUTTON_DOWN;
+        }
+    }
     p->stick_x=nx_axis(l.x);p->stick_y=nx_axis(l.y);
     p->substick_x=nx_axis(r.x);p->substick_y=nx_axis(r.y);
     return 1;

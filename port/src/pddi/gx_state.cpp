@@ -856,6 +856,7 @@ static bool WsEnabled() {
 }
 
 extern "C" void port_ws_set_race(int race) { s_wsRace = race; }
+extern "C" int port_ws_in_race(void) { return s_wsRace; } // R26: single Joy-Con stick as + pad in menus
 
 // How much wider than the 4:3 frustum the game should cull (the widest output: 16:9).
 extern "C" float port_ws_cull_scale(void) { return WsEnabled() ? (16.0f / 9.0f) / (4.0f / 3.0f) : 1.0f; }
