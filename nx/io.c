@@ -6,9 +6,40 @@
 
 static PadState pads[4];
 static bool configured;
+// R20: a single Joy-Con held sideways (rail up) has its face buttons where a full controller's
+// A / B / X / Y are: right, bottom, top, left. Left Joy-Con: Down, Left, Right, Up; Minus is START.
+// Right Joy-Con: X, A, Y, B; Plus is START. SL / SR are the L / R triggers (ZL / ZR on a full controller).
+static u64 single_joycon(PadState *pad,u64 b,int chan){
+    u32 style=padGetStyleSet(pad);
+    static u32 seen[4];
+    if(style!=seen[chan]){ seen[chan]=style; port_log("[R20] pad %d style 0x%x",chan+1,style); }
+    if(style&(HidNpadStyleTag_NpadFullKey|HidNpadStyleTag_NpadHandheld|HidNpadStyleTag_NpadJoyDual)) return b;
+    u64 o=0;
+    if(style&HidNpadStyleTag_NpadJoyLeft){
+        if(b&HidNpadButton_Down)o|=HidNpadButton_A;
+        if(b&HidNpadButton_Left)o|=HidNpadButton_B;
+        if(b&HidNpadButton_Right)o|=HidNpadButton_X;
+        if(b&HidNpadButton_Up)o|=HidNpadButton_Y;
+        if(b&HidNpadButton_Minus)o|=HidNpadButton_Plus;
+        if(b&HidNpadButton_LeftSL)o|=HidNpadButton_ZL;
+        if(b&HidNpadButton_LeftSR)o|=HidNpadButton_ZR;
+    }else if(style&HidNpadStyleTag_NpadJoyRight){
+        if(b&HidNpadButton_X)o|=HidNpadButton_A;
+        if(b&HidNpadButton_A)o|=HidNpadButton_B;
+        if(b&HidNpadButton_Y)o|=HidNpadButton_X;
+        if(b&HidNpadButton_B)o|=HidNpadButton_Y;
+        if(b&HidNpadButton_Plus)o|=HidNpadButton_Plus;
+        if(b&HidNpadButton_RightSL)o|=HidNpadButton_ZL;
+        if(b&HidNpadButton_RightSR)o|=HidNpadButton_ZR;
+    }else return b;
+    return o;
+}
 int port_pad_read(int chan,PortPad *p){
     if(!p || (unsigned)chan>=4) return 0;
     if(!configured){
+        // R20: a Joy-Con alone is held sideways (HOME > Controllers > Change Grip/Order, SL+SR):
+        // the system turns its stick; its buttons are turned here (single_joycon below).
+        hidSetNpadJoyHoldType(HidNpadJoyHoldType_Horizontal);
         padConfigureInput(4,HidNpadStyleSet_NpadFullCtrl);
         padInitializeDefault(&pads[0]);
         for(int i=1;i<4;i++)padInitializeWithMask(&pads[i],1ULL<<i);
@@ -18,7 +49,7 @@ int port_pad_read(int chan,PortPad *p){
     padUpdate(pad);
     memset(p,0,sizeof *p);
     if(!padIsConnected(pad))return 0;
-    u64 b=padGetButtons(pad);
+    u64 b=single_joycon(pad,padGetButtons(pad),chan);
     const struct {u64 src;unsigned dst;} map[]={
         {HidNpadButton_A,PAD_BUTTON_A},{HidNpadButton_B,PAD_BUTTON_B},
         {HidNpadButton_X,PAD_BUTTON_X},{HidNpadButton_Y,PAD_BUTTON_Y},
@@ -78,9 +109,13 @@ const char *port_prompt_text(const char *text){
 static PortAudioFill mixer;
 static void *userdata;
 // 4 blocks of 10 ms queued (was 3): 40 ms of margin before audout starves.
-enum { AUDIO_BLOCKS=4, AUDIO_PRIO=0x2B, AUDIO_CORE=2 };
-static AudioOutBuffer buffers[AUDIO_BLOCKS];
-static _Alignas(4096) int16_t pcm[AUDIO_BLOCKS][2048];
+// R20: audio latency. Blocks of PORT_AUDIO_MS (5 or 10, default 5: the GameCube's AX frame) at
+// 32 kHz, PORT_AUDIO_BLOCKS of them queued (2-8, default 4): 20 ms queued by default (R7-R19:
+// 4 x 10 ms = 40 ms, a slight lag the user noticed on console).
+enum { AUDIO_MAX_BLOCKS=8, AUDIO_PRIO=0x2B, AUDIO_CORE=2 };
+static unsigned audioBlocks=4,audioFrames=160; // frames per block at 32 kHz
+static AudioOutBuffer buffers[AUDIO_MAX_BLOCKS];
+static _Alignas(4096) int16_t pcm[AUDIO_MAX_BLOCKS][2048];
 static Thread audioThread;
 static void output(void *arg){
     (void)arg;
@@ -88,22 +123,22 @@ static void output(void *arg){
     unsigned batches=0,peak=0,heard=0;
     AudioOutBuffer *b;
     for(unsigned i=0;;){
-        if(i<AUDIO_BLOCKS)b=&buffers[i++];
+        if(i<audioBlocks)b=&buffers[i++];
         else {
             u32 count=0;
             Result rc=audoutWaitPlayFinish(&b,&count,UINT64_MAX);
             if(R_FAILED(rc)||!count||!b)port_fatal("audio wait: %x",rc);
         }
-        mixer(src,320,userdata);
-        for(int j=0;j<640;j++){unsigned v=src[j]<0?-src[j]:src[j];if(v>peak)peak=v;}
-        nx_resample(src,b->buffer);
+        mixer(src,(int)audioFrames,userdata);
+        for(unsigned j=0;j<2*audioFrames;j++){unsigned v=src[j]<0?-src[j]:src[j];if(v>peak)peak=v;}
+        nx_resample_n(src,b->buffer,(int)audioFrames);
         Result rc=audoutAppendAudioOutBuffer(b);
         if(R_FAILED(rc))port_fatal("audio queue: %x",rc);
         batches++;
-        if(batches==1 || batches==4 || (!heard && peak) || batches%200==0)
+        if(batches==1 || batches==4 || (!heard && peak) || batches%(2000/(audioFrames/16))==0)
             port_log("[R7] AX queued=%u peak=%u",batches,peak);
         if(peak)heard=1;
-        if(batches%200==0)peak=0;
+        if(batches%(2000/(audioFrames/16))==0)peak=0;
     }
 }
 int port_audio_open(int rate,PortAudioFill fill,void *user){
@@ -112,8 +147,15 @@ int port_audio_open(int rate,PortAudioFill fill,void *user){
     if(R_FAILED(rc)){port_log("audout init: %x",rc);return 0;}
     if(audoutGetSampleRate()!=48000||audoutGetChannelCount()!=2||audoutGetPcmFormat()!=PcmFormat_Int16)
         port_fatal("unsupported output format");
-    for(unsigned i=0;i<AUDIO_BLOCKS;i++){
-        buffers[i].buffer=pcm[i];buffers[i].buffer_size=sizeof pcm[i];buffers[i].data_size=480*4;
+    {
+        const char *e=getenv("PORT_AUDIO_MS");
+        audioFrames=(e&&atoi(e)==10)?320:160;
+        e=getenv("PORT_AUDIO_BLOCKS");
+        int n=e?atoi(e):4;
+        audioBlocks=n<2?2:n>AUDIO_MAX_BLOCKS?AUDIO_MAX_BLOCKS:(unsigned)n;
+    }
+    for(unsigned i=0;i<audioBlocks;i++){
+        buffers[i].buffer=pcm[i];buffers[i].buffer_size=sizeof pcm[i];buffers[i].data_size=audioFrames*3/2*4;
     }
     rc=audoutStartAudioOut();
     if(R_FAILED(rc)){port_log("audio start: %x",rc);audoutExit();return 0;}
@@ -124,6 +166,7 @@ int port_audio_open(int rate,PortAudioFill fill,void *user){
     rc=threadCreate(&audioThread,output,NULL,NULL,65536,AUDIO_PRIO,AUDIO_CORE);
     if(R_SUCCEEDED(rc))rc=threadStart(&audioThread);
     if(R_FAILED(rc)){port_log("[R8] audio thread: %x",rc);mixer=NULL;audoutStopAudioOut();audoutExit();return 0;}
-    port_log("[R8] audio thread core=%d prio=0x%x blocks=%d",AUDIO_CORE,AUDIO_PRIO,AUDIO_BLOCKS);
+    port_log("[R20] audio thread core=%d prio=0x%x blocks=%u x %u ms (%u ms queued)",AUDIO_CORE,AUDIO_PRIO,
+             audioBlocks,audioFrames/32,audioBlocks*audioFrames/32);
     return 1;
 }
