@@ -13,7 +13,7 @@ static void check_keywords(void){
     KEY(802A9AE4,"{"); KEY(802A9AE8,"}");
     KEY(802A9AEC,"("); KEY(802A9AF0,")");
 #undef KEY
-    port_log("R21 radScript: 8 keywords verified");
+    port_log("R22 radScript: 8 keywords verified");
 }
 int main(int argc,char **argv){
     port_save_dir();
@@ -25,6 +25,7 @@ int main(int argc,char **argv){
     }
     setvbuf(stderr,NULL,_IONBF,0);
     { extern void nx_crash_init(void); nx_crash_init(); } // R8: crash.log on a fault
+    { extern void nx_pad_init(void); nx_pad_init(); } // R22: controllers before anything reads them
     // R14: sd:/switch/RoadRage-NX/env.txt, KEY=VALUE per line ('#' comments): the port's PORT_*
     // options (the Vita reads the same file format from ux0:data/roadrage/env.txt).
     {
@@ -44,7 +45,7 @@ int main(int argc,char **argv){
         }
         if(env) fclose(env);
     }
-    port_log("RoadRage-NX R21 ARM32 entered main");
+    port_log("RoadRage-NX R22 ARM32 entered main");
     char path[512];
     snprintf(path,sizeof path,"%s/always.rcf",port_data_dir());
     FILE *file=fopen(path,"rb");

@@ -34,8 +34,11 @@ static u64 single_joycon(PadState *pad,u64 b,int chan){
     }else return b;
     return o;
 }
-int port_pad_read(int chan,PortPad *p){
-    if(!p || (unsigned)chan>=4) return 0;
+// R22: the controller set-up runs first thing in main (entry.c). An application starts with the
+// Joy-Con hold type vertical: a Joy-Con registered alone and sideways (HOME > Controllers) was cut
+// off and re-paired when R20 switched to horizontal at the game's first pad read, the game found
+// no controller at boot and its "connect a controller" message crashed (R20 crash.log).
+void nx_pad_init(void){
     if(!configured){
         // R20: a Joy-Con alone is held sideways (HOME > Controllers > Change Grip/Order, SL+SR):
         // the system turns its stick; its buttons are turned here (single_joycon below).
@@ -45,6 +48,10 @@ int port_pad_read(int chan,PortPad *p){
         for(int i=1;i<4;i++)padInitializeWithMask(&pads[i],1ULL<<i);
         configured=true;
     }
+}
+int port_pad_read(int chan,PortPad *p){
+    if(!p || (unsigned)chan>=4) return 0;
+    nx_pad_init();
     PadState *pad=&pads[chan];
     padUpdate(pad);
     memset(p,0,sizeof *p);

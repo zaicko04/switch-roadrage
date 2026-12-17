@@ -8,6 +8,9 @@
 // (0x800C8264-0x800C8298) are a separate TU (the error-screen drawing code, see
 // src/game/GCNManager_3.cpp).
 #include "game/GCNManager.h"
+#ifdef PORT
+#include "port/platform.h"
+#endif
 #include "game/GameLoopInfo.h"
 #include "game/FMVPlayer.h"
 #include "radmath/radmath.hpp"
@@ -297,7 +300,14 @@ void GCNManager::WaitForController() {
             }
         }
         if (tries > 2 && !found && !shown) {
+#ifdef PORT
+            // R22: this boot check runs before the front end's fonts and text are loaded; its
+            // message crashed the port (tP3DFileHandler::Load, R20 crash.log, Joy-Cons being
+            // re-paired). The port waits without the message and logs it.
+            port_log("[R22] no controller connected: waiting (connect one, or HOME > Controllers)");
+#else
             fn_800C78CC(1, lbl_8027ADAC.GetString(0x87), 3, 1.5f);
+#endif
             shown = true;
         }
     } while (!found);
