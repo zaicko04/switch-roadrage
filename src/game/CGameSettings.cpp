@@ -3,6 +3,10 @@
 // UNIT-NOTE: the first 0x98 bytes of this provisional unit (0x800174E4-0x8001757C: the weak
 // IRenderable dtor and three std::swap<> instantiations used by the MSL deque code) are the
 // weak tail of the GameLoopInfo TU (see GameLoopInfo_2.cpp), not part of this TU.
+#ifdef PORT
+#include "port/platform.h"
+#include <stdlib.h>
+#endif
 #include "game/CGameSettings.h"
 
 // TODO(header): MSL C library
@@ -192,6 +196,24 @@ int CGameSettings::fn_80017A38(int score) {
 
 // 0x80017A8C
 bool CGameSettings::fn_80017A8C(unsigned int flag) {
+#ifdef PORT
+    // RoadRage-NX R23: PORT_UNLOCK_ALL=1 (env.txt) answers the game's own "everything unlocked"
+    // flag (0x40000000: every character, location and mission selectable) for testing, without
+    // writing it to the save. The save keeps the progress actually earned.
+    if (flag == 0x40000000) {
+        static int all = -1;
+        if (all < 0) {
+            const char* e = getenv("PORT_UNLOCK_ALL");
+            all = e && e[0] == '1';
+            if (all) {
+                port_log("[R23] PORT_UNLOCK_ALL: every character, location and mission unlocked");
+            }
+        }
+        if (all) {
+            return true;
+        }
+    }
+#endif
     if (flag == 0x4000000 || flag == 0x40000000) {
         bool set = (flag & m_flags) || (m_flags & 0x80000000);
         if (set) {
