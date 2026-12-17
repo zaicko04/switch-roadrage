@@ -49,14 +49,15 @@ static GfxTexture *movie_texture(int w,int h){
     ring_w=w;ring_h=h;
     return *slot;
 }
-// R14: PORT_MOVIE_ASPECT = 4:3 (default: the picture as made, black bars on a wide screen),
-// crop (fills the width, the top and bottom cut so nothing is stretched) or stretch (fills the
+// R14: PORT_MOVIE_ASPECT = 4:3 (the picture as made, black bars on a wide screen),
+// crop (R24 default: fills the width, the top and bottom cut so nothing is stretched) or stretch (fills the
 // width, stretched). 0 / 1 / 2.
 static int movie_aspect(void){
     static int mode=-1;
     if(mode<0){
         const char *e=getenv("PORT_MOVIE_ASPECT");
-        mode=!e||!*e||!strcmp(e,"4:3")||!strcmp(e,"43")?0:!strcmp(e,"crop")?1:!strcmp(e,"stretch")?2:0;
+        // R24: crop by default (the front end fills the wide screen too, the user's choice)
+        mode=!e||!*e||!strcmp(e,"crop")?1:!strcmp(e,"4:3")||!strcmp(e,"43")?0:!strcmp(e,"stretch")?2:1;
         port_log("[R14] movie aspect %s",mode==0?"4:3":mode==1?"crop":"stretch");
     }
     return mode;

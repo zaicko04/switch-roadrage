@@ -42,8 +42,11 @@ void nx_pad_init(void){
     if(!configured){
         // R20: a Joy-Con alone is held sideways (HOME > Controllers > Change Grip/Order, SL+SR):
         // the system turns its stick; its buttons are turned here (single_joycon below).
-        hidSetNpadJoyHoldType(HidNpadJoyHoldType_Horizontal);
+        // R24: the hold type after padConfigureInput (which activates the Npad, the step that resets
+        // it): set before (R20-R23), the activation put it back to vertical and the system cut off
+        // the sideways Joy-Cons right after the game started.
         padConfigureInput(4,HidNpadStyleSet_NpadFullCtrl);
+        hidSetNpadJoyHoldType(HidNpadJoyHoldType_Horizontal);
         padInitializeDefault(&pads[0]);
         for(int i=1;i<4;i++)padInitializeWithMask(&pads[i],1ULL<<i);
         configured=true;

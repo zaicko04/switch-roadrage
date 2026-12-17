@@ -827,7 +827,7 @@ static int s_wsRace;
 static float s_wsExt;   // this frame's extent (0: 4:3)
 static int s_wsDepth;   // port_ws_group nesting
 static const void* s_wsPage; // the Scrooby page being drawn (port_ws_page), 0 outside one
-// RoadRage-NX R21: the front end (menus, loading, results) fills the wide output too ("ampliar"):
+// RoadRage-NX R21 (R24 backdrops: WsBackdrop): the front end (menus, loading, results) fills the wide output too ("ampliar"):
 // 3D views widen as in races; 2D elements keep their size and stay where the 4:3 layout put them
 // (no edge anchoring: menu layouts are centred); a full-width 2D draw is stretched, and one that
 // also covers the full height (a background picture, a fade) follows PORT_MENU_FILL: zoom (default,
@@ -1132,6 +1132,56 @@ static void WsApply3D(GfxState* s) {
     WsClampScissor(s);
 }
 
+// R24: front-end backdrops. The menus' sky-and-buildings picture is a 3D card that exactly fills
+// the 4:3 view: widening the view (Hor+) left black at its sides (user's photos of the main menu
+// and character select, R21). A 3D draw whose unclipped screen box is the 4:3 frame (within a few
+// pixels) is drawn scaled about the frame centre instead, both axes by the same factor: it fills
+// the wide frame keeping its aspect, its top and bottom cut. The road, the cars and the rest of the
+// 3D scene still widen as in races.
+static bool WsBackdrop(const GfxState& s, const GfxVertex* v, int n, const GfxMesh* mesh) {
+    if (!FullWidth(s.viewport[0], s.viewport[2])) {
+        return false;
+    }
+    float lo = 1e9f, hi = -1e9f, ylo = 1e9f, yhi = -1e9f;
+    int count = v ? n : 8;
+    const WsMeshBox* m = 0;
+    if (!v) {
+        m = &s_wsMeshBox[WsMeshSlot(mesh)];
+        if (m->mesh != mesh) {
+            return false;
+        }
+    }
+    for (int i = 0; i < count; i++) {
+        float p[3];
+        if (v) {
+            p[0] = v[i].pos[0]; p[1] = v[i].pos[1]; p[2] = v[i].pos[2];
+        } else {
+            p[0] = (i & 1) ? m->hi[0] : m->lo[0];
+            p[1] = (i & 2) ? m->hi[1] : m->lo[1];
+            p[2] = (i & 4) ? m->hi[2] : m->lo[2];
+        }
+        float py;
+        float px = PortWsPixelX(s, p, &py);
+        lo = px < lo ? px : lo;
+        hi = px > hi ? px : hi;
+        ylo = py < ylo ? py : ylo;
+        yhi = py > yhi ? py : yhi;
+    }
+    const float slack = 24.0f;
+    return lo > -slack && lo < 2.0f && hi > GFX_FRAME_WIDTH - 2.0f && hi < GFX_FRAME_WIDTH + slack &&
+           yhi - ylo > 0.5f * GFX_FRAME_HEIGHT;
+}
+
+static void WsZoom3D(GfxState* s) {
+    float w = GFX_FRAME_WIDTH + 2.0f * s_wsExt, k = w / GFX_FRAME_WIDTH;
+    s->viewport[0] = -s_wsExt;
+    s->viewport[2] = w;
+    s->viewport[1] = s->viewport[1] * k - 0.5f * (k - 1.0f) * GFX_FRAME_HEIGHT;
+    s->viewport[3] *= k;
+    WsWidenScissor(s);
+    WsClampScissor(s);
+}
+
 // 2D: stretch a full-width draw over the visible frame, else move it by dx.
 static void WsApply2D(GfxState* s, bool full, float dx, bool fullH = false) {
     if (full && fullH && s_wsFront && s_menuFill == 2) {
@@ -1330,7 +1380,11 @@ static void WsDraw(GfxState* state, int gxPrim, const GfxVertex* verts, int numV
         }
     }
     if (!s_projHud) {
-        WsApply3D(state);
+        if (s_wsFront && WsBackdrop(*state, mesh ? 0 : verts, numVerts, mesh)) {
+            WsZoom3D(state); // R24: a 4:3 backdrop card fills the wide frame (scaled, not widened)
+        } else {
+            WsApply3D(state);
+        }
         DrawNow(state, gxPrim, verts, numVerts, mesh);
         return;
     }
