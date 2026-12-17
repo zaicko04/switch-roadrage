@@ -24,3 +24,5 @@ compile vert triangle_vsh.glsl vs
 compile frag color_fsh.glsl fs
 compile vert pddi.vert pddi_vs
 compile frag pddi.frag pddi_fs
+compile frag pddi_flat.frag pddi_flat_fs
+compile frag pddi_tex.frag pddi_tex_fs

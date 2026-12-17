@@ -284,6 +284,37 @@ static DkResHandle texture(GfxTexture *t,unsigned s,unsigned v,bool linear){
     unsigned id=slot++;
     return dkMakeTextureHandle(id,id);
 }
+// R18: every distinct TEV program shape the game uses is logged once ("[R18 tev] n hex"): the
+// list from real races is the input for the specialised fragment programs (as LM-NX's precompiled
+// state list). The key is GfxTevKey with unused stages cleared, plus the alpha compare.
+static void tev_seen(const GfxState *s){
+    enum { MAX=1024 };
+    static uint8_t keys[MAX][sizeof(GfxTevKey)+1];
+    static unsigned n,full;
+    uint8_t k[sizeof(GfxTevKey)+1];
+    memset(k,0,sizeof k);
+    GfxTevKey t=s->tev;
+    for(int i=t.numStages;i<3;i++) memset(&t.stages[i],0,sizeof t.stages[i]);
+    for(int i=t.numTexGens;i<2;i++) t.texGenSrc[i]=0;
+    t.pad=0;
+    memcpy(k,&t,sizeof t);
+    k[sizeof t]=t.alphaTest?(uint8_t)s->alphaFunc:7;
+    static uint16_t table[4096]; // index+1 into keys, open addressing on an FNV-1a hash
+    uint32_t h=2166136261u;
+    for(unsigned i=0;i<sizeof k;i++) h=(h^k[i])*16777619u;
+    for(unsigned j=h&4095;;j=(j+1)&4095){
+        if(!table[j]){
+            if(n==MAX){ if(!full++) dlog("[R18 tev] more than %d program shapes",MAX); return; }
+            memcpy(keys[n++],k,sizeof k);
+            table[j]=(uint16_t)n;
+            break;
+        }
+        if(!memcmp(keys[table[j]-1],k,sizeof k)) return;
+    }
+    char hex[2*sizeof k+1];
+    for(unsigned i=0;i<sizeof k;i++) snprintf(hex+2*i,3,"%02x",k[i]);
+    dlog("[R18 tev] %u %s",n,hex);
+}
 void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uint16_t *idx,int ni){
     nx_finish_jobs();
     REQUIRE(pool && s && verts && nv>0 && nv<=65536 && ni>=0 && ni<=CAP/2 && (!ni || idx));
@@ -303,6 +334,7 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
         }
         return;
     }
+    tev_seen(s);
     NxOutput output;
     REQUIRE(nx_output(s,&output)==NX_OK);
     nx_bind_output(cb,&output);

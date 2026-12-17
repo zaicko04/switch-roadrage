@@ -33,6 +33,9 @@ static DkMemBlock g_codeMemBlock;
 static uint32_t g_codeMemOffset;
 static DkShader g_vertexShader;
 static DkShader g_fragmentShader;
+#ifdef NX_CHECKER
+static DkShader g_testShaders[2]; // R18: PORT_GPUTEST=flat / tex
+#endif
 
 static DkMemBlock g_cmdbufMemBlock;
 static DkCmdBuf g_cmdbuf;
@@ -136,6 +139,8 @@ static void graphicsInitialize(void)
 #ifdef NX_CHECKER
     loadShader(&g_vertexShader,pddi_vs,sizeof pddi_vs);
     loadShader(&g_fragmentShader,pddi_fs,sizeof pddi_fs);
+    loadShader(&g_testShaders[0],pddi_flat_fs,sizeof pddi_flat_fs);
+    loadShader(&g_testShaders[1],pddi_tex_fs,sizeof pddi_tex_fs);
 #else
     loadShader(&g_vertexShader, vs,sizeof vs);
     loadShader(&g_fragmentShader, fs,sizeof fs);

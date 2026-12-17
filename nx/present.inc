@@ -66,7 +66,14 @@ void nx_begin_target(void){
     dkCmdBufClear(cmd);
     dkCmdBufBarrier(cmd,DkBarrier_None,DkInvalidateFlags_Descriptors|DkInvalidateFlags_Image|DkInvalidateFlags_Shader);
     dkCmdBufReportCounter(cmd,DkCounter_Timestamp,timing_addr(current,0));
-    DkShader const *shaders[]={&g_vertexShader,&g_fragmentShader};
+    // R18: PORT_GPUTEST=flat or tex swaps the TEV program for a test one (measurement only).
+    static int gpuTest=-1;
+    if(gpuTest<0){
+        const char *e=getenv("PORT_GPUTEST");
+        gpuTest=!e?0:!strcmp(e,"flat")?1:!strcmp(e,"tex")?2:0;
+        fprintf(stderr,"[R18] fragment program: %s\n",gpuTest==1?"flat test":gpuTest==2?"texture test":"TEV");
+    }
+    DkShader const *shaders[]={&g_vertexShader,gpuTest?&g_testShaders[gpuTest-1]:&g_fragmentShader};
     dkCmdBufBindShaders(cmd,DkStageFlag_GraphicsMask,shaders,2);
     nx_record_start(cmd,current);
 }
