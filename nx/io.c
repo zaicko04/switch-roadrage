@@ -45,8 +45,12 @@ void nx_pad_init(void){
         // R24: the hold type after padConfigureInput (which activates the Npad, the step that resets
         // it): set before (R20-R23), the activation put it back to vertical and the system cut off
         // the sideways Joy-Cons right after the game started.
-        padConfigureInput(4,HidNpadStyleSet_NpadFullCtrl);
+        // R25: NpadStandard (FullKey, Handheld, JoyDual, JoyLeft, JoyRight). R20-R24 declared
+        // NpadFullCtrl, which has no single Joy-Con: the system joined the sideways Joy-Cons back
+        // into one controller (the user's report) when the game started.
+        padConfigureInput(4,HidNpadStyleSet_NpadStandard);
         hidSetNpadJoyHoldType(HidNpadJoyHoldType_Horizontal);
+        port_log("[R25] controllers: standard styles (single Joy-Cons allowed), hold horizontal");
         padInitializeDefault(&pads[0]);
         for(int i=1;i<4;i++)padInitializeWithMask(&pads[i],1ULL<<i);
         configured=true;
@@ -78,13 +82,20 @@ int port_pad_read(int chan,PortPad *p){
 void port_pad_rumble(int chan,int on){
     if(!configured || (unsigned)chan>=4 || !padIsConnected(&pads[chan]))return;
     PadState *p=&pads[chan];
+    u32 set=padGetStyleSet(p);
+    // R25: a single Joy-Con has one vibration device, of its own style
+    int single=!padIsHandheld(p)&&!(set&(HidNpadStyleTag_NpadFullKey|HidNpadStyleTag_NpadJoyDual))&&
+        (set&(HidNpadStyleTag_NpadJoyLeft|HidNpadStyleTag_NpadJoyRight));
     HidNpadStyleTag style=padIsHandheld(p)?HidNpadStyleTag_NpadHandheld:
-        (padGetStyleSet(p)&HidNpadStyleTag_NpadFullKey)?HidNpadStyleTag_NpadFullKey:HidNpadStyleTag_NpadJoyDual;
+        (set&HidNpadStyleTag_NpadFullKey)?HidNpadStyleTag_NpadFullKey:
+        single?((set&HidNpadStyleTag_NpadJoyLeft)?HidNpadStyleTag_NpadJoyLeft:HidNpadStyleTag_NpadJoyRight):
+        HidNpadStyleTag_NpadJoyDual;
+    int n=single?1:2;
     HidVibrationDeviceHandle h[2];
-    Result rc=hidInitializeVibrationDevices(h,2,padIsHandheld(p)?HidNpadIdType_Handheld:chan,style);
+    Result rc=hidInitializeVibrationDevices(h,n,padIsHandheld(p)?HidNpadIdType_Handheld:chan,style);
     float a=on?.25f:0.f;
     HidVibrationValue v[2]={{a,160,a,320},{a,160,a,320}};
-    if(R_SUCCEEDED(rc))rc=hidSendVibrationValues(h,v,2);
+    if(R_SUCCEEDED(rc))rc=hidSendVibrationValues(h,v,n);
     if(R_FAILED(rc))port_log("vibration %d: %x",chan,rc);
 }
 // R14: Switch wording for the game's GameCube controller text, every PAL language (the same

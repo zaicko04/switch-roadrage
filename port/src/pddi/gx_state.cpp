@@ -835,6 +835,12 @@ static const void* s_wsPage; // the Scrooby page being drawn (port_ws_page), 0 o
 // PORT_WIDESCREEN_MENUS=0 keeps the front end 4:3 (pillarboxed), as the Vita does.
 static int s_wsFront;   // this frame is a front-end frame drawn wide
 static int s_menuFill = -1; // 0 zoom, 1 stretch, 2 4:3
+// R25: a menu picture made of several 2D pieces (the main menu's Burns building: pieces side by side, none
+// full width, so R21 left it 4:3 with black sides) is one element; when the element spans the 4:3 width it
+// is widened like a single full-width draw (PORT_MENU_TILES=0: off). [R25 menu] lines log each new layout.
+static int s_menuTiles = -1;
+static int s_menuLogLines;
+static unsigned s_menuLogSig[2];
 static int s_menusWide = -1;
 
 static bool WsEnabled() {
@@ -1138,8 +1144,9 @@ static void WsApply3D(GfxState* s) {
 // pixels) is drawn scaled about the frame centre instead, both axes by the same factor: it fills
 // the wide frame keeping its aspect, its top and bottom cut. The road, the cars and the rest of the
 // 3D scene still widen as in races.
-static bool WsBackdrop(const GfxState& s, const GfxVertex* v, int n, const GfxMesh* mesh) {
-    if (!FullWidth(s.viewport[0], s.viewport[2])) {
+static bool WsBackdrop(const GfxState& s, const GfxVertex* v, int n, const GfxMesh* mesh, float* out = 0) {
+    bool fw = FullWidth(s.viewport[0], s.viewport[2]);
+    if (!fw && !out) {
         return false;
     }
     float lo = 1e9f, hi = -1e9f, ylo = 1e9f, yhi = -1e9f;
@@ -1167,8 +1174,11 @@ static bool WsBackdrop(const GfxState& s, const GfxVertex* v, int n, const GfxMe
         ylo = py < ylo ? py : ylo;
         yhi = py > yhi ? py : yhi;
     }
+    if (out) {
+        out[0] = lo; out[1] = ylo; out[2] = hi; out[3] = yhi;
+    }
     const float slack = 24.0f;
-    return lo > -slack && lo < 2.0f && hi > GFX_FRAME_WIDTH - 2.0f && hi < GFX_FRAME_WIDTH + slack &&
+    return fw && lo > -slack && lo < 2.0f && hi > GFX_FRAME_WIDTH - 2.0f && hi < GFX_FRAME_WIDTH + slack &&
            yhi - ylo > 0.5f * GFX_FRAME_HEIGHT;
 }
 
@@ -1284,6 +1294,19 @@ static bool WsTouch(const float* a, const float* b) {
     return a[0] - kWsGapX <= b[2] && b[0] - kWsGapX <= a[2] && a[1] - kWsGapY <= b[3] && b[1] - kWsGapY <= a[3];
 }
 
+static unsigned WsSig(unsigned h, float v) {
+    return (h ^ (unsigned)(int)(v * 0.125f)) * 16777619u;
+}
+
+// R25: one line per element of a menu layout not seen before (at most 400 lines in a run).
+static bool WsMenuLog(int kind, unsigned sig) {
+    if (!s_wsFront || s_menuLogLines >= 400 || s_menuLogSig[kind] == sig) {
+        return false;
+    }
+    s_menuLogSig[kind] = sig;
+    return true;
+}
+
 static void WsFlush() {
     if (s_wsHeldCount == 0) {
         return;
@@ -1312,8 +1335,8 @@ static void WsFlush() {
         }
     }
     // Each cluster's box, kept in its root; a draw with unknown bounds follows the draw before it.
-    static float s_lo[1024], s_hi[1024];
-    static int s_rootOf[1024];
+    static float s_lo[1024], s_hi[1024], s_ylo[1024], s_yhi[1024];
+    static int s_rootOf[1024], s_members[1024];
     int last = -1;
     for (int i = 0; i < count; i++) {
         WsHeld& h = s_wsHeld[i];
@@ -1326,6 +1349,9 @@ static void WsFlush() {
     for (int i = 0; i < count && i < 1024; i++) {
         s_lo[i] = 1e9f;
         s_hi[i] = -1e9f;
+        s_ylo[i] = 1e9f;
+        s_yhi[i] = -1e9f;
+        s_members[i] = 0;
     }
     for (int i = 0; i < count && i < 1024; i++) {
         WsHeld& h = s_wsHeld[i];
@@ -1334,12 +1360,50 @@ static void WsFlush() {
             if (r < 1024) {
                 s_lo[r] = h.box[0] < s_lo[r] ? h.box[0] : s_lo[r];
                 s_hi[r] = h.box[2] > s_hi[r] ? h.box[2] : s_hi[r];
+                s_ylo[r] = h.box[1] < s_ylo[r] ? h.box[1] : s_ylo[r];
+                s_yhi[r] = h.box[3] > s_yhi[r] ? h.box[3] : s_yhi[r];
+                s_members[r]++;
+            }
+        }
+    }
+    if (s_wsFront) {
+        unsigned sig = 2166136261u;
+        for (int i = 0; i < count && i < 1024; i++) {
+            WsHeld& h = s_wsHeld[i];
+            if (h.full) {
+                sig = WsSig(WsSig(sig, h.box[1]), h.box[3] + 1000.0f);
+            } else if (h.known && WsRoot(i) == i) {
+                sig = WsSig(WsSig(WsSig(WsSig(sig, s_lo[i]), s_ylo[i]), s_hi[i]), s_yhi[i]);
+            }
+        }
+        if (WsMenuLog(0, sig)) {
+            int n = 0;
+            for (int i = 0; i < count && i < 1024 && s_menuLogLines < 400; i++) {
+                WsHeld& h = s_wsHeld[i];
+                if (h.full) {
+                    port_log("[R25 menu] 2D full-width draw %d: y %.0f..%.0f", i, h.box[1], h.box[3]);
+                    s_menuLogLines++;
+                } else if (h.known && WsRoot(i) == i && n++ < 40) {
+                    port_log("[R25 menu] 2D element %d: %d pieces, x %.0f..%.0f y %.0f..%.0f page %p%s", i,
+                             s_members[i], s_lo[i], s_hi[i], s_ylo[i], s_yhi[i], h.page,
+                             s_menuTiles > 0 && s_lo[i] <= 2.0f && s_hi[i] >= GFX_FRAME_WIDTH - 2.0f &&
+                                     s_members[i] > 1 ? " -> widened" : "");
+                    s_menuLogLines++;
+                }
             }
         }
     }
     for (int i = 0; i < count; i++) {
         WsHeld& h = s_wsHeld[i];
         int r = i < 1024 ? s_rootOf[i] : -1;
+        if (s_wsFront && s_menuTiles > 0 && h.known && !h.full && r >= 0 && r < 1024 && s_members[r] > 1 &&
+            s_lo[r] <= 2.0f && s_hi[r] >= GFX_FRAME_WIDTH - 2.0f) {
+            GfxState* s = gfx_state_slot(); // R25: a picture in pieces across the 4:3 width
+            memcpy(s, &h.state, sizeof(GfxState));
+            WsApply2D(s, true, 0.0f, false);
+            DrawNow(s, h.gxPrim, s_wsVerts + h.firstVert, h.numVerts, h.mesh);
+            continue;
+        }
         float dx = (r >= 0 && r < 1024 && s_hi[r] >= s_lo[r]) ? WsAnchor(s_lo[r], s_hi[r]) : 0.0f;
         if (Tracing() && r == i) {
             port_log("[draw] ws element: %.1f..%.1f -> dx %.1f", s_lo[r], s_hi[r], dx);
@@ -1380,6 +1444,17 @@ static void WsDraw(GfxState* state, int gxPrim, const GfxVertex* verts, int numV
         }
     }
     if (!s_projHud) {
+        if (s_wsFront && s_menuLogLines < 400) {
+            float b[4] = {0, 0, 0, 0};
+            bool bd = WsBackdrop(*state, mesh ? 0 : verts, numVerts, mesh, b);
+            unsigned sig = WsSig(WsSig(WsSig(WsSig(WsSig(2166136261u, b[0]), b[1]), b[2]), b[3]), state->viewport[2]);
+            if ((b[2] - b[0] > 0.5f * GFX_FRAME_WIDTH || bd) && WsMenuLog(1, sig)) {
+                port_log("[R25 menu] 3D %s %d: x %.0f..%.0f y %.0f..%.0f viewport %.0f,%.0f %.0fx%.0f%s",
+                         mesh ? "mesh" : "imm", numVerts, b[0], b[2], b[1], b[3], state->viewport[0],
+                         state->viewport[1], state->viewport[2], state->viewport[3], bd ? " -> zoomed" : "");
+                s_menuLogLines++;
+            }
+        }
         if (s_wsFront && WsBackdrop(*state, mesh ? 0 : verts, numVerts, mesh)) {
             WsZoom3D(state); // R24: a 4:3 backdrop card fills the wide frame (scaled, not widened)
         } else {
@@ -1804,6 +1879,9 @@ void PortGXBeginFrame() {
         s_menusWide = !(e && e[0] == '0');
         e = getenv("PORT_MENU_FILL");
         s_menuFill = !e ? 0 : !strcmp(e, "stretch") ? 1 : !strcmp(e, "4:3") ? 2 : 0;
+        e = getenv("PORT_MENU_TILES");
+        s_menuTiles = !(e && !strcmp(e, "0"));
+        port_log("[R25] menu pictures in pieces: %s", s_menuTiles ? "widened" : "kept 4:3");
         port_log("[R21] wide front end %s, full-screen pictures: %s", s_menusWide ? "on" : "off",
                  s_menuFill == 1 ? "stretch" : s_menuFill == 2 ? "4:3" : "zoom");
     }
