@@ -1,0 +1,1381 @@
+[R25] controllers: standard styles (single Joy-Cons allowed), hold horizontal
+[R14] env PORT_UNLOCK_ALL=1
+RoadRage-NX R25 ARM32 entered main
+RoadRage-NX PAL data checked, save directory: sdmc:/switch/RoadRage-NX/save
+R25 radScript: 8 keywords verified
+[R14] output 1280x720 (handheld)
+[R18] fragment program: TEV
+[R19] specialised TEV programs on (4)
+[R25] menu pictures in pieces: widened
+[R21] wide front end on, full-screen pictures: zoom
+[R7] audout started stereo 48000
+[R20] audio thread core=2 prio=0x2b blocks=4 x 5 ms (20 ms queued)
+[R7] AX queued=1 peak=0
+[dvd] DVDOpen /sound/music/music.rcf took 6.1 ms
+[R7] AX queued=4 peak=0
+[R20] pad 1 style 0x2
+[dvd] DVDOpen /typ/tibld.typ took 3.5 ms
+[dvd] DVDOpen /sound/dialog/english/dialog.rcf took 6.0 ms
+[markname] 32 sim 10CGuiSystem
+[markname] 33 sim 11LoadManager
+[markname] 34 sim 21CGameControllerSystem
+[markname] 35 sim 10GCNManager
+[markname] 36 sim 9BootCheck
+[dvd] DVDOpen /art/gui/efe1.rcf took 63.2 ms
+[dvd] DVDOpen /art/gui/efe2.rcf took 6.6 ms
+[dvd] DVDOpen /art/gui/efe3.rcf took 3.5 ms
+[R18 tev] 1 01010000010000000000040f080a0f000007040507000000000000000000000000000000000000000000000000000000000000000007
+[R7] AX queued=200 peak=0
+[perf] 36.4 fps, 12.24 ms busy per frame, 6 draws / 36 verts per frame (at 1.0 s)
+[time] per frame (ms): game 0.50 (max 0.85, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 15.26, present 0.20NX CPU samples=37/37 acquire=146 us submit=202 us | GPU 35 frames avg=773 us max=807 us
+[prewarm] 8 textures, 0 meshes in 2.0 ms (max 2.0 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=400 peak=0
+[perf] 60.2 fps, 5.30 ms busy per frame, 6 draws / 36 verts per frame (at 2.0 s)
+[time] per frame (ms): game 2.54 (max 23.75, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.50, present 0.22NX CPU samples=61/61 acquire=145 us submit=217 us | GPU 61 frames avg=779 us max=796 us
+[prewarm] 435 textures, 0 meshes in 132.2 ms (max 7.6 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=600 peak=0
+[perf] 60.6 fps, 4.42 ms busy per frame, 6 draws / 36 verts per frame (at 3.0 s)
+[time] per frame (ms): game 1.07 (max 3.16, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.41, present 0.22NX CPU samples=61/61 acquire=1604 us submit=215 us | GPU 61 frames avg=767 us max=794 us
+[prewarm] 204 textures, 0 meshes in 81.3 ms (max 5.3 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=800 peak=0
+[perf] 60.5 fps, 13.34 ms busy per frame, 7 draws / 45 verts per frame (at 4.0 s)
+[time] per frame (ms): game 1.34 (max 4.49, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 4.28, present 0.21NX CPU samples=61/61 acquire=10518 us submit=211 us | GPU 61 frames avg=676 us max=777 us
+[prewarm] 150 textures, 0 meshes in 66.6 ms (max 3.6 ms in a frame), 144 waiting, 0 loading
+[R7] AX queued=1000 peak=0
+[perf] 60.0 fps, 16.60 ms busy per frame, 8 draws / 48 verts per frame (at 5.1 s)
+[time] per frame (ms): game 1.48 (max 2.16, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.06, present 0.20NX CPU samples=61/61 acquire=14736 us submit=193 us | GPU 61 frames avg=640 us max=668 us
+[R7] AX queued=1200 peak=0
+[perf] 60.1 fps, 16.59 ms busy per frame, 5 draws / 33 verts per frame (at 6.1 s)
+[time] per frame (ms): game 0.49 (max 1.70, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.05, present 0.19NX CPU samples=61/61 acquire=15772 us submit=188 us | GPU 61 frames avg=602 us max=666 us
+[R7] VI XFB 640x528 frame=0 reuse=1
+[R14] movie aspect crop
+[R18 tev] 2 01010000000000000000ff0f0f0f08000007070704000000000000000000000000000000000000000000000000000000000000000007
+[R7] VI first present complete, PDDI resumed=1
+[dvd] DVDOpen /movies/pal/radlogo.h4m took 8.4 ms
+[R7] movie read offset=0 bytes=409600
+[R7] H4M 640x528 video=103 audio=103 channels=2 Hz=44100 max=8508/1772
+[R7] audio ring=176400 decode=7088
+[R8] audio read size=64 pos=0 filled=0 left=103
+[R8] audio read size=19200 pos=64 filled=0 left=103
+[R7] HVQM4 initialized sampling 2x2
+[R7] record type=0 format=1 size=1772 frame=1764
+[R8] audio decode begin 0 fmt=1
+[R8] audio decode returned 0
+[R7] record type=1 format=16 size=3208 frame=0
+[R8] video decode begin 0 fmt=16
+[R8] video decode returned 0
+[R7] record type=0 format=2 size=1768 frame=1764
+[R8] audio decode begin 1 fmt=2
+[R8] audio decode returned 1
+[R7] record type=1 format=32 size=4140 frame=3
+[R8] video decode begin 1 fmt=32
+[R8] video decode returned 1
+[R7] record type=0 format=2 size=1768 frame=1764
+[R8] audio decode begin 2 fmt=2
+[R8] audio decode returned 2
+[R7] record type=1 format=48 size=3996 frame=1
+[R8] audio read size=19200 pos=19264 filled=1968 left=100
+[R8] video decode begin 2 fmt=48
+[R8] video decode returned 2
+[R7] record type=0 format=2 size=1768 frame=1764
+[R8] audio decode begin 3 fmt=2
+[R8] audio decode returned 3
+[R7] record type=1 format=48 size=3908 frame=2
+[R8] video decode begin 3 fmt=48
+[R8] video decode returned 3
+[R7] record type=0 format=2 size=1768 frame=1764
+[R8] audio decode begin 4 fmt=2
+[R8] audio decode returned 4
+[R7] record type=1 format=16 size=4764 frame=6
+[R8] video decode begin 4 fmt=16
+[R8] video decode returned 4
+[R7] record type=0 format=2 size=1768 frame=1764
+[R8] audio decode begin 5 fmt=2
+[R8] audio decode returned 5
+[R7] record type=1 format=48 size=3612 frame=4
+[R8] video decode begin 5 fmt=48
+[R8] video decode returned 5
+[R8] stream play
+[R8 ax] acquire voice=0 prio=31 cb=0x0
+[R8 ax] src voice=0 ratio=90315/65536
+[R8 ax] ve voice=0 volume=32767
+[R8 ax] acquire voice=1 prio=31 cb=0x0
+[R8 ax] src voice=1 ratio=90315/65536
+[R8 ax] ve voice=1 volume=32767
+[R8 ax] mix voice=0 L=32767 R=0 S=0
+[R8 ax] mix voice=1 L=0 R=32767 S=0
+[R8 ax] addr voice=0 fmt=10 loop=1 cur=0020a2a0 end=0020c81f loopAt=0020a2a0
+[R8 ax] addr voice=1 fmt=10 loop=1 cur=0020c820 end=0020ed9f loopAt=0020c820
+[R8 ax] ratio voice=0 90316/65536
+[R8 ax] ratio voice=1 90316/65536
+[R8 ax] state voice=0 1
+[R8 ax] state voice=1 1
+[R8] movie audio resume state=2
+[R7] AX queued=1326 peak=1
+[R8] display frame=0 640x528
+[R7] VI YUV420 640x528 frame=1 reuse=1
+[R8] stream play
+[R8] movie audio resume state=2
+[R8] display frame=1 640x528
+[R7] VI YUV420 640x528 frame=2 reuse=1
+[R8] stream play
+[R8] movie audio resume state=2
+[markname] 37 frame 9FMVPlayer
+[R8] display frame=2 640x528
+[R8] audio read size=19200 pos=38464 filled=102720 left=83
+[R8] display frame=3 640x528
+[R8] audio read size=19200 pos=57664 filled=104688 left=80
+[R8] audio read size=19200 pos=76864 filled=99600 left=78
+[R7] AX queued=1400 peak=12107
+[R8] audio read size=19200 pos=96064 filled=101568 left=75
+[R8] audio read size=19200 pos=115264 filled=103536 left=72
+[R7] movie read offset=409600 bytes=289220
+[R7] AX queued=1600 peak=30124
+[R7] AX queued=1800 peak=16586
+[R7] movie read offset=698820 bytes=1908
+[R7] AX queued=2000 peak=32479
+[R8 ax] state voice=0 0
+[R8 ax] state voice=1 0
+[R8 ax] free voice=0
+[R8 ax] free voice=1
+[R7] movie read offset=0 bytes=409600
+[dvd] DVDOpen /movies/pal/roadrage.h4m took 9.2 ms
+[R7] H4M 640x528 video=139 audio=139 channels=2 Hz=44100 max=25856/1772
+[R7] audio ring=176400 decode=7088
+[R7] HVQM4 initialized sampling 2x2
+[R8 ax] acquire voice=0 prio=31 cb=0x0
+[R8 ax] src voice=0 ratio=90315/65536
+[R8 ax] ve voice=0 volume=32767
+[R8 ax] acquire voice=1 prio=31 cb=0x0
+[R8 ax] src voice=1 ratio=90315/65536
+[R8 ax] ve voice=1 volume=32767
+[R8 ax] mix voice=0 L=32767 R=0 S=0
+[R8 ax] mix voice=1 L=0 R=32767 S=0
+[R8 ax] addr voice=0 fmt=10 loop=1 cur=0020a2a0 end=0020c81f loopAt=0020a2a0
+[R8 ax] addr voice=1 fmt=10 loop=1 cur=0020c820 end=0020ed9f loopAt=0020c820
+[R8 ax] ratio voice=0 90316/65536
+[R8 ax] ratio voice=1 90316/65536
+[R8] audio decode begin 120 fmt=2
+[R8] audio decode returned 120
+[R8] video decode begin 120 fmt=48
+[R8] video decode returned 120
+[R7] VI YUV420 640x528 frame=120 reuse=1
+[R7] AX queued=2400 peak=31776
+[R7] AX queued=2600 peak=31885
+[R7] AX queued=2800 peak=32128
+[R7] AX queued=3000 peak=27599
+[R8] audio decode begin 240 fmt=2
+[R8] audio decode returned 240
+[R8] video decode begin 240 fmt=48
+[R8] video decode returned 240
+[R7] AX queued=3200 peak=7871
+[R7] VI YUV420 640x528 frame=240 reuse=1
+[R8 ax] free voice=0
+[R8 ax] free voice=1
+[dvd] DVDOpen /movies/pal/frontend.h4m took 8.7 ms
+[R7] H4M 640x528 video=1525 audio=1525 channels=2 Hz=44100 max=41948/1772
+[R7] audio ring=176400 decode=7088
+[R7] HVQM4 initialized sampling 2x2
+[R19] TEV draws over 600 frames: 2490 specialised, 0 interpreted
+[R7] AX queued=3400 peak=6820
+[R7] AX queued=3600 peak=10393
+[dvd] DVDOpen /sound/soundfx/frontend/frontend.rcf took 7.8 ms
+[dvd] DVDOpen /sound/soundfx/FEStream/festream.rcf took 60.8 ms
+[dvd] DVDOpen /nis.rcf took 5.9 ms
+[markname] 38 frame 13cRenderEngine
+[markname] 16 22CGuiBackgroundRenderer
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 230..230 y 462..462 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R18 tev] 3 0100000001000000ffff040f0f0f0a000007070705000000000000000000000000000000000000000000000000000000000000000007
+[markname] 17 12GameLoopInfo
+[markname] 18 14CGui3DRenderer
+[markname] 19 22CGuiForegroundRenderer
+[R25 menu] 2D element 0: 6 pieces, x 230..230 y 462..462 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 18.6 s, 12386.1 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 0.5 fps, 2083.00 ms busy per frame, 55 draws / 331 verts per frame (at 18.6 s)
+[time] per frame (ms): game 2064.59 (max 12386.11, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 2.03, present 0.18NX CPU samples=292/6 acquire=593 us submit=263 us | GPU 292 frames avg=1182 us max=1440 us
+[prewarm] 22 textures, 0 meshes in 9.4 ms (max 9.4 ms in a frame), 511 waiting, 0 loading
+[markname] 39 sim 11CNisManager
+[markname] 40 sim 10CNisPlayer
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 311..329 y 435..452 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 311..329 y 435..452 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 18.7 s, 84.9 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 312..328 y 416..471 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 312..328 y 416..471 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 305..335 y 413..474 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 305..335 y 413..474 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 18.8 s, 74.8 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 278..361 y 422..465 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 278..361 y 422..465 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 275..364 y 430..457 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 275..364 y 430..457 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 272..367 y 428..458 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 272..367 y 428..458 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 18.9 s, 76.3 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 279..360 y 380..506 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 279..360 y 380..506 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 290..350 y 372..514 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 290..350 y 372..514 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 19.0 s, 107.8 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 243..398 y 380..507 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 243..398 y 380..507 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R7] AX queued=3800 peak=14670
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 7: 22 pieces, x 140..500 y 92..500 page 0xa1bd4720
+[R25 menu] 2D element 6: 22 pieces, x 140..500 y 92..500 page 0xa1bd4720
+[hitch] at 19.2 s, 101.7 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..375 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..375 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 7: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 6: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 19.4 s, 60.4 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 84..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 84..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 73..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 73..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 22 pieces, x 140..500 y 45..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 22 pieces, x 140..500 y 45..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 313..327 y 26..78 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 313..327 y 26..78 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 307..333 y 13..56 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 307..333 y 13..56 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 6 pieces, x 303..337 y 4..22 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 6 pieces, x 303..337 y 4..22 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 1: 1 pieces, x 314..333 y 0..3 page 0xa1bd4720
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 0: 1 pieces, x 314..333 y 0..3 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[hitch] at 19.6 s, 67.3 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 25.7 fps, 38.04 ms busy per frame, 45 draws / 270 verts per frame (at 19.6 s)
+[time] per frame (ms): game 32.69 (max 107.85, 14 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 5.40, present 0.23NX CPU samples=26/26 acquire=145 us submit=224 us | GPU 26 frames avg=1592 us max=1636 us
+[prewarm] 199 textures, 0 meshes in 89.6 ms (max 10.4 ms in a frame), 312 waiting, 0 loading
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 7: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D element 6: 16 pieces, x 140..500 y 92..345 page 0xa1bd4720
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D full-width draw 0: y 0..528
+[R25 menu] 2D element 10: 27 pieces, x 41..617 y 66..463 page 0xa1c23aa0
+[R18 tev] 4 01010000010100000000040f080a0f000007040507000000000000000000000000000000000000000000000000000000000000000004
+[R7] AX queued=4000 peak=25096
+[perf] 60.6 fps, 4.70 ms busy per frame, 38 draws / 722 verts per frame (at 20.6 s)
+[time] per frame (ms): game 1.74 (max 15.59, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 14.24, present 0.21NX CPU samples=61/61 acquire=182 us submit=210 us | GPU 61 frames avg=1694 us max=1736 us
+[prewarm] 304 textures, 8 meshes in 148.1 ms (max 14.0 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=4200 peak=15825
+[perf] 57.5 fps, 7.15 ms busy per frame, 41 draws / 818 verts per frame (at 21.6 s)
+[time] per frame (ms): game 1.19 (max 1.59, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 10.24, present 0.20NX CPU samples=58/58 acquire=4597 us submit=202 us | GPU 58 frames avg=1737 us max=1757 us
+[R7] AX queued=4400 peak=19843
+[card] read file 0: 8192 bytes at 0 -> 0
+[perf] 59.8 fps, 11.65 ms busy per frame, 38 draws / 907 verts per frame (at 22.6 s)
+[time] per frame (ms): game 1.37 (max 13.72, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 5.07, present 0.19NX CPU samples=60/60 acquire=9926 us submit=194 us | GPU 60 frames avg=1743 us max=1770 us
+[R7] AX queued=4600 peak=23996
+[perf] 60.6 fps, 12.28 ms busy per frame, 35 draws / 1182 verts per frame (at 23.6 s)
+[time] per frame (ms): game 1.15 (max 2.11, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 4.23, present 0.20NX CPU samples=61/61 acquire=10783 us submit=198 us | GPU 61 frames avg=1760 us max=1779 us
+[R7] AX queued=4800 peak=17591
+[perf] 60.0 fps, 16.66 ms busy per frame, 35 draws / 1182 verts per frame (at 24.6 s)
+[time] per frame (ms): game 1.09 (max 1.37, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.17NX CPU samples=61/61 acquire=15256 us submit=167 us | GPU 61 frames avg=1760 us max=1775 us
+[R7] AX queued=5000 peak=18031
+[perf] 60.0 fps, 16.67 ms busy per frame, 33 draws / 882 verts per frame (at 25.6 s)
+[time] per frame (ms): game 1.03 (max 1.18, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.17NX CPU samples=60/60 acquire=15351 us submit=168 us | GPU 60 frames avg=1750 us max=1773 us
+[R25 menu] 2D element 0: 118 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 302..322 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 269..289 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 236..256 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 201..221 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..511 y 168..188 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 417..453 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..493 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..494 page 0xa1beace0
+[drawdist] scenery x1.40, actors x1.25, frustum cull on (location -1)
+[R25 menu] 3D mesh 0: x -276..436 y 325..1114 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x -679..341 y 361..735 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x 176..2446 y 333..1414 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x -1310..306 y 324..1096 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x -29..703 y 344..459 viewport 0,0 640x528
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 25.9 s, 136.3 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 112 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 479..479 y 292..292 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 479..479 y 258..258 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 479..479 y 225..225 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 479..479 y 191..191 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 16..35 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 3D mesh 0: x -276..436 y 325..1114 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x -679..341 y 361..735 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x 176..2446 y 333..1414 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x -1310..306 y 324..1096 viewport 0,0 640x528
+[R25 menu] 3D mesh 0: x -29..703 y 344..459 viewport 0,0 640x528
+[R25 menu] 2D element 0: 2 pieces, x 479..479 y 292..292 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 479..479 y 258..258 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 479..479 y 225..225 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 479..479 y 191..191 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 16..35 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 26.0 s, 134.7 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 118 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 479..479 y 292..292 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 479..479 y 258..258 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 408..546 y 213..238 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 408..546 y 178..203 page 0xa1be7920
+[R7] AX queued=5200 peak=24945
+[R25 menu] 2D element 130: 2 pieces, x 408..519 y 145..170 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 479..479 y 292..292 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 479..479 y 258..258 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 408..546 y 213..238 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 408..546 y 178..203 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 408..519 y 145..170 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 26.2 s, 125.4 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 118 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 408..487 y 279..304 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 408..547 y 246..271 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 79..98 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 408..487 y 279..304 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 408..547 y 246..271 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 79..98 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 26.4 s, 126.5 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 118 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 26.5 s, 132.0 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 116 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 26.7 s, 148.0 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 12.8 fps, 78.07 ms busy per frame, 94 draws / 2311 verts per frame (at 26.7 s)
+[time] per frame (ms): game 57.91 (max 148.00, 6 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 10.27NX CPU samples=14/14 acquire=9565 us submit=207 us | GPU 14 frames avg=2038 us max=2853 us
+[R25 menu] 2D element 0: 114 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..505 y 148..167 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..505 y 148..167 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 26.8 s, 112.5 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 112 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..507 y 148..167 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..507 y 148..167 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.0 s, 123.9 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 112 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..514 y 147..168 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..514 y 147..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.0 s, 62.0 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 112 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..515 y 147..168 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R7] AX queued=5400 peak=18769
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..515 y 147..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.2 s, 119.5 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 112 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 122: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 126: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 128: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 130: 2 pieces, x 422..514 y 147..168 page 0xa1be7920
+[R25 menu] 2D element 132: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 138: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 140: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 143: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..532 y 181..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..514 y 147..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.3 s, 118.4 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 106 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 116: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 118: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 120: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 122: 2 pieces, x 422..538 y 180..201 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 126: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 132: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 134: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 137: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..538 y 180..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.4 s, 124.4 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 106 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 116: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 118: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 120: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 122: 2 pieces, x 422..534 y 180..201 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 126: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 132: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 134: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 137: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..534 y 180..201 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.5 s, 130.2 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R25 menu] 2D element 0: 106 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 116: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 118: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 120: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 122: 2 pieces, x 422..525 y 181..200 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 126: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 132: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 134: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 137: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 2: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 4: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 6: 2 pieces, x 422..525 y 181..200 page 0xa1be7920
+[R25 menu] 2D element 8: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 10: 6 pieces, x 329..580 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 16: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 18: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 21: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[hitch] at 27.8 s, 245.1 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 7.5 fps, 133.63 ms busy per frame, 175 draws / 4480 verts per frame (at 27.8 s)
+[time] per frame (ms): game 129.50 (max 245.14, 8 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 3.15NX CPU samples=8/8 acquire=133 us submit=245 us | GPU 8 frames avg=2830 us max=2854 us
+[R25 menu] 2D element 0: 104 pieces, x 0..640 y 0..419 page 0xa1bee880 -> widened
+[R25 menu] 2D element 116: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[R25 menu] 2D element 118: 2 pieces, x 422..533 y 248..268 page 0xa1be7920
+[R25 menu] 2D element 120: 2 pieces, x 422..533 y 215..235 page 0xa1be7920
+[R25 menu] 2D element 122: 2 pieces, x 422..536 y 180..201 page 0xa1be7920
+[R25 menu] 2D element 124: 2 pieces, x 422..511 y 148..168 page 0xa1be7920
+[R25 menu] 2D element 126: 6 pieces, x 329..584 y 400..436 page 0xa1be7920
+[R25 menu] 2D element 132: 2 pieces, x 404..533 y 90..109 page 0xa1be7920
+[R25 menu] 2D element 134: 3 pieces, x 512..584 y 451..482 page 0xa1beace0
+[R25 menu] 2D element 137: 3 pieces, x 367..438 y 458..480 page 0xa1beace0
+[R25 menu] 2D element 0: 2 pieces, x 422..485 y 281..301 page 0xa1be7920
+[hitch] at 27.9 s, 102.7 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R7] AX queued=5600 peak=20259
+[perf] 54.6 fps, 5.73 ms busy per frame, 175 draws / 4587 verts per frame (at 28.8 s)
+[time] per frame (ms): game 5.05 (max 102.66, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.58, present 0.28NX CPU samples=55/55 acquire=144 us submit=221 us | GPU 55 frames avg=2767 us max=2797 us
+[R7] AX queued=5800 peak=16636
+[perf] 56.5 fps, 5.94 ms busy per frame, 177 draws / 4646 verts per frame (at 29.8 s)
+[time] per frame (ms): game 3.54 (max 3.82, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 11.77, present 0.22NX CPU samples=57/57 acquire=737 us submit=216 us | GPU 57 frames avg=2790 us max=2829 us
+[R7] AX queued=6000 peak=18626
+[R19] TEV draws over 600 frames: 44696 specialised, 0 interpreted
+[perf] 60.6 fps, 12.15 ms busy per frame, 172 draws / 4614 verts per frame (at 30.8 s)
+[time] per frame (ms): game 3.41 (max 3.72, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 4.36, present 0.22NX CPU samples=61/61 acquire=8379 us submit=215 us | GPU 61 frames avg=2750 us max=2793 us
+[R7] AX queued=6200 peak=18837
+[perf] 60.0 fps, 16.65 ms busy per frame, 178 draws / 4794 verts per frame (at 31.8 s)
+[time] per frame (ms): game 3.56 (max 3.91, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.20NX CPU samples=60/60 acquire=12754 us submit=202 us | GPU 60 frames avg=2788 us max=2810 us
+[R7] AX queued=6400 peak=30000
+[perf] 59.5 fps, 11.09 ms busy per frame, 172 draws / 3474 verts per frame (at 32.8 s)
+[time] per frame (ms): game 3.51 (max 16.82, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 5.72, present 0.22NX CPU samples=60/60 acquire=7123 us submit=222 us | GPU 60 frames avg=2606 us max=2809 us
+[R7] AX queued=6600 peak=26994
+[perf] 60.5 fps, 12.51 ms busy per frame, 175 draws / 2521 verts per frame (at 33.8 s)
+[time] per frame (ms): game 3.01 (max 5.47, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 4.02, present 0.22NX CPU samples=61/61 acquire=9170 us submit=218 us | GPU 61 frames avg=3066 us max=3355 us
+[R7] AX queued=6800 peak=19965
+[perf] 60.0 fps, 16.65 ms busy per frame, 192 draws / 4359 verts per frame (at 34.8 s)
+[time] per frame (ms): game 3.55 (max 4.04, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.25NX CPU samples=60/60 acquire=12778 us submit=246 us | GPU 60 frames avg=3331 us max=3379 us
+[R7] AX queued=7000 peak=25105
+[matcache] 600 frames: 6.1 draws/frame from the cache, 0.01 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 6 draws per frame culled (0 small details)
+[perf] 56.5 fps, 12.62 ms busy per frame, 200 draws / 4700 verts per frame (at 35.8 s)
+[time] per frame (ms): game 3.72 (max 4.49, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 5.07, present 0.24NX CPU samples=57/57 acquire=7236 us submit=243 us | GPU 57 frames avg=3399 us max=3446 us
+[R7] AX queued=7200 peak=21390
+[perf] 60.4 fps, 13.80 ms busy per frame, 226 draws / 5616 verts per frame (at 36.8 s)
+[time] per frame (ms): game 4.26 (max 4.93, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 2.74, present 0.23NX CPU samples=61/61 acquire=9205 us submit=226 us | GPU 61 frames avg=3711 us max=3783 us
+[R7] AX queued=7400 peak=18343
+[perf] 60.0 fps, 16.58 ms busy per frame, 229 draws / 5714 verts per frame (at 37.9 s)
+[time] per frame (ms): game 4.32 (max 5.63, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.08, present 0.23NX CPU samples=61/61 acquire=11903 us submit=228 us | GPU 61 frames avg=3754 us max=3794 us
+[R7] AX queued=7600 peak=20373
+[dvd] DVDOpen /movies/pal/frontend.h4m took 11.2 ms
+[R7] H4M 640x528 video=1525 audio=1525 channels=2 Hz=44100 max=41948/1772
+[R7] audio ring=176400 decode=7088
+[R7] HVQM4 initialized sampling 2x2
+[R7] AX queued=7800 peak=25157
+[hitch] at 39.8 s, 1486.0 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 15.1 fps, 66.05 ms busy per frame, 233 draws / 5736 verts per frame (at 39.8 s)
+[time] per frame (ms): game 53.67 (max 1485.96, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.31NX CPU samples=63/30 acquire=5943 us submit=248 us | GPU 63 frames avg=2498 us max=3800 us
+[R7] AX queued=8000 peak=13268
+[perf] 60.6 fps, 7.26 ms busy per frame, 229 draws / 5563 verts per frame (at 40.9 s)
+[time] per frame (ms): game 4.24 (max 5.88, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 9.24, present 0.23NX CPU samples=61/61 acquire=2589 us submit=226 us | GPU 61 frames avg=3702 us max=3775 us
+[R7] AX queued=8200 peak=27790
+[R19] TEV draws over 600 frames: 114183 specialised, 0 interpreted
+[perf] 56.4 fps, 5.23 ms busy per frame, 197 draws / 4680 verts per frame (at 41.9 s)
+[time] per frame (ms): game 3.35 (max 3.62, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.51, present 0.22NX CPU samples=57/57 acquire=147 us submit=215 us | GPU 57 frames avg=3376 us max=3540 us
+[R7] AX queued=8400 peak=16885
+[perf] 60.6 fps, 7.68 ms busy per frame, 177 draws / 2941 verts per frame (at 42.9 s)
+[time] per frame (ms): game 2.81 (max 3.48, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 8.82, present 0.21NX CPU samples=61/61 acquire=4577 us submit=205 us | GPU 61 frames avg=3206 us max=3356 us
+[R7] AX queued=8600 peak=21686
+[perf] 57.8 fps, 4.78 ms busy per frame, 169 draws / 2942 verts per frame (at 43.9 s)
+[time] per frame (ms): game 3.11 (max 5.03, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.53, present 0.22NX CPU samples=58/58 acquire=390 us submit=219 us | GPU 58 frames avg=2620 us max=2857 us
+[R7] AX queued=8800 peak=22670
+[perf] 60.6 fps, 11.21 ms busy per frame, 174 draws / 4625 verts per frame (at 44.9 s)
+[time] per frame (ms): game 3.47 (max 4.16, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 5.29, present 0.23NX CPU samples=61/61 acquire=7381 us submit=228 us | GPU 61 frames avg=2804 us max=2843 us
+[R7] AX queued=9000 peak=18048
+[perf] 60.0 fps, 16.65 ms busy per frame, 178 draws / 4658 verts per frame (at 45.9 s)
+[time] per frame (ms): game 3.52 (max 3.93, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.20NX CPU samples=61/61 acquire=12834 us submit=199 us | GPU 61 frames avg=2815 us max=2844 us
+[R7] AX queued=9200 peak=18752
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[perf] 60.0 fps, 16.66 ms busy per frame, 172 draws / 4785 verts per frame (at 46.9 s)
+[time] per frame (ms): game 3.47 (max 3.93, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.19NX CPU samples=61/61 acquire=12828 us submit=193 us | GPU 61 frames avg=2787 us max=2837 us
+[R7] AX queued=9400 peak=16741
+[perf] 60.0 fps, 16.59 ms busy per frame, 177 draws / 4815 verts per frame (at 47.9 s)
+[time] per frame (ms): game 3.63 (max 4.76, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.07, present 0.20NX CPU samples=60/60 acquire=12650 us submit=197 us | GPU 60 frames avg=2817 us max=2851 us
+[R7] AX queued=9600 peak=18925
+[perf] 60.0 fps, 16.64 ms busy per frame, 175 draws / 4733 verts per frame (at 48.9 s)
+[time] per frame (ms): game 3.51 (max 4.07, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.20NX CPU samples=61/61 acquire=12816 us submit=197 us | GPU 61 frames avg=2799 us max=2853 us
+[R7] AX queued=9800 peak=18190
+[perf] 60.0 fps, 16.67 ms busy per frame, 174 draws / 4149 verts per frame (at 49.9 s)
+[time] per frame (ms): game 3.32 (max 3.67, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.21NX CPU samples=60/60 acquire=13020 us submit=206 us | GPU 60 frames avg=2765 us max=2800 us
+[R7] AX queued=10000 peak=18248
+[perf] 60.0 fps, 16.66 ms busy per frame, 178 draws / 4170 verts per frame (at 50.9 s)
+[time] per frame (ms): game 3.39 (max 3.72, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.20NX CPU samples=60/60 acquire=12958 us submit=199 us | GPU 60 frames avg=2784 us max=2801 us
+[R7] AX queued=10200 peak=18585
+[R19] TEV draws over 600 frames: 105432 specialised, 0 interpreted
+[perf] 60.0 fps, 16.27 ms busy per frame, 172 draws / 4136 verts per frame (at 51.9 s)
+[time] per frame (ms): game 3.34 (max 3.92, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.41, present 0.22NX CPU samples=60/60 acquire=12580 us submit=218 us | GPU 60 frames avg=2758 us max=2797 us
+[R7] AX queued=10400 peak=18372
+[perf] 60.0 fps, 16.62 ms busy per frame, 177 draws / 4167 verts per frame (at 52.9 s)
+[time] per frame (ms): game 3.43 (max 4.26, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.04, present 0.21NX CPU samples=61/61 acquire=12846 us submit=203 us | GPU 61 frames avg=2805 us max=2838 us
+[R7] AX queued=10600 peak=17730
+[perf] 58.7 fps, 7.74 ms busy per frame, 175 draws / 4153 verts per frame (at 53.9 s)
+[time] per frame (ms): game 3.32 (max 3.76, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 9.29, present 0.22NX CPU samples=59/59 acquire=3432 us submit=219 us | GPU 59 frames avg=2799 us max=2832 us
+[R7] AX queued=10800 peak=18855
+[perf] 60.3 fps, 15.49 ms busy per frame, 174 draws / 4150 verts per frame (at 55.0 s)
+[time] per frame (ms): game 3.33 (max 3.52, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 1.10, present 0.22NX CPU samples=61/61 acquire=11825 us submit=220 us | GPU 61 frames avg=2816 us max=2872 us
+[R7] AX queued=11000 peak=18857
+[perf] 60.0 fps, 16.65 ms busy per frame, 178 draws / 4170 verts per frame (at 56.0 s)
+[time] per frame (ms): game 3.40 (max 3.81, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.22NX CPU samples=60/60 acquire=12906 us submit=218 us | GPU 60 frames avg=2859 us max=2886 us
+[R7] AX queued=11200 peak=18011
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[perf] 60.0 fps, 16.58 ms busy per frame, 172 draws / 4135 verts per frame (at 57.0 s)
+[time] per frame (ms): game 3.39 (max 4.68, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.09, present 0.23NX CPU samples=60/60 acquire=12749 us submit=223 us | GPU 60 frames avg=2846 us max=2887 us
+[R7] AX queued=11400 peak=18396
+[perf] 60.0 fps, 16.65 ms busy per frame, 177 draws / 4168 verts per frame (at 58.0 s)
+[time] per frame (ms): game 3.39 (max 3.87, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.23NX CPU samples=61/61 acquire=12913 us submit=222 us | GPU 61 frames avg=2878 us max=2908 us
+[R7] AX queued=11600 peak=18437
+[perf] 60.0 fps, 16.66 ms busy per frame, 175 draws / 4152 verts per frame (at 59.0 s)
+[time] per frame (ms): game 3.34 (max 3.96, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.23NX CPU samples=60/60 acquire=12974 us submit=228 us | GPU 60 frames avg=2854 us max=2894 us
+[R7] AX queued=11800 peak=17599
+[perf] 60.0 fps, 16.64 ms busy per frame, 174 draws / 4151 verts per frame (at 60.0 s)
+[time] per frame (ms): game 3.35 (max 3.87, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.23NX CPU samples=60/60 acquire=12957 us submit=228 us | GPU 60 frames avg=2839 us max=2887 us
+[R7] AX queued=12000 peak=18754
+[perf] 60.0 fps, 16.67 ms busy per frame, 178 draws / 4170 verts per frame (at 61.0 s)
+[time] per frame (ms): game 3.39 (max 3.72, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.22NX CPU samples=60/60 acquire=12959 us submit=217 us | GPU 60 frames avg=2848 us max=2868 us
+[R7] AX queued=12200 peak=18257
+[R19] TEV draws over 600 frames: 105354 specialised, 0 interpreted
+[perf] 60.0 fps, 16.18 ms busy per frame, 172 draws / 4134 verts per frame (at 62.0 s)
+[time] per frame (ms): game 3.32 (max 4.00, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.48, present 0.22NX CPU samples=61/61 acquire=12454 us submit=219 us | GPU 61 frames avg=2793 us max=2862 us
+[R7] AX queued=12400 peak=18712
+[perf] 60.0 fps, 16.67 ms busy per frame, 178 draws / 4170 verts per frame (at 63.0 s)
+[time] per frame (ms): game 3.38 (max 3.65, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.21NX CPU samples=60/60 acquire=12989 us submit=206 us | GPU 60 frames avg=2799 us max=2825 us
+[R7] AX queued=12600 peak=17384
+[perf] 60.0 fps, 16.64 ms busy per frame, 174 draws / 4151 verts per frame (at 64.0 s)
+[time] per frame (ms): game 3.34 (max 4.04, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.22NX CPU samples=61/61 acquire=12936 us submit=214 us | GPU 61 frames avg=2761 us max=2806 us
+[R7] AX queued=12800 peak=16520
+[perf] 60.0 fps, 16.67 ms busy per frame, 175 draws / 4152 verts per frame (at 65.0 s)
+[time] per frame (ms): game 3.31 (max 3.61, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.21NX CPU samples=60/60 acquire=13061 us submit=208 us | GPU 60 frames avg=2750 us max=2794 us
+[R7] AX queued=13000 peak=15830
+[perf] 57.7 fps, 7.56 ms busy per frame, 177 draws / 4169 verts per frame (at 66.0 s)
+[time] per frame (ms): game 3.44 (max 4.61, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 9.78, present 0.23NX CPU samples=58/58 acquire=2812 us submit=226 us | GPU 58 frames avg=2761 us max=2798 us
+[R7] AX queued=13200 peak=17612
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[perf] 60.3 fps, 14.99 ms busy per frame, 172 draws / 4135 verts per frame (at 67.0 s)
+[time] per frame (ms): game 3.25 (max 3.60, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 1.58, present 0.21NX CPU samples=61/61 acquire=11240 us submit=209 us | GPU 61 frames avg=2709 us max=2761 us
+[R7] AX queued=13400 peak=17234
+[perf] 58.9 fps, 4.21 ms busy per frame, 178 draws / 4170 verts per frame (at 68.0 s)
+[time] per frame (ms): game 3.12 (max 3.45, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.78, present 0.22NX CPU samples=59/59 acquire=139 us submit=222 us | GPU 59 frames avg=2750 us max=3563 us
+[R7] AX queued=13600 peak=17423
+[perf] 60.6 fps, 5.80 ms busy per frame, 174 draws / 4151 verts per frame (at 69.0 s)
+[time] per frame (ms): game 3.02 (max 3.30, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 10.70, present 0.21NX CPU samples=61/61 acquire=2481 us submit=212 us | GPU 61 frames avg=2726 us max=2749 us
+[R7] AX queued=13800 peak=16414
+[perf] 60.4 fps, 14.65 ms busy per frame, 175 draws / 4153 verts per frame (at 70.0 s)
+[time] per frame (ms): game 3.00 (max 3.11, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 1.92, present 0.20NX CPU samples=61/61 acquire=11321 us submit=196 us | GPU 61 frames avg=2750 us max=2785 us
+[R7] AX queued=14000 peak=17324
+[perf] 60.0 fps, 16.43 ms busy per frame, 177 draws / 4167 verts per frame (at 71.1 s)
+[time] per frame (ms): game 3.10 (max 5.29, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.23, present 0.20NX CPU samples=61/61 acquire=13032 us submit=196 us | GPU 61 frames avg=2786 us max=2806 us
+[R7] AX queued=14200 peak=18880
+[R19] TEV draws over 600 frames: 105348 specialised, 0 interpreted
+[perf] 60.0 fps, 16.44 ms busy per frame, 172 draws / 4136 verts per frame (at 72.1 s)
+[time] per frame (ms): game 2.97 (max 3.09, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.23, present 0.19NX CPU samples=60/60 acquire=13123 us submit=192 us | GPU 60 frames avg=2773 us max=2838 us
+[R7] AX queued=14400 peak=18564
+[perf] 57.7 fps, 5.93 ms busy per frame, 178 draws / 4170 verts per frame (at 73.1 s)
+[time] per frame (ms): game 3.41 (max 3.64, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 11.40, present 0.22NX CPU samples=58/58 acquire=1228 us submit=217 us | GPU 58 frames avg=2848 us max=2874 us
+[R7] AX queued=14600 peak=19381
+[perf] 60.5 fps, 13.27 ms busy per frame, 174 draws / 4149 verts per frame (at 74.1 s)
+[time] per frame (ms): game 3.36 (max 3.80, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 3.26, present 0.22NX CPU samples=61/61 acquire=9611 us submit=217 us | GPU 61 frames avg=2854 us max=2889 us
+[R7] AX queued=14800 peak=18393
+[perf] 60.0 fps, 16.60 ms busy per frame, 175 draws / 4155 verts per frame (at 75.1 s)
+[time] per frame (ms): game 3.47 (max 4.60, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.07, present 0.23NX CPU samples=60/60 acquire=12796 us submit=227 us | GPU 60 frames avg=2877 us max=2926 us
+[R7] AX queued=15000 peak=18515
+[perf] 60.0 fps, 16.65 ms busy per frame, 177 draws / 4166 verts per frame (at 76.1 s)
+[time] per frame (ms): game 3.40 (max 3.89, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.22NX CPU samples=61/61 acquire=12915 us submit=221 us | GPU 61 frames avg=2885 us max=2923 us
+[R7] AX queued=15200 peak=18676
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[perf] 60.0 fps, 16.67 ms busy per frame, 172 draws / 4137 verts per frame (at 77.1 s)
+[time] per frame (ms): game 3.32 (max 3.51, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.23NX CPU samples=60/60 acquire=12857 us submit=231 us | GPU 60 frames avg=2846 us max=2899 us
+[R7] AX queued=15400 peak=17293
+[perf] 60.0 fps, 16.66 ms busy per frame, 178 draws / 4170 verts per frame (at 78.1 s)
+[time] per frame (ms): game 3.42 (max 3.88, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.22NX CPU samples=60/60 acquire=12895 us submit=218 us | GPU 60 frames avg=2872 us max=2889 us
+[R7] AX queued=15600 peak=13094
+[perf] 60.0 fps, 16.64 ms busy per frame, 174 draws / 4148 verts per frame (at 79.1 s)
+[time] per frame (ms): game 3.33 (max 3.80, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.23NX CPU samples=61/61 acquire=12987 us submit=223 us | GPU 61 frames avg=2835 us max=2877 us
+[R7] AX queued=15800 peak=19058
+[perf] 60.0 fps, 16.63 ms busy per frame, 175 draws / 4156 verts per frame (at 80.1 s)
+[time] per frame (ms): game 3.44 (max 4.14, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.03, present 0.21NX CPU samples=60/60 acquire=12879 us submit=205 us | GPU 60 frames avg=2837 us max=2863 us
+[R7] AX queued=16000 peak=18552
+[perf] 60.0 fps, 16.66 ms busy per frame, 177 draws / 4165 verts per frame (at 81.1 s)
+[time] per frame (ms): game 3.38 (max 3.65, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.21NX CPU samples=60/60 acquire=12957 us submit=211 us | GPU 60 frames avg=2833 us max=2866 us
+[R7] AX queued=16200 peak=18829
+[R19] TEV draws over 600 frames: 105348 specialised, 0 interpreted
+[perf] 57.5 fps, 5.41 ms busy per frame, 172 draws / 4138 verts per frame (at 82.1 s)
+[time] per frame (ms): game 3.30 (max 3.63, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.00, present 0.22NX CPU samples=58/58 acquire=697 us submit=217 us | GPU 58 frames avg=2797 us max=2841 us
+[R7] AX queued=16400 peak=18283
+[perf] 60.6 fps, 12.13 ms busy per frame, 178 draws / 4170 verts per frame (at 83.1 s)
+[time] per frame (ms): game 3.38 (max 3.67, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 4.38, present 0.22NX CPU samples=61/61 acquire=8449 us submit=215 us | GPU 61 frames avg=2833 us max=2858 us
+[R7] AX queued=16600 peak=19222
+[perf] 60.0 fps, 16.57 ms busy per frame, 174 draws / 4146 verts per frame (at 84.1 s)
+[time] per frame (ms): game 3.41 (max 4.58, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.10, present 0.22NX CPU samples=61/61 acquire=12838 us submit=218 us | GPU 61 frames avg=2811 us max=2859 us
+[R7] AX queued=16800 peak=18269
+[perf] 60.0 fps, 16.65 ms busy per frame, 175 draws / 4157 verts per frame (at 85.2 s)
+[time] per frame (ms): game 3.35 (max 3.78, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.21NX CPU samples=61/61 acquire=12903 us submit=212 us | GPU 61 frames avg=2810 us max=2844 us
+[R7] AX queued=17000 peak=18208
+[perf] 60.0 fps, 16.67 ms busy per frame, 176 draws / 4163 verts per frame (at 86.2 s)
+[time] per frame (ms): game 3.36 (max 3.61, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.21NX CPU samples=61/61 acquire=13012 us submit=211 us | GPU 61 frames avg=2806 us max=2837 us
+[R7] AX queued=17200 peak=18586
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[R7] AX queued=17400 peak=18460
+[perf] 60.0 fps, 16.65 ms busy per frame, 173 draws / 4141 verts per frame (at 87.2 s)
+[time] per frame (ms): game 3.30 (max 3.80, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.22NX CPU samples=61/61 acquire=12978 us submit=214 us | GPU 61 frames avg=2766 us max=2813 us
+[R7] AX queued=17600 peak=18877
+[perf] 60.0 fps, 16.65 ms busy per frame, 178 draws / 4170 verts per frame (at 88.2 s)
+[time] per frame (ms): game 3.37 (max 3.84, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.21NX CPU samples=61/61 acquire=12954 us submit=205 us | GPU 61 frames avg=2792 us max=2819 us
+[R7] AX queued=17800 peak=17592
+[perf] 60.0 fps, 16.62 ms busy per frame, 173 draws / 4144 verts per frame (at 89.2 s)
+[time] per frame (ms): game 3.37 (max 4.08, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.05, present 0.21NX CPU samples=61/61 acquire=12910 us submit=210 us | GPU 61 frames avg=2763 us max=2820 us
+[R7] AX queued=18000 peak=17950
+[perf] 60.0 fps, 16.66 ms busy per frame, 176 draws / 4160 verts per frame (at 90.2 s)
+[time] per frame (ms): game 3.33 (max 3.61, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.21NX CPU samples=61/61 acquire=12924 us submit=207 us | GPU 61 frames avg=2767 us max=2800 us
+[R7] AX queued=18200 peak=16507
+[perf] 60.0 fps, 16.66 ms busy per frame, 176 draws / 4160 verts per frame (at 91.3 s)
+[time] per frame (ms): game 3.34 (max 3.68, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.21NX CPU samples=61/61 acquire=13008 us submit=205 us | GPU 61 frames avg=2772 us max=2802 us
+[R19] TEV draws over 600 frames: 105360 specialised, 0 interpreted
+[R7] AX queued=18400 peak=18604
+[perf] 60.0 fps, 15.01 ms busy per frame, 173 draws / 4143 verts per frame (at 92.3 s)
+[time] per frame (ms): game 3.30 (max 3.75, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 1.66, present 0.22NX CPU samples=60/60 acquire=11251 us submit=218 us | GPU 60 frames avg=2767 us max=2805 us
+[R7] AX queued=18600 peak=16012
+[perf] 60.0 fps, 16.53 ms busy per frame, 178 draws / 4170 verts per frame (at 93.3 s)
+[time] per frame (ms): game 3.46 (max 5.07, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.13, present 0.21NX CPU samples=61/61 acquire=12760 us submit=209 us | GPU 61 frames avg=2805 us max=2830 us
+[R7] AX queued=18800 peak=15994
+[perf] 60.0 fps, 16.64 ms busy per frame, 173 draws / 4141 verts per frame (at 94.3 s)
+[time] per frame (ms): game 3.29 (max 3.91, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.22NX CPU samples=61/61 acquire=12993 us submit=219 us | GPU 61 frames avg=2767 us max=2814 us
+[R7] AX queued=19000 peak=15957
+[perf] 60.0 fps, 16.65 ms busy per frame, 176 draws / 4162 verts per frame (at 95.3 s)
+[time] per frame (ms): game 3.37 (max 3.85, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.21NX CPU samples=60/60 acquire=12935 us submit=206 us | GPU 60 frames avg=2792 us max=2827 us
+[R7] AX queued=19200 peak=18821
+[perf] 60.0 fps, 16.66 ms busy per frame, 176 draws / 4158 verts per frame (at 96.3 s)
+[time] per frame (ms): game 3.35 (max 3.54, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.21NX CPU samples=61/61 acquire=13017 us submit=206 us | GPU 61 frames avg=2796 us max=2824 us
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[R7] AX queued=19400 peak=18409
+[perf] 59.3 fps, 4.46 ms busy per frame, 173 draws / 4145 verts per frame (at 97.3 s)
+[time] per frame (ms): game 3.33 (max 3.88, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.41, present 0.22NX CPU samples=60/60 acquire=169 us submit=215 us | GPU 60 frames avg=2776 us max=2812 us
+[R7] AX queued=19600 peak=18690
+[perf] 60.6 fps, 9.67 ms busy per frame, 178 draws / 4170 verts per frame (at 98.3 s)
+[time] per frame (ms): game 3.41 (max 4.09, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 6.83, present 0.22NX CPU samples=61/61 acquire=5908 us submit=221 us | GPU 61 frames avg=2810 us max=2836 us
+[R7] AX queued=19800 peak=18595
+[perf] 56.5 fps, 5.24 ms busy per frame, 172 draws / 4138 verts per frame (at 99.3 s)
+[time] per frame (ms): game 3.31 (max 3.60, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.46, present 0.21NX CPU samples=57/57 acquire=270 us submit=213 us | GPU 57 frames avg=2790 us max=2832 us
+[R7] AX queued=20000 peak=18443
+[perf] 60.6 fps, 10.43 ms busy per frame, 177 draws / 4164 verts per frame (at 100.3 s)
+[time] per frame (ms): game 3.37 (max 3.74, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 6.07, present 0.21NX CPU samples=61/61 acquire=6748 us submit=214 us | GPU 61 frames avg=2825 us max=2853 us
+[R7] AX queued=20200 peak=18838
+[perf] 60.1 fps, 16.58 ms busy per frame, 175 draws / 4157 verts per frame (at 101.4 s)
+[time] per frame (ms): game 3.36 (max 3.80, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.07, present 0.22NX CPU samples=61/61 acquire=12815 us submit=217 us | GPU 61 frames avg=2825 us max=2859 us
+[R19] TEV draws over 600 frames: 105342 specialised, 0 interpreted
+[R7] AX queued=20400 peak=15413
+[perf] 60.0 fps, 16.39 ms busy per frame, 174 draws / 4147 verts per frame (at 102.4 s)
+[time] per frame (ms): game 3.33 (max 3.57, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.27, present 0.21NX CPU samples=61/61 acquire=12692 us submit=211 us | GPU 61 frames avg=2816 us max=2863 us
+[R7] AX queued=20600 peak=19128
+[perf] 60.0 fps, 16.67 ms busy per frame, 178 draws / 4170 verts per frame (at 103.4 s)
+[time] per frame (ms): game 3.39 (max 3.58, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.00, present 0.22NX CPU samples=60/60 acquire=12969 us submit=213 us | GPU 60 frames avg=2845 us max=2870 us
+[R7] AX queued=20800 peak=5097
+[perf] 60.0 fps, 16.48 ms busy per frame, 172 draws / 4138 verts per frame (at 104.4 s)
+[time] per frame (ms): game 3.45 (max 5.01, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.19, present 0.22NX CPU samples=61/61 acquire=12718 us submit=217 us | GPU 61 frames avg=2814 us max=2853 us
+[R7] AX queued=21000 peak=30836
+[R23] PORT_UNLOCK_ALL: every character, location and mission unlocked
+[perf] 59.4 fps, 16.65 ms busy per frame, 179 draws / 4609 verts per frame (at 105.4 s)
+[time] per frame (ms): game 3.72 (max 14.44, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.19, present 0.20NX CPU samples=60/60 acquire=12529 us submit=202 us | GPU 60 frames avg=2800 us max=2878 us
+[R7] AX queued=21200 peak=19725
+[perf] 60.6 fps, 11.53 ms busy per frame, 231 draws / 2954 verts per frame (at 106.4 s)
+[time] per frame (ms): game 4.09 (max 4.57, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 4.97, present 0.23NX CPU samples=61/61 acquire=7113 us submit=225 us | GPU 61 frames avg=2840 us max=2918 us
+[matcache] 600 frames: 8.0 draws/frame from the cache, 0.00 set up (0.00 not kept: set in use), surroundings serial 1
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[R7] AX queued=21400 peak=18657
+[perf] 57.5 fps, 6.07 ms busy per frame, 227 draws / 2863 verts per frame (at 107.4 s)
+[time] per frame (ms): game 3.96 (max 4.13, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 11.33, present 0.22NX CPU samples=58/58 acquire=597 us submit=221 us | GPU 58 frames avg=2875 us max=2913 us
+[R7] AX queued=21600 peak=23478
+[perf] 60.5 fps, 12.58 ms busy per frame, 228 draws / 3017 verts per frame (at 108.4 s)
+[time] per frame (ms): game 4.07 (max 5.43, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 3.96, present 0.23NX CPU samples=61/61 acquire=8103 us submit=226 us | GPU 61 frames avg=2827 us max=2916 us
+[R7] AX queued=21800 peak=18660
+[perf] 60.1 fps, 16.59 ms busy per frame, 250 draws / 4998 verts per frame (at 109.4 s)
+[time] per frame (ms): game 4.41 (max 4.87, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.06, present 0.25NX CPU samples=61/61 acquire=11851 us submit=243 us | GPU 61 frames avg=3898 us max=3990 us
+[R7] AX queued=22000 peak=22322
+[perf] 57.6 fps, 6.75 ms busy per frame, 246 draws / 4978 verts per frame (at 110.5 s)
+[time] per frame (ms): game 4.30 (max 4.58, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 10.62, present 0.22NX CPU samples=58/58 acquire=1136 us submit=220 us | GPU 58 frames avg=3932 us max=3977 us
+[R7] AX queued=22200 peak=18031
+[perf] 60.4 fps, 13.80 ms busy per frame, 247 draws / 4981 verts per frame (at 111.5 s)
+[time] per frame (ms): game 4.31 (max 5.07, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 2.75, present 0.23NX CPU samples=61/61 acquire=9163 us submit=227 us | GPU 61 frames avg=3928 us max=3960 us
+[dvd] DVDOpen /stechng.rcf took 7.8 ms
+[dvd] DVDOpen /art/gui/eig.rcf took 6.8 ms
+[hitch] at 112.0 s, 294.9 ms frame: 12 textures decoded in 0.5 ms, 2 meshes built in 0.0 ms
+[dvd] DVDOpen /sound/soundfx/ingame/ingame.rcf took 7.1 ms
+[R19] TEV draws over 600 frames: 127863 specialised, 0 interpreted
+[R7] AX queued=22400 peak=28877
+[perf] 41.6 fps, 14.75 ms busy per frame, 85 draws / 1600 verts per frame (at 112.5 s)
+[time] per frame (ms): game 9.41 (max 294.86, 2 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 9.57, present 0.22NX CPU samples=42/42 acquire=4080 us submit=221 us | GPU 42 frames avg=1824 us max=3881 us
+[prewarm] 18 textures, 0 meshes in 5.2 ms (max 5.2 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=22600 peak=0
+[perf] 56.7 fps, 3.46 ms busy per frame, 12 draws / 78 verts per frame (at 113.5 s)
+[time] per frame (ms): game 1.68 (max 3.44, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 14.18, present 0.21NX CPU samples=57/57 acquire=144 us submit=207 us | GPU 57 frames avg=715 us max=737 us
+[dvd] DVDOpen /art/dest/dest5.rcf took 7.2 ms
+[hitch] at 114.1 s, 122.6 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R17] tiled mip textures off
+[R11] texture 64x64 with 4 levels: base level only (1 such textures, 0 level uploads not stored)
+[R7] AX queued=22800 peak=0
+[R11] texture 64x64 with 4 levels: base level only (2 such textures, 3 level uploads not stored)
+[hitch] at 114.3 s, 101.0 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[R11] texture 128x64 with 4 levels: base level only (3 such textures, 6 level uploads not stored)
+[R11] texture 64x64 with 4 levels: base level only (4 such textures, 9 level uploads not stored)
+[R11] texture 128x128 with 5 levels: base level only (8 such textures, 21 level uploads not stored)
+[R11] texture 128x128 with 5 levels: base level only (16 such textures, 51 level uploads not stored)
+[hitch] at 114.4 s, 45.0 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[hitch] at 115.1 s, 653.8 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 26.1 fps, 26.65 ms busy per frame, 12 draws / 78 verts per frame (at 115.1 s)
+[time] per frame (ms): game 23.61 (max 653.82, 4 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.86, present 0.22NX CPU samples=42/42 acquire=258 us submit=217 us | GPU 42 frames avg=718 us max=732 us
+[prewarm] 92 textures, 402 meshes in 75.9 ms (max 16.5 ms in a frame), 2359 waiting, 0 loading
+[R11] texture 64x64 with 4 levels: base level only (32 such textures, 96 level uploads not stored)
+[R7] AX queued=23000 peak=0
+[R11] texture 32x32 with 3 levels: base level only (64 such textures, 163 level uploads not stored)
+[R11] texture 64x128 with 4 levels: base level only (128 such textures, 387 level uploads not stored)
+[perf] 56.9 fps, 8.98 ms busy per frame, 12 draws / 78 verts per frame (at 116.1 s)
+[time] per frame (ms): game 1.70 (max 15.50, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.90, present 0.23NX CPU samples=57/57 acquire=601 us submit=231 us | GPU 57 frames avg=720 us max=735 us
+[prewarm] 385 textures, 2029 meshes in 302.4 ms (max 16.4 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=23200 peak=0
+[perf] 60.5 fps, 9.10 ms busy per frame, 12 draws / 78 verts per frame (at 117.1 s)
+[time] per frame (ms): game 1.12 (max 9.95, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 7.87, present 0.20NX CPU samples=61/61 acquire=7166 us submit=203 us | GPU 61 frames avg=722 us max=740 us
+[prewarm] 67 textures, 0 meshes in 26.7 ms (max 3.2 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=23400 peak=0
+[drawdist] scenery x1.40, actors x1.25, frustum cull on (location 5)
+[markname] 20 15cGridRenderable
+[R18 tev] 5 01010000010001000000040f080a0f000007040507000000000000000000000000000000000000000000000000000000000000000007
+[R18 tev] 6 01010000010101000000040f080a0f000007040507000000000000000000000000000000000000000000000000000000000000000004
+[R18 tev] 7 0100000001000100ffff040f0f0f0a000007070705000000000000000000000000000000000000000000000000000000000000000007
+[markname] 21 11DrawTraffic
+[markname] 22 7Horizon
+[markname] 23 13VehicleRender
+[markname] 24 13DrawPassenger
+[markname] 25 8SkidMark
+[markname] 26 7TireSFX
+[markname] 27 15ParticleEffects
+[markname] 28 17PedestrianManager
+[markname] 29 16ShadowRenderable
+[R18 tev] 8 010100000100010000ffff0f0f0f020000040701070e0000000000000000000000000000000000000000000000000000000000000007
+[markname] 30 9CNavArrow
+[markname] 31 7CNavMap
+[hitch] at 117.3 s, 65.3 ms frame: 1 textures decoded in 1.6 ms, 0 meshes built in 0.0 ms
+[markname] 41 frame 21CCarEngineSoundRender
+[markname] 42 sim 20CPresentationManager
+[markname] 43 sim 7PhizSim
+[markname] 44 sim 20TriggerVolumeTracker
+[markname] 45 sim 11CNavManager
+[markname] 46 sim 10CtfManager
+[markname] 47 sim 14MissionManager
+[markname] 48 sim 14TrafficManager
+[markname] 49 sim 10SFXManager
+[markname] 50 sim 24DynamicEventTriggerMaker
+[hitch] at 117.4 s, 87.3 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 52.3 fps, 8.34 ms busy per frame, 85 draws / 34654 verts per frame (at 118.1 s)
+[time] per frame (ms): game 5.86 (max 87.33, 2 over 16) (CPU skinning 0.04, 546 vertices in 11 models; immediate 0.00, 4879 vertices, 1 draws taking 0.00), sleep 10.78, present 0.37NX CPU samples=53/53 acquire=1706 us submit=245 us | GPU 53 frames avg=3847 us max=5118 us
+[R7] AX queued=23600 peak=19682
+[matcache] 600 frames: 11.1 draws/frame from the cache, 0.23 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 3 of 13 draws per frame culled (0 small details)
+[perf] 60.4 fps, 12.36 ms busy per frame, 122 draws / 39755 verts per frame (at 119.1 s)
+[time] per frame (ms): game 3.74 (max 5.84, 0 over 16) (CPU skinning 0.10, 1169 vertices in 22 models; immediate 0.00, 3766 vertices, 2 draws taking 0.00), sleep 4.19, present 0.26NX CPU samples=61/61 acquire=8131 us submit=257 us | GPU 61 frames avg=5184 us max=7206 us
+[R7] AX queued=23800 peak=32767
+[perf] 59.9 fps, 16.59 ms busy per frame, 213 draws / 71426 verts per frame (at 120.1 s)
+[time] per frame (ms): game 5.63 (max 8.20, 0 over 16) (CPU skinning 0.22, 2673 vertices in 45 models; immediate 0.00, 3621 vertices, 3 draws taking 0.00), sleep 0.11, present 0.26NX CPU samples=60/60 acquire=10533 us submit=255 us | GPU 60 frames avg=4797 us max=6115 us
+[R7] AX queued=24000 peak=27230
+[perf] 60.0 fps, 16.67 ms busy per frame, 335 draws / 128552 verts per frame (at 121.1 s)
+[time] per frame (ms): game 8.29 (max 8.51, 0 over 16) (CPU skinning 0.31, 3753 vertices in 62 models; immediate 0.00, 6981 vertices, 6 draws taking 0.00), sleep 0.00, present 0.26NX CPU samples=60/60 acquire=8019 us submit=262 us | GPU 60 frames avg=4408 us max=4440 us
+[R7] AX queued=24200 peak=32767
+[perf] 58.1 fps, 11.25 ms busy per frame, 345 draws / 129108 verts per frame (at 122.1 s)
+[time] per frame (ms): game 9.03 (max 10.05, 0 over 16) (CPU skinning 0.31, 3753 vertices in 62 models; immediate 0.00, 6281 vertices, 4 draws taking 0.00), sleep 5.96, present 0.28NX CPU samples=59/59 acquire=1080 us submit=275 us | GPU 59 frames avg=4354 us max=4420 us
+[R7] AX queued=24400 peak=29559
+[perf] 60.3 fps, 16.17 ms busy per frame, 321 draws / 123596 verts per frame (at 123.1 s)
+[time] per frame (ms): game 8.47 (max 9.55, 0 over 16) (CPU skinning 0.24, 2906 vertices in 47 models; immediate 0.00, 5616 vertices, 2 draws taking 0.00), sleep 0.43, present 0.30NX CPU samples=61/61 acquire=7296 us submit=293 us | GPU 61 frames avg=4561 us max=4901 us
+[R7] AX queued=24600 peak=30099
+[R19] TEV draws over 600 frames: 89982 specialised, 0 interpreted
+[perf] 58.9 fps, 12.26 ms busy per frame, 282 draws / 113916 verts per frame (at 124.2 s)
+[time] per frame (ms): game 7.61 (max 7.90, 0 over 16) (CPU skinning 0.16, 1768 vertices in 27 models; immediate 0.00, 5616 vertices, 2 draws taking 0.00), sleep 4.72, present 0.29NX CPU samples=59/59 acquire=3783 us submit=287 us | GPU 59 frames avg=4870 us max=4905 us
+[R7] AX queued=24800 peak=30304
+[perf] 60.1 fps, 16.54 ms busy per frame, 287 draws / 113985 verts per frame (at 125.2 s)
+[time] per frame (ms): game 7.72 (max 7.93, 0 over 16) (CPU skinning 0.16, 1768 vertices in 27 models; immediate 0.00, 5655 vertices, 2 draws taking 0.00), sleep 0.10, present 0.29NX CPU samples=61/61 acquire=8422 us submit=292 us | GPU 61 frames avg=4876 us max=4919 us
+[R7] AX queued=25000 peak=18966
+[markname] 51 sim 10CGameTimer
+[markname] 52 sim 11TripManager
+[markname] 53 sim 11LaneManager
+[markname] 54 sim 17PedestrianManager
+[perf] 59.5 fps, 11.73 ms busy per frame, 297 draws / 114383 verts per frame (at 126.2 s)
+[time] per frame (ms): game 8.18 (max 22.23, 1 over 16) (CPU skinning 0.15, 1768 vertices in 27 models; immediate 0.00, 5707 vertices, 3 draws taking 0.00), sleep 5.07, present 0.28NX CPU samples=60/60 acquire=3177 us submit=277 us | GPU 60 frames avg=4789 us max=5749 us
+[R7] AX queued=25200 peak=32768
+radFile: Warning: File position is not a multiple of 4 bytes
+[perf] 60.6 fps, 13.59 ms busy per frame, 268 draws / 107782 verts per frame (at 127.2 s)
+[time] per frame (ms): game 7.74 (max 11.79, 0 over 16) (CPU skinning 0.16, 1768 vertices in 27 models; immediate 0.00, 5651 vertices, 2 draws taking 0.00), sleep 2.94, present 0.30NX CPU samples=61/61 acquire=5434 us submit=296 us | GPU 61 frames avg=4456 us max=5787 us
+[prewarm] 2 textures, 0 meshes in 1.5 ms (max 1.5 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=25400 peak=32768
+[perf] 60.0 fps, 16.54 ms busy per frame, 174 draws / 62233 verts per frame (at 128.2 s)
+[time] per frame (ms): game 5.79 (max 7.28, 0 over 16) (CPU skinning 0.15, 1768 vertices in 27 models; immediate 0.00, 5664 vertices, 2 draws taking 0.00), sleep 0.12, present 0.30NX CPU samples=61/61 acquire=10291 us submit=296 us | GPU 61 frames avg=4425 us max=4565 us
+[R7] AX queued=25600 peak=32768
+[matcache] 600 frames: 230.6 draws/frame from the cache, 0.77 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 74 of 267 draws per frame culled (2 small details)
+[perf] 59.8 fps, 16.55 ms busy per frame, 262 draws / 101420 verts per frame (at 129.2 s)
+[time] per frame (ms): game 7.39 (max 8.76, 0 over 16) (CPU skinning 0.15, 1768 vertices in 27 models; immediate 0.00, 5662 vertices, 2 draws taking 0.00), sleep 0.16, present 0.30NX CPU samples=60/60 acquire=8544 us submit=295 us | GPU 60 frames avg=4437 us max=4679 us
+[R7] AX queued=25800 peak=31499
+[perf] 60.0 fps, 16.65 ms busy per frame, 331 draws / 126673 verts per frame (at 130.2 s)
+[time] per frame (ms): game 8.69 (max 9.23, 0 over 16) (CPU skinning 0.14, 1768 vertices in 27 models; immediate 0.00, 5624 vertices, 2 draws taking 0.00), sleep 0.02, present 0.30NX CPU samples=60/60 acquire=7573 us submit=302 us | GPU 60 frames avg=4763 us max=5001 us
+[R7] AX queued=26000 peak=32767
+[perf] 60.0 fps, 16.54 ms busy per frame, 361 draws / 136956 verts per frame (at 131.2 s)
+[time] per frame (ms): game 9.41 (max 10.19, 0 over 16) (CPU skinning 0.15, 1768 vertices in 27 models; immediate 0.00, 5578 vertices, 2 draws taking 0.00), sleep 0.14, present 0.30NX CPU samples=60/60 acquire=6651 us submit=296 us | GPU 60 frames avg=5253 us max=5663 us
+[R7] AX queued=26200 peak=32767
+[R7] AX queued=26400 peak=32768
+[perf] 60.0 fps, 15.95 ms busy per frame, 266 draws / 96090 verts per frame (at 132.2 s)
+[time] per frame (ms): game 7.81 (max 9.95, 0 over 16) (CPU skinning 0.15, 1771 vertices in 27 models; immediate 0.00, 5689 vertices, 2 draws taking 0.00), sleep 0.70, present 0.29NX CPU samples=61/61 acquire=7703 us submit=293 us | GPU 61 frames avg=5475 us max=6864 us
+[R7] AX queued=26600 peak=24828
+[perf] 60.0 fps, 16.63 ms busy per frame, 338 draws / 129753 verts per frame (at 133.2 s)
+[time] per frame (ms): game 8.68 (max 8.99, 0 over 16) (CPU skinning 0.15, 1768 vertices in 27 models; immediate 0.00, 5845 vertices, 4 draws taking 0.00), sleep 0.03, present 0.30NX CPU samples=60/60 acquire=7557 us submit=301 us | GPU 60 frames avg=4927 us max=5254 us
+[R19] TEV draws over 600 frames: 172429 specialised, 0 interpreted
+[R7] AX queued=26800 peak=24123
+[perf] 59.9 fps, 10.86 ms busy per frame, 341 draws / 126304 verts per frame (at 134.2 s)
+[time] per frame (ms): game 8.65 (max 9.59, 0 over 16) (CPU skinning 0.15, 1768 vertices in 27 models; immediate 0.00, 5689 vertices, 3 draws taking 0.00), sleep 5.84, present 0.28NX CPU samples=60/60 acquire=1521 us submit=278 us | GPU 60 frames avg=5378 us max=5947 us
+[R7] AX queued=27000 peak=20675
+[perf] 60.3 fps, 15.23 ms busy per frame, 276 draws / 85998 verts per frame (at 135.2 s)
+[time] per frame (ms): game 7.09 (max 10.01, 0 over 16) (CPU skinning 0.09, 1085 vertices in 19 models; immediate 0.00, 2327 vertices, 1 draws taking 0.00), sleep 1.34, present 0.29NX CPU samples=61/61 acquire=7674 us submit=293 us | GPU 61 frames avg=5460 us max=6267 us
+[R7] AX queued=27200 peak=18686
+[perf] 59.8 fps, 16.67 ms busy per frame, 259 draws / 78865 verts per frame (at 136.2 s)
+[time] per frame (ms): game 6.57 (max 9.56, 0 over 16) (CPU skinning 0.08, 881 vertices in 17 models; immediate 0.00, 5695 vertices, 2 draws taking 0.00), sleep 0.07, present 0.35NX CPU samples=60/60 acquire=9617 us submit=345 us | GPU 60 frames avg=5679 us max=6728 us
+[R7] AX queued=27400 peak=20665
+[perf] 60.0 fps, 16.59 ms busy per frame, 399 draws / 137678 verts per frame (at 137.2 s)
+[time] per frame (ms): game 9.46 (max 9.94, 0 over 16) (CPU skinning 0.15, 1770 vertices in 27 models; immediate 0.00, 5747 vertices, 4 draws taking 0.00), sleep 0.08, present 0.30NX CPU samples=60/60 acquire=6677 us submit=293 us | GPU 60 frames avg=5340 us max=6647 us
+[R7] AX queued=27600 peak=32768
+[perf] 59.9 fps, 16.65 ms busy per frame, 412 draws / 137544 verts per frame (at 138.2 s)
+[time] per frame (ms): game 9.98 (max 11.15, 0 over 16) (CPU skinning 0.17, 1966 vertices in 34 models; immediate 0.00, 5771 vertices, 4 draws taking 0.00), sleep 0.04, present 0.30NX CPU samples=60/60 acquire=6214 us submit=298 us | GPU 60 frames avg=4647 us max=4951 us
+[matcache] 600 frames: 283.2 draws/frame from the cache, 0.73 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 67 of 324 draws per frame culled (1 small details)
+[R7] AX queued=27800 peak=25716
+[perf] 56.9 fps, 16.20 ms busy per frame, 476 draws / 160493 verts per frame (at 139.2 s)
+[time] per frame (ms): game 12.94 (max 14.56, 0 over 16) (CPU skinning 0.20, 2359 vertices in 42 models; immediate 0.00, 5775 vertices, 3 draws taking 0.00), sleep 1.38, present 0.29NX CPU samples=57/57 acquire=1720 us submit=291 us | GPU 57 frames avg=5269 us max=5508 us
+[R12] frame data above 50% of 16 MB (7877 draws so far)
+[R7] AX queued=28000 peak=16519
+[perf] 59.9 fps, 14.86 ms busy per frame, 520 draws / 185426 verts per frame (at 140.2 s)
+[time] per frame (ms): game 13.51 (max 19.90, 1 over 16) (CPU skinning 0.20, 2343 vertices in 38 models; immediate 0.00, 5942 vertices, 5 draws taking 0.00), sleep 1.84, present 0.29NX CPU samples=60/60 acquire=914 us submit=289 us | GPU 60 frames avg=6003 us max=6311 us
+[R7] AX queued=28200 peak=22730
+[perf] 60.1 fps, 15.73 ms busy per frame, 559 draws / 208887 verts per frame (at 141.3 s)
+[time] per frame (ms): game 13.59 (max 14.48, 0 over 16) (CPU skinning 0.31, 4066 vertices in 50 models; immediate 0.00, 5644 vertices, 2 draws taking 0.00), sleep 0.90, present 0.30NX CPU samples=61/61 acquire=1703 us submit=298 us | GPU 61 frames avg=7019 us max=8273 us
+[R7] AX queued=28400 peak=32768
+[perf] 60.2 fps, 14.88 ms busy per frame, 433 draws / 157189 verts per frame (at 142.3 s)
+[time] per frame (ms): game 11.46 (max 14.20, 0 over 16) (CPU skinning 0.21, 2627 vertices in 36 models; immediate 0.00, 5932 vertices, 4 draws taking 0.00), sleep 1.74, present 0.30NX CPU samples=61/61 acquire=3000 us submit=295 us | GPU 61 frames avg=6775 us max=8474 us
+[R7] AX queued=28600 peak=32768
+[perf] 60.1 fps, 16.01 ms busy per frame, 257 draws / 76827 verts per frame (at 143.3 s)
+[time] per frame (ms): game 7.97 (max 8.46, 0 over 16) (CPU skinning 0.24, 2834 vertices in 44 models; immediate 0.00, 5701 vertices, 2 draws taking 0.00), sleep 0.62, present 0.30NX CPU samples=61/61 acquire=7559 us submit=295 us | GPU 61 frames avg=5027 us max=5426 us
+[R19] TEV draws over 600 frames: 235641 specialised, 0 interpreted
+[R7] AX queued=28800 peak=32767
+[perf] 57.6 fps, 9.41 ms busy per frame, 264 draws / 80358 verts per frame (at 144.3 s)
+[time] per frame (ms): game 7.87 (max 8.32, 0 over 16) (CPU skinning 0.31, 3593 vertices in 54 models; immediate 0.00, 5664 vertices, 2 draws taking 0.00), sleep 7.96, present 0.26NX CPU samples=58/58 acquire=177 us submit=264 us | GPU 58 frames avg=5207 us max=5236 us
+[R7] AX queued=29000 peak=22921
+[perf] 60.1 fps, 13.76 ms busy per frame, 382 draws / 136996 verts per frame (at 145.3 s)
+[time] per frame (ms): game 10.17 (max 13.88, 0 over 16) (CPU skinning 0.31, 3847 vertices in 53 models; immediate 0.00, 5825 vertices, 2 draws taking 0.00), sleep 2.87, present 0.29NX CPU samples=61/61 acquire=3130 us submit=290 us | GPU 61 frames avg=6057 us max=7622 us
+[R7] AX queued=29200 peak=22773
+[perf] 60.0 fps, 15.03 ms busy per frame, 547 draws / 213950 verts per frame (at 146.3 s)
+[time] per frame (ms): game 13.35 (max 13.87, 0 over 16) (CPU skinning 0.32, 4189 vertices in 52 models; immediate 0.00, 6022 vertices, 4 draws taking 0.00), sleep 1.63, present 0.29NX CPU samples=61/61 acquire=1173 us submit=291 us | GPU 61 frames avg=7479 us max=7626 us
+[R7] AX queued=29400 peak=22405
+[perf] 60.0 fps, 15.90 ms busy per frame, 494 draws / 189941 verts per frame (at 147.3 s)
+[time] per frame (ms): game 12.65 (max 14.53, 0 over 16) (CPU skinning 0.32, 4189 vertices in 52 models; immediate 0.00, 6016 vertices, 4 draws taking 0.00), sleep 0.77, present 0.30NX CPU samples=60/60 acquire=2805 us submit=301 us | GPU 60 frames avg=7396 us max=7667 us
+[R7] AX queued=29600 peak=23877
+radFile: Warning: File position is not a multiple of 4 bytes
+[perf] 60.1 fps, 13.06 ms busy per frame, 302 draws / 105993 verts per frame (at 148.3 s)
+[time] per frame (ms): game 9.25 (max 13.28, 0 over 16) (CPU skinning 0.23, 3031 vertices in 37 models; immediate 0.00, 6146 vertices, 3 draws taking 0.00), sleep 3.58, present 0.29NX CPU samples=61/61 acquire=3378 us submit=287 us | GPU 61 frames avg=5878 us max=7459 us
+[matcache] 600 frames: 359.4 draws/frame from the cache, 0.62 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 112 of 426 draws per frame culled (4 small details)
+[R7] AX queued=29800 peak=32768
+[perf] 59.4 fps, 10.02 ms busy per frame, 336 draws / 124060 verts per frame (at 149.3 s)
+[time] per frame (ms): game 9.00 (max 11.83, 0 over 16) (CPU skinning 0.11, 1483 vertices in 15 models; immediate 0.00, 5844 vertices, 2 draws taking 0.00), sleep 6.82, present 0.28NX CPU samples=60/60 acquire=148 us submit=284 us | GPU 60 frames avg=4179 us max=4931 us
+[R7] AX queued=30000 peak=32768
+[perf] 60.2 fps, 15.24 ms busy per frame, 565 draws / 202334 verts per frame (at 150.4 s)
+[time] per frame (ms): game 12.19 (max 12.65, 0 over 16) (CPU skinning 0.12, 1666 vertices in 19 models; immediate 0.00, 5844 vertices, 2 draws taking 0.00), sleep 1.36, present 0.28NX CPU samples=61/61 acquire=2637 us submit=279 us | GPU 61 frames avg=5845 us max=6286 us
+[R7] AX queued=30200 peak=30115
+[perf] 60.3 fps, 12.54 ms busy per frame, 372 draws / 126221 verts per frame (at 151.4 s)
+[time] per frame (ms): game 9.00 (max 13.10, 0 over 16) (CPU skinning 0.13, 1775 vertices in 22 models; immediate 0.00, 6056 vertices, 3 draws taking 0.00), sleep 4.05, present 0.27NX CPU samples=61/61 acquire=3092 us submit=273 us | GPU 61 frames avg=5599 us max=5975 us
+[R7] AX queued=30400 peak=32767
+[perf] 60.1 fps, 16.40 ms busy per frame, 239 draws / 75540 verts per frame (at 152.4 s)
+[time] per frame (ms): game 6.83 (max 7.90, 0 over 16) (CPU skinning 0.12, 1775 vertices in 22 models; immediate 0.00, 6229 vertices, 4 draws taking 0.00), sleep 0.24, present 0.26NX CPU samples=61/61 acquire=9116 us submit=257 us | GPU 61 frames avg=5160 us max=5402 us
+[R7] AX queued=30600 peak=18828
+[perf] 59.8 fps, 16.72 ms busy per frame, 311 draws / 102345 verts per frame (at 153.4 s)
+[time] per frame (ms): game 7.88 (max 9.85, 0 over 16) (CPU skinning 0.13, 1775 vertices in 22 models; immediate 0.00, 6176 vertices, 4 draws taking 0.00), sleep 0.00, present 0.27NX CPU samples=60/60 acquire=8396 us submit=267 us | GPU 60 frames avg=5048 us max=5910 us
+[R19] TEV draws over 600 frames: 229910 specialised, 0 interpreted
+[R7] AX queued=30800 peak=20764
+[perf] 60.0 fps, 15.69 ms busy per frame, 467 draws / 156157 verts per frame (at 154.4 s)
+[time] per frame (ms): game 10.51 (max 11.19, 0 over 16) (CPU skinning 0.13, 1778 vertices in 22 models; immediate 0.00, 5987 vertices, 2 draws taking 0.00), sleep 0.99, present 0.31NX CPU samples=60/60 acquire=4645 us submit=309 us | GPU 60 frames avg=5820 us max=6049 us
+[R7] AX queued=31000 peak=20328
+[perf] 57.1 fps, 13.10 ms busy per frame, 483 draws / 162581 verts per frame (at 155.4 s)
+[time] per frame (ms): game 11.49 (max 12.23, 0 over 16) (CPU skinning 0.17, 2204 vertices in 31 models; immediate 0.00, 5748 vertices, 3 draws taking 0.00), sleep 4.41, present 0.28NX CPU samples=58/58 acquire=192 us submit=281 us | GPU 58 frames avg=6159 us max=6335 us
+[R7] AX queued=31200 peak=18173
+[perf] 60.1 fps, 16.02 ms busy per frame, 550 draws / 187829 verts per frame (at 156.4 s)
+[time] per frame (ms): game 12.10 (max 12.86, 0 over 16) (CPU skinning 0.14, 1959 vertices in 25 models; immediate 0.00, 5714 vertices, 4 draws taking 0.00), sleep 0.61, present 0.30NX CPU samples=61/61 acquire=3503 us submit=298 us | GPU 61 frames avg=5657 us max=6141 us
+[R7] AX queued=31400 peak=26294
+[perf] 60.0 fps, 16.13 ms busy per frame, 601 draws / 193896 verts per frame (at 157.4 s)
+[time] per frame (ms): game 12.35 (max 13.06, 0 over 16) (CPU skinning 0.12, 1775 vertices in 22 models; immediate 0.00, 5753 vertices, 4 draws taking 0.00), sleep 0.53, present 0.30NX CPU samples=61/61 acquire=3338 us submit=299 us | GPU 61 frames avg=5443 us max=5554 us
+[R7] AX queued=31600 peak=22416
+[perf] 60.0 fps, 15.26 ms busy per frame, 647 draws / 197395 verts per frame (at 158.4 s)
+[time] per frame (ms): game 12.57 (max 13.09, 0 over 16) (CPU skinning 0.12, 1775 vertices in 22 models; immediate 0.00, 5800 vertices, 4 draws taking 0.00), sleep 1.41, present 0.30NX CPU samples=60/60 acquire=2197 us submit=300 us | GPU 60 frames avg=5470 us max=5583 us
+[matcache] 600 frames: 421.8 draws/frame from the cache, 0.50 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 150 of 550 draws per frame culled (4 small details)
+[R7] AX queued=31800 peak=24703
+[perf] 60.0 fps, 16.55 ms busy per frame, 653 draws / 195960 verts per frame (at 159.5 s)
+[time] per frame (ms): game 12.68 (max 13.34, 0 over 16) (CPU skinning 0.13, 1775 vertices in 22 models; immediate 0.00, 5852 vertices, 4 draws taking 0.00), sleep 0.11, present 0.30NX CPU samples=61/61 acquire=3387 us submit=297 us | GPU 61 frames avg=5362 us max=5682 us
+[R7] AX queued=32000 peak=20963
+[perf] 60.0 fps, 16.43 ms busy per frame, 622 draws / 189136 verts per frame (at 160.5 s)
+[time] per frame (ms): game 12.31 (max 12.69, 0 over 16) (CPU skinning 0.12, 1779 vertices in 23 models; immediate 0.00, 5874 vertices, 4 draws taking 0.00), sleep 0.24, present 0.30NX CPU samples=61/61 acquire=3695 us submit=299 us | GPU 61 frames avg=5750 us max=6029 us
+[R7] AX queued=32200 peak=21092
+[perf] 60.1 fps, 15.03 ms busy per frame, 577 draws / 184140 verts per frame (at 161.5 s)
+[time] per frame (ms): game 12.00 (max 12.57, 0 over 16) (CPU skinning 0.16, 2062 vertices in 27 models; immediate 0.00, 5781 vertices, 3 draws taking 0.00), sleep 1.62, present 0.29NX CPU samples=61/61 acquire=2539 us submit=289 us | GPU 61 frames avg=5307 us max=5677 us
+[R7] AX queued=32400 peak=22094
+[perf] 60.1 fps, 16.52 ms busy per frame, 454 draws / 145710 verts per frame (at 162.5 s)
+[time] per frame (ms): game 10.33 (max 11.22, 0 over 16) (CPU skinning 0.13, 1777 vertices in 22 models; immediate 0.00, 5664 vertices, 3 draws taking 0.00), sleep 0.13, present 0.30NX CPU samples=61/61 acquire=5770 us submit=299 us | GPU 61 frames avg=5004 us max=5334 us
+[R7] AX queued=32600 peak=22096
+[R19] TEV draws over 600 frames: 327512 specialised, 0 interpreted
+[perf] 59.8 fps, 16.50 ms busy per frame, 383 draws / 121482 verts per frame (at 163.5 s)
+[time] per frame (ms): game 9.65 (max 11.33, 0 over 16) (CPU skinning 0.13, 1780 vertices in 23 models; immediate 0.00, 5777 vertices, 4 draws taking 0.00), sleep 0.22, present 0.30NX CPU samples=60/60 acquire=6377 us submit=303 us | GPU 60 frames avg=5739 us max=6129 us
+[R7] AX queued=32800 peak=29513
+[perf] 59.1 fps, 12.39 ms busy per frame, 366 draws / 121156 verts per frame (at 164.5 s)
+[time] per frame (ms): game 9.97 (max 11.78, 0 over 16) (CPU skinning 0.13, 1801 vertices in 28 models; immediate 0.00, 5472 vertices, 2 draws taking 0.00), sleep 4.54, present 0.28NX CPU samples=60/60 acquire=1595 us submit=280 us | GPU 60 frames avg=5284 us max=5790 us
+[R7] AX queued=33000 peak=23079
+[perf] 59.9 fps, 16.26 ms busy per frame, 320 draws / 113219 verts per frame (at 165.5 s)
+[time] per frame (ms): game 11.96 (max 12.99, 0 over 16) (CPU skinning 0.17, 2186 vertices in 38 models; immediate 0.00, 5690 vertices, 2 draws taking 0.00), sleep 0.42, present 0.30NX CPU samples=60/60 acquire=3862 us submit=297 us | GPU 60 frames avg=4840 us max=5166 us
+[R7] AX queued=33200 peak=22906
+[perf] 59.9 fps, 16.42 ms busy per frame, 449 draws / 144316 verts per frame (at 166.5 s)
+[time] per frame (ms): game 13.55 (max 15.20, 0 over 16) (CPU skinning 0.28, 3539 vertices in 52 models; immediate 0.00, 5840 vertices, 2 draws taking 0.00), sleep 0.27, present 0.30NX CPU samples=60/60 acquire=2454 us submit=299 us | GPU 60 frames avg=6550 us max=8584 us
+[R7] AX queued=33400 peak=32768
+[perf] 60.1 fps, 14.06 ms busy per frame, 492 draws / 165777 verts per frame (at 167.5 s)
+[time] per frame (ms): game 12.48 (max 14.86, 0 over 16) (CPU skinning 0.20, 2397 vertices in 39 models; immediate 0.00, 5801 vertices, 2 draws taking 0.00), sleep 2.58, present 0.29NX CPU samples=61/61 acquire=1096 us submit=285 us | GPU 61 frames avg=8208 us max=8570 us
+[R7] AX queued=33600 peak=32768
+[perf] 60.0 fps, 16.49 ms busy per frame, 496 draws / 167275 verts per frame (at 168.6 s)
+[time] per frame (ms): game 12.32 (max 12.98, 0 over 16) (CPU skinning 0.20, 2405 vertices in 40 models; immediate 0.00, 5820 vertices, 2 draws taking 0.00), sleep 0.18, present 0.30NX CPU samples=61/61 acquire=3743 us submit=301 us | GPU 61 frames avg=8445 us max=8500 us
+[matcache] 600 frames: 421.7 draws/frame from the cache, 1.06 set up (0.01 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 88 of 479 draws per frame culled (0 small details)
+[R7] AX queued=33800 peak=32768
+[perf] 60.0 fps, 15.23 ms busy per frame, 497 draws / 167747 verts per frame (at 169.6 s)
+[time] per frame (ms): game 12.42 (max 12.96, 0 over 16) (CPU skinning 0.20, 2405 vertices in 40 models; immediate 0.00, 5820 vertices, 2 draws taking 0.00), sleep 1.44, present 0.30NX CPU samples=60/60 acquire=2223 us submit=297 us | GPU 60 frames avg=8404 us max=8454 us
+[R7] AX queued=34000 peak=32767
+[perf] 60.0 fps, 16.59 ms busy per frame, 534 draws / 172515 verts per frame (at 170.6 s)
+[time] per frame (ms): game 13.19 (max 14.19, 0 over 16) (CPU skinning 0.40, 5126 vertices in 68 models; immediate 0.00, 5879 vertices, 2 draws taking 0.00), sleep 0.09, present 0.30NX CPU samples=60/60 acquire=2992 us submit=300 us | GPU 60 frames avg=7171 us max=8407 us
+[R7] AX queued=34200 peak=18036
+[perf] 60.1 fps, 16.11 ms busy per frame, 482 draws / 152852 verts per frame (at 171.6 s)
+[time] per frame (ms): game 12.00 (max 13.33, 0 over 16) (CPU skinning 0.41, 5220 vertices in 69 models; immediate 0.00, 5882 vertices, 3 draws taking 0.00), sleep 0.53, present 0.30NX CPU samples=61/61 acquire=3657 us submit=300 us | GPU 61 frames avg=6561 us max=6948 us
+[R7] AX queued=34400 peak=19807
+[perf] 60.0 fps, 16.24 ms busy per frame, 266 draws / 89712 verts per frame (at 172.6 s)
+[time] per frame (ms): game 8.95 (max 12.50, 0 over 16) (CPU skinning 0.36, 4564 vertices in 54 models; immediate 0.00, 5694 vertices, 3 draws taking 0.00), sleep 0.43, present 0.29NX CPU samples=60/60 acquire=6919 us submit=293 us | GPU 60 frames avg=5257 us max=6117 us
+[R7] AX queued=34600 peak=32768
+[R19] TEV draws over 600 frames: 254390 specialised, 0 interpreted
+[perf] 57.1 fps, 16.42 ms busy per frame, 308 draws / 89615 verts per frame (at 173.6 s)
+[time] per frame (ms): game 8.66 (max 10.61, 0 over 16) (CPU skinning 0.28, 3521 vertices in 43 models; immediate 0.00, 5725 vertices, 4 draws taking 0.00), sleep 1.09, present 0.31NX CPU samples=58/58 acquire=6439 us submit=304 us | GPU 58 frames avg=5662 us max=6082 us
+[R7] AX queued=34800 peak=29984
+[perf] 60.6 fps, 8.62 ms busy per frame, 203 draws / 69585 verts per frame (at 174.6 s)
+[time] per frame (ms): game 6.75 (max 8.28, 0 over 16) (CPU skinning 0.36, 4737 vertices in 56 models; immediate 0.00, 5737 vertices, 3 draws taking 0.00), sleep 7.88, present 0.26NX CPU samples=61/61 acquire=1480 us submit=255 us | GPU 61 frames avg=6051 us max=6120 us
+[R7] AX queued=35000 peak=32768
+[perf] 60.2 fps, 15.53 ms busy per frame, 263 draws / 84470 verts per frame (at 175.6 s)
+[time] per frame (ms): game 7.87 (max 9.71, 0 over 16) (CPU skinning 0.33, 4222 vertices in 51 models; immediate 0.00, 5727 vertices, 3 draws taking 0.00), sleep 1.09, present 0.27NX CPU samples=61/61 acquire=7267 us submit=270 us | GPU 61 frames avg=4702 us max=6050 us
+[R7] AX queued=35200 peak=32768
+[perf] 58.6 fps, 8.77 ms busy per frame, 271 draws / 79643 verts per frame (at 176.6 s)
+[time] per frame (ms): game 7.60 (max 9.30, 0 over 16) (CPU skinning 0.19, 2210 vertices in 33 models; immediate 0.00, 5872 vertices, 4 draws taking 0.00), sleep 8.29, present 0.27NX CPU samples=59/59 acquire=181 us submit=267 us | GPU 59 frames avg=4617 us max=5623 us
+[R7] AX queued=35400 peak=28575
+[perf] 60.1 fps, 15.94 ms busy per frame, 506 draws / 145348 verts per frame (at 177.6 s)
+[time] per frame (ms): game 11.13 (max 12.06, 0 over 16) (CPU skinning 0.19, 2210 vertices in 33 models; immediate 0.00, 6010 vertices, 4 draws taking 0.00), sleep 0.70, present 0.30NX CPU samples=61/61 acquire=4364 us submit=294 us | GPU 61 frames avg=7255 us max=7938 us
+[R7] AX queued=35600 peak=28869
+[perf] 59.8 fps, 16.51 ms busy per frame, 562 draws / 172641 verts per frame (at 178.6 s)
+[time] per frame (ms): game 12.02 (max 13.16, 0 over 16) (CPU skinning 0.20, 2212 vertices in 33 models; immediate 0.00, 5919 vertices, 4 draws taking 0.00), sleep 0.21, present 0.31NX CPU samples=60/60 acquire=4011 us submit=310 us | GPU 60 frames avg=9941 us max=10957 us
+[matcache] 600 frames: 324.4 draws/frame from the cache, 0.98 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 95 of 373 draws per frame culled (0 small details)
+[R7] AX queued=35800 peak=32767
+[perf] 56.0 fps, 16.41 ms busy per frame, 563 draws / 160723 verts per frame (at 179.6 s)
+[time] per frame (ms): game 12.11 (max 12.81, 0 over 16) (CPU skinning 0.22, 2366 vertices in 37 models; immediate 0.00, 6064 vertices, 5 draws taking 0.00), sleep 1.45, present 0.30NX CPU samples=56/56 acquire=2490 us submit=299 us | GPU 56 frames avg=9491 us max=10771 us
+[R7] AX queued=36000 peak=30336
+[perf] 60.3 fps, 16.18 ms busy per frame, 564 draws / 157946 verts per frame (at 180.6 s)
+[time] per frame (ms): game 12.12 (max 13.82, 0 over 16) (CPU skinning 0.24, 2626 vertices in 41 models; immediate 0.00, 6173 vertices, 5 draws taking 0.00), sleep 0.41, present 0.29NX CPU samples=61/61 acquire=3636 us submit=291 us | GPU 61 frames avg=7942 us max=9189 us
+[R7] AX queued=36200 peak=32768
+[perf] 60.2 fps, 15.23 ms busy per frame, 470 draws / 131025 verts per frame (at 181.7 s)
+[time] per frame (ms): game 10.59 (max 11.87, 0 over 16) (CPU skinning 0.19, 2219 vertices in 35 models; immediate 0.00, 5938 vertices, 4 draws taking 0.00), sleep 1.38, present 0.28NX CPU samples=61/61 acquire=4157 us submit=284 us | GPU 61 frames avg=6316 us max=6754 us
+[R7] AX queued=36400 peak=19036
+[perf] 59.8 fps, 16.70 ms busy per frame, 421 draws / 111068 verts per frame (at 182.7 s)
+[time] per frame (ms): game 9.78 (max 11.29, 0 over 16) (CPU skinning 0.20, 2226 vertices in 37 models; immediate 0.00, 5793 vertices, 3 draws taking 0.00), sleep 0.02, present 0.29NX CPU samples=60/60 acquire=6493 us submit=286 us | GPU 60 frames avg=5846 us max=6645 us
+[R7] AX queued=36600 peak=32768
+[R19] TEV draws over 600 frames: 256511 specialised, 0 interpreted
+[perf] 59.9 fps, 16.44 ms busy per frame, 481 draws / 133495 verts per frame (at 183.7 s)
+[time] per frame (ms): game 10.81 (max 11.64, 0 over 16) (CPU skinning 0.19, 2226 vertices in 37 models; immediate 0.00, 5830 vertices, 2 draws taking 0.00), sleep 0.25, present 0.29NX CPU samples=60/60 acquire=5145 us submit=290 us | GPU 60 frames avg=6609 us max=7118 us
+[R7] AX queued=36800 peak=20336
+[perf] 59.9 fps, 16.16 ms busy per frame, 572 draws / 164991 verts per frame (at 184.7 s)
+[time] per frame (ms): game 12.98 (max 14.19, 0 over 16) (CPU skinning 0.35, 4046 vertices in 57 models; immediate 0.00, 6033 vertices, 5 draws taking 0.00), sleep 0.55, present 0.31NX CPU samples=60/60 acquire=2684 us submit=308 us | GPU 60 frames avg=8111 us max=8540 us
+[R7] AX queued=37000 peak=32768
+[perf] 60.0 fps, 16.43 ms busy per frame, 551 draws / 152215 verts per frame (at 185.7 s)
+[time] per frame (ms): game 13.42 (max 15.69, 0 over 16) (CPU skinning 0.25, 2816 vertices in 42 models; immediate 0.00, 6050 vertices, 5 draws taking 0.00), sleep 0.24, present 0.30NX CPU samples=61/61 acquire=2595 us submit=296 us | GPU 61 frames avg=9026 us max=10320 us
+[R7] AX queued=37200 peak=22491
+[perf] 56.9 fps, 14.98 ms busy per frame, 572 draws / 162463 verts per frame (at 186.7 s)
+[time] per frame (ms): game 13.23 (max 13.96, 0 over 16) (CPU skinning 0.20, 2218 vertices in 35 models; immediate 0.00, 5995 vertices, 4 draws taking 0.00), sleep 2.58, present 0.29NX CPU samples=57/57 acquire=314 us submit=293 us | GPU 57 frames avg=8150 us max=8908 us
+[R7] AX queued=37400 peak=20025
+[perf] 60.0 fps, 15.12 ms busy per frame, 576 draws / 167489 verts per frame (at 187.7 s)
+[time] per frame (ms): game 13.18 (max 14.08, 0 over 16) (CPU skinning 0.21, 2226 vertices in 37 models; immediate 0.00, 5927 vertices, 2 draws taking 0.00), sleep 1.54, present 0.30NX CPU samples=61/61 acquire=1457 us submit=294 us | GPU 61 frames avg=7982 us max=8733 us
+[R7] AX queued=37600 peak=19987
+[perf] 60.0 fps, 15.56 ms busy per frame, 629 draws / 183287 verts per frame (at 188.7 s)
+[time] per frame (ms): game 13.71 (max 14.54, 0 over 16) (CPU skinning 0.20, 2222 vertices in 36 models; immediate 0.00, 5752 vertices, 2 draws taking 0.00), sleep 1.10, present 0.30NX CPU samples=61/61 acquire=1384 us submit=296 us | GPU 61 frames avg=7965 us max=8960 us
+[matcache] 600 frames: 478.2 draws/frame from the cache, 2.33 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 121 of 562 draws per frame culled (2 small details)
+[R7] AX queued=37800 peak=23889
+[perf] 59.9 fps, 13.65 ms busy per frame, 539 draws / 168886 verts per frame (at 189.7 s)
+[time] per frame (ms): game 12.93 (max 14.08, 0 over 16) (CPU skinning 0.20, 2222 vertices in 36 models; immediate 0.00, 5825 vertices, 3 draws taking 0.00), sleep 3.04, present 0.29NX CPU samples=60/60 acquire=140 us submit=291 us | GPU 60 frames avg=7036 us max=8610 us
+[R7] AX queued=38000 peak=26459
+[perf] 55.8 fps, 16.12 ms busy per frame, 470 draws / 151728 verts per frame (at 190.7 s)
+[time] per frame (ms): game 11.90 (max 14.53, 0 over 16) (CPU skinning 0.20, 2219 vertices in 35 models; immediate 0.00, 5898 vertices, 4 draws taking 0.00), sleep 1.80, present 0.29NX CPU samples=56/56 acquire=2508 us submit=293 us | GPU 56 frames avg=6140 us max=7259 us
+[R7] AX queued=38200 peak=22108
+[perf] 59.8 fps, 16.55 ms busy per frame, 535 draws / 156263 verts per frame (at 191.7 s)
+[time] per frame (ms): game 12.73 (max 14.59, 0 over 16) (CPU skinning 0.24, 2713 vertices in 44 models; immediate 0.00, 5691 vertices, 2 draws taking 0.00), sleep 0.16, present 0.30NX CPU samples=60/60 acquire=3392 us submit=297 us | GPU 60 frames avg=8033 us max=9694 us
+[R7] AX queued=38400 peak=32315
+[perf] 56.9 fps, 14.87 ms busy per frame, 603 draws / 168706 verts per frame (at 192.7 s)
+[time] per frame (ms): game 13.15 (max 14.86, 0 over 16) (CPU skinning 0.25, 2779 vertices in 45 models; immediate 0.00, 5622 vertices, 2 draws taking 0.00), sleep 2.70, present 0.28NX CPU samples=57/57 acquire=289 us submit=278 us | GPU 57 frames avg=7200 us max=7583 us
+[R7] AX queued=38600 peak=20654
+[perf] 60.2 fps, 15.75 ms busy per frame, 542 draws / 156919 verts per frame (at 193.7 s)
+[time] per frame (ms): game 13.63 (max 15.45, 0 over 16) (CPU skinning 0.19, 2220 vertices in 35 models; immediate 0.00, 5678 vertices, 2 draws taking 0.00), sleep 0.87, present 0.30NX CPU samples=61/61 acquire=1706 us submit=300 us | GPU 61 frames avg=6782 us max=7362 us
+[R19] TEV draws over 600 frames: 335503 specialised, 0 interpreted
+[R7] AX queued=38800 peak=19120
+[perf] 60.0 fps, 16.32 ms busy per frame, 434 draws / 123198 verts per frame (at 194.8 s)
+[time] per frame (ms): game 12.36 (max 13.56, 0 over 16) (CPU skinning 0.20, 2224 vertices in 36 models; immediate 0.00, 5859 vertices, 2 draws taking 0.00), sleep 0.35, present 0.30NX CPU samples=61/61 acquire=3480 us submit=299 us | GPU 61 frames avg=6971 us max=7133 us
+[R7] AX queued=39000 peak=23299
+[perf] 59.9 fps, 14.16 ms busy per frame, 451 draws / 121376 verts per frame (at 195.8 s)
+[time] per frame (ms): game 12.09 (max 13.96, 0 over 16) (CPU skinning 0.32, 3810 vertices in 61 models; immediate 0.00, 5750 vertices, 2 draws taking 0.00), sleep 2.54, present 0.30NX CPU samples=60/60 acquire=1554 us submit=295 us | GPU 60 frames avg=7773 us max=8602 us
+[R7] AX queued=39200 peak=32767
+[perf] 60.0 fps, 16.08 ms busy per frame, 489 draws / 125494 verts per frame (at 196.8 s)
+[time] per frame (ms): game 13.26 (max 13.95, 0 over 16) (CPU skinning 0.32, 3807 vertices in 59 models; immediate 0.00, 5858 vertices, 2 draws taking 0.00), sleep 0.59, present 0.30NX CPU samples=61/61 acquire=2380 us submit=301 us | GPU 61 frames avg=8419 us max=8817 us
+[R7] AX queued=39400 peak=32767
+[perf] 56.7 fps, 16.03 ms busy per frame, 490 draws / 132657 verts per frame (at 197.8 s)
+[time] per frame (ms): game 12.64 (max 14.38, 0 over 16) (CPU skinning 0.31, 3462 vertices in 56 models; immediate 0.00, 5851 vertices, 2 draws taking 0.00), sleep 1.61, present 0.28NX CPU samples=57/57 acquire=1948 us submit=277 us | GPU 57 frames avg=7237 us max=8535 us
+[R7] AX queued=39600 peak=32768
+[perf] 60.2 fps, 15.93 ms busy per frame, 509 draws / 139848 verts per frame (at 198.8 s)
+[time] per frame (ms): game 9.53 (max 11.10, 0 over 16) (CPU skinning 0.19, 2218 vertices in 35 models; immediate 0.00, 5772 vertices, 2 draws taking 0.00), sleep 0.69, present 0.33NX CPU samples=61/61 acquire=5936 us submit=332 us | GPU 61 frames avg=6027 us max=6511 us
+[matcache] 600 frames: 437.8 draws/frame from the cache, 1.11 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 121 of 516 draws per frame culled (2 small details)
+[R7] AX queued=39800 peak=0
+[perf] 60.0 fps, 16.42 ms busy per frame, 518 draws / 140901 verts per frame (at 199.8 s)
+[time] per frame (ms): game 9.39 (max 10.11, 0 over 16) (CPU skinning 0.20, 2218 vertices in 35 models; immediate 0.00, 5772 vertices, 2 draws taking 0.00), sleep 0.25, present 0.33NX CPU samples=60/60 acquire=6427 us submit=328 us | GPU 60 frames avg=6212 us max=6519 us
+[R7] AX queued=40000 peak=15115
+[perf] 59.9 fps, 16.66 ms busy per frame, 509 draws / 144053 verts per frame (at 200.8 s)
+[time] per frame (ms): game 10.07 (max 11.34, 0 over 16) (CPU skinning 0.19, 2218 vertices in 35 models; immediate 0.00, 5772 vertices, 2 draws taking 0.00), sleep 0.03, present 0.37NX CPU samples=60/60 acquire=6114 us submit=363 us | GPU 60 frames avg=6332 us max=6404 us
+[R7] AX queued=40200 peak=14933
+[perf] 60.0 fps, 15.99 ms busy per frame, 534 draws / 144747 verts per frame (at 201.8 s)
+[time] per frame (ms): game 9.72 (max 10.46, 0 over 16) (CPU skinning 0.19, 2218 vertices in 35 models; immediate 0.00, 5772 vertices, 2 draws taking 0.00), sleep 0.67, present 0.33NX CPU samples=61/61 acquire=5777 us submit=323 us | GPU 61 frames avg=6924 us max=7414 us
+[R7] AX queued=40400 peak=13312
+[perf] 60.0 fps, 16.59 ms busy per frame, 534 draws / 144459 verts per frame (at 202.8 s)
+[time] per frame (ms): game 9.45 (max 10.24, 0 over 16) (CPU skinning 0.19, 2218 vertices in 35 models; immediate 0.00, 5772 vertices, 2 draws taking 0.00), sleep 0.06, present 0.38NX CPU samples=61/61 acquire=6647 us submit=378 us | GPU 61 frames avg=6947 us max=7369 us
+[R7] AX queued=40600 peak=12908
+[dvd] DVDOpen /art/gui/efe1.rcf took 8.6 ms
+[dvd] DVDOpen /art/gui/efe2.rcf took 4.2 ms
+[dvd] DVDOpen /art/gui/efe3.rcf took 3.2 ms
+[hitch] at 203.7 s, 239.1 ms frame: 12 textures decoded in 0.5 ms, 2 meshes built in 0.0 ms
+[dvd] DVDOpen /sound/soundfx/frontend/frontend.rcf took 13.9 ms
+[dvd] DVDOpen /sound/soundfx/FEStream/festream.rcf took 5.4 ms
+[hitch] at 203.9 s, 74.4 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 42.5 fps, 22.16 ms busy per frame, 465 draws / 121510 verts per frame (at 203.9 s)
+[time] per frame (ms): game 15.00 (max 239.11, 2 over 16) (CPU skinning 0.16, 1865 vertices in 29 models; immediate 0.00, 4853 vertices, 1 draws taking 0.00), sleep 1.65, present 0.44NX CPU samples=44/44 acquire=5937 us submit=367 us | GPU 44 frames avg=6587 us max=7389 us
+[prewarm] 18 textures, 0 meshes in 6.6 ms (max 6.6 ms in a frame), 0 waiting, 0 loading
+[R19] TEV draws over 600 frames: 289598 specialised, 0 interpreted
+[R7] AX queued=40800 peak=12908
+[perf] 60.1 fps, 3.58 ms busy per frame, 12 draws / 78 verts per frame (at 204.9 s)
+[time] per frame (ms): game 1.39 (max 18.58, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.17, present 0.21NX CPU samples=61/61 acquire=1557 us submit=211 us | GPU 61 frames avg=720 us max=739 us
+[prewarm] 8 textures, 8 meshes in 6.7 ms (max 6.7 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=41000 peak=0
+[hitch] at 205.4 s, 25.3 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[perf] 58.6 fps, 4.63 ms busy per frame, 12 draws / 78 verts per frame (at 205.9 s)
+[time] per frame (ms): game 2.11 (max 25.27, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.88, present 0.25NX CPU samples=59/59 acquire=143 us submit=209 us | GPU 59 frames avg=715 us max=747 us
+[prewarm] 262 textures, 0 meshes in 85.2 ms (max 7.5 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=41200 peak=0
+[perf] 60.6 fps, 3.81 ms busy per frame, 12 draws / 78 verts per frame (at 206.9 s)
+[time] per frame (ms): game 1.36 (max 4.00, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 14.35, present 0.22NX CPU samples=61/61 acquire=401 us submit=217 us | GPU 61 frames avg=709 us max=719 us
+[prewarm] 282 textures, 0 meshes in 101.4 ms (max 6.0 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=41400 peak=0
+[perf] 60.6 fps, 10.65 ms busy per frame, 12 draws / 78 verts per frame (at 207.9 s)
+[time] per frame (ms): game 1.22 (max 4.61, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 7.41, present 0.20NX CPU samples=61/61 acquire=7490 us submit=196 us | GPU 61 frames avg=708 us max=720 us
+[prewarm] 231 textures, 0 meshes in 94.7 ms (max 3.9 ms in a frame), 53 waiting, 0 loading
+[R7] AX queued=41600 peak=0
+[perf] 60.1 fps, 16.22 ms busy per frame, 12 draws / 78 verts per frame (at 208.9 s)
+[time] per frame (ms): game 1.41 (max 2.57, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.44, present 0.19NX CPU samples=61/61 acquire=14444 us submit=187 us | GPU 61 frames avg=708 us max=719 us
+[prewarm] 2 textures, 0 meshes in 1.5 ms (max 0.8 ms in a frame), 378 waiting, 0 loading
+[R7] AX queued=41800 peak=0
+[hitch] at 209.5 s, 124.6 ms frame: 0 textures decoded in 0.0 ms, 0 meshes built in 0.0 ms
+[dvd] DVDOpen /nis.rcf took 5.7 ms
+[matcache] 600 frames: 192.7 draws/frame from the cache, 0.21 set up (0.00 not kept: set in use), surroundings serial 6
+[drawdist] mesh cull: 26 of 204 draws per frame culled (0 small details)
+[perf] 49.7 fps, 11.74 ms busy per frame, 12 draws / 78 verts per frame (at 209.9 s)
+[time] per frame (ms): game 3.89 (max 124.56, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 13.63, present 0.22NX CPU samples=50/50 acquire=842 us submit=216 us | GPU 50 frames avg=717 us max=739 us
+[prewarm] 529 textures, 0 meshes in 258.6 ms (max 12.8 ms in a frame), 0 waiting, 0 loading
+[R7] AX queued=42000 peak=14670
+[perf] 60.5 fps, 4.37 ms busy per frame, 178 draws / 4818 verts per frame (at 210.9 s)
+[time] per frame (ms): game 3.78 (max 8.89, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 12.16, present 0.22NX CPU samples=61/61 acquire=151 us submit=220 us | GPU 61 frames avg=2745 us max=2904 us
+[R7] AX queued=42200 peak=18087
+[perf] 60.6 fps, 8.60 ms busy per frame, 175 draws / 4800 verts per frame (at 211.9 s)
+[time] per frame (ms): game 3.57 (max 3.84, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 7.90, present 0.23NX CPU samples=61/61 acquire=4706 us submit=229 us | GPU 61 frames avg=2822 us max=2864 us
+[R7] AX queued=42400 peak=15825
+[perf] 60.0 fps, 16.19 ms busy per frame, 175 draws / 4131 verts per frame (at 212.9 s)
+[time] per frame (ms): game 3.49 (max 6.93, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.48, present 0.21NX CPU samples=61/61 acquire=12424 us submit=208 us | GPU 61 frames avg=2738 us max=2807 us
+[R7] AX queued=42600 peak=19019
+[perf] 60.2 fps, 16.27 ms busy per frame, 231 draws / 2811 verts per frame (at 214.0 s)
+[time] per frame (ms): game 4.19 (max 4.78, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.35, present 0.23NX CPU samples=61/61 acquire=11678 us submit=228 us | GPU 61 frames avg=2791 us max=2872 us
+[R7] AX queued=42800 peak=19256
+[R19] TEV draws over 600 frames: 54572 specialised, 0 interpreted
+[perf] 60.0 fps, 16.21 ms busy per frame, 227 draws / 2978 verts per frame (at 215.0 s)
+[time] per frame (ms): game 4.17 (max 4.67, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.45, present 0.23NX CPU samples=61/61 acquire=11610 us submit=228 us | GPU 61 frames avg=2844 us max=2879 us
+[R7] AX queued=43000 peak=17591
+[perf] 60.0 fps, 16.62 ms busy per frame, 236 draws / 3739 verts per frame (at 216.0 s)
+[time] per frame (ms): game 4.27 (max 5.61, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.05, present 0.22NX CPU samples=60/60 acquire=12053 us submit=223 us | GPU 60 frames avg=3153 us max=3950 us
+[R7] AX queued=43200 peak=18803
+[perf] 57.6 fps, 7.24 ms busy per frame, 250 draws / 4998 verts per frame (at 217.0 s)
+[time] per frame (ms): game 4.42 (max 4.81, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 10.11, present 0.22NX CPU samples=58/58 acquire=1512 us submit=224 us | GPU 58 frames avg=3944 us max=3972 us
+[R7] AX queued=43400 peak=19743
+[perf] 60.4 fps, 14.43 ms busy per frame, 234 draws / 3385 verts per frame (at 218.0 s)
+[time] per frame (ms): game 4.29 (max 6.78, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 2.13, present 0.23NX CPU samples=61/61 acquire=9750 us submit=227 us | GPU 61 frames avg=3065 us max=3923 us
+[R7] AX queued=43600 peak=18820
+[perf] 60.0 fps, 16.56 ms busy per frame, 183 draws / 4268 verts per frame (at 219.0 s)
+[time] per frame (ms): game 3.70 (max 4.85, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.10, present 0.21NX CPU samples=61/61 acquire=12560 us submit=212 us | GPU 61 frames avg=2775 us max=2886 us
+[R7] AX queued=43800 peak=23029
+[matcache] 600 frames: 7.7 draws/frame from the cache, 0.01 set up (0.00 not kept: set in use), surroundings serial 7
+[drawdist] mesh cull: 0 of 8 draws per frame culled (0 small details)
+[perf] 59.9 fps, 16.64 ms busy per frame, 195 draws / 6238 verts per frame (at 220.0 s)
+[time] per frame (ms): game 4.23 (max 5.53, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.04, present 0.22NX CPU samples=60/60 acquire=11907 us submit=216 us | GPU 60 frames avg=2973 us max=3240 us
+[R7] AX queued=44000 peak=17141
+[perf] 60.0 fps, 16.63 ms busy per frame, 210 draws / 6327 verts per frame (at 221.0 s)
+[time] per frame (ms): game 4.38 (max 4.86, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.02, present 0.20NX CPU samples=61/61 acquire=11921 us submit=201 us | GPU 61 frames avg=3190 us max=3230 us
+[R7] AX queued=44200 peak=18626
+[perf] 56.8 fps, 9.90 ms busy per frame, 206 draws / 6888 verts per frame (at 222.0 s)
+[time] per frame (ms): game 4.40 (max 4.67, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 7.71, present 0.23NX CPU samples=57/57 acquire=3932 us submit=226 us | GPU 57 frames avg=3163 us max=3201 us
+[R7] AX queued=44400 peak=21763
+[perf] 60.2 fps, 16.11 ms busy per frame, 206 draws / 6594 verts per frame (at 223.0 s)
+[time] per frame (ms): game 4.42 (max 4.85, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.49, present 0.22NX CPU samples=61/61 acquire=11299 us submit=220 us | GPU 61 frames avg=3117 us max=3221 us
+[R7] AX queued=44600 peak=18985
+[perf] 60.0 fps, 16.66 ms busy per frame, 174 draws / 4950 verts per frame (at 224.1 s)
+[time] per frame (ms): game 3.70 (max 4.24, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 0.01, present 0.21NX CPU samples=61/61 acquire=12606 us submit=206 us | GPU 61 frames avg=2796 us max=2860 us
+[R7] AX queued=44800 peak=19611
+[R19] TEV draws over 600 frames: 126556 specialised, 0 interpreted
+[perf] 59.3 fps, 8.61 ms busy per frame, 176 draws / 4532 verts per frame (at 225.1 s)
+[time] per frame (ms): game 3.81 (max 16.62, 1 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 8.25, present 0.22NX CPU samples=60/60 acquire=4234 us submit=217 us | GPU 60 frames avg=2756 us max=2855 us
+[R7] AX queued=45000 peak=19407
+[perf] 60.6 fps, 9.37 ms busy per frame, 168 draws / 1974 verts per frame (at 226.1 s)
+[time] per frame (ms): game 2.85 (max 3.23, 0 over 16) (CPU skinning 0.00, 0 vertices in 0 models; immediate 0.00, 0 vertices, 0 draws taking 0.00), sleep 7.13, present 0.21NX CPU samples=61/61 acquire=6169 us submit=214 us | GPU 61 frames avg=2835 us max=3211 us
+[R7] AX queued=45200 peak=21759
+[perf] 60.1 fps, 16.27 ms busy per frame, 190 draws / 3925 verts per frame (at 227.1 s)
