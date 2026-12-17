@@ -14,3 +14,6 @@ void nx_record_init(DkDevice dev,unsigned width,unsigned height);
 void nx_record_start(DkCmdBuf cmd,unsigned bank);
 void nx_record_release(void);
 void nx_record_set_queue(DkQueue q); // R14: GPU copies of tiled textures
+// R19: the frame's programs: vs + the TEV interpreter (bound at frame start) and the specialised
+// TEV programs of tev_variants.h (count 0: the interpreter for every draw).
+void nx_record_programs(const DkShader *vs,const DkShader *interpreter,const DkShader *const *special,int count);

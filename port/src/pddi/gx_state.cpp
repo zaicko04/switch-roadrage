@@ -859,7 +859,9 @@ extern "C" float port_ws_cull_scale(void) { return WsEnabled() ? (16.0f / 9.0f) 
 // holds 60 fps at x1.4 / x1.25. At x1.6 / x1.5 the race start (the first ~5 s: all AI cars and
 // traffic close by, ~780 draws) takes ~17 ms a frame and drops to ~58.6 fps. A location can get
 // its own defaults (s_ddLocDefault).
-#if defined(__vita__)
+// RoadRage-NX (ARM32 Switch) uses the Vita's measured defaults too: on console R17 x2.0 gave 600-1200
+// draws and 11-17 ms of game time per race frame, x1.4 / x1.25 400-700 draws and 8-12 ms (R17 logs).
+#if defined(__vita__) || defined(__arm__)
 #define PORT_DD_SCENERY_DEFAULT 1.4f
 #define PORT_DD_ACTORS_DEFAULT 1.25f
 #else

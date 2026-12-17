@@ -50,6 +50,28 @@ static int tiled_on(void){
     return on;
 }
 void nx_record_set_queue(DkQueue q){ upQueue=q; }
+// R19: specialised TEV programs. bound: the variant this frame's command buffer has bound
+// (-1: the interpreter, bound by the frame start).
+#include "tev_variants.h"
+static const DkShader *progVs,*progInterp,*const *progSpecial;
+static int progCount,progBound=-1;
+static unsigned tevSpecial,tevInterpreted;
+void nx_record_programs(const DkShader *vs,const DkShader *interpreter,const DkShader *const *special,int count){
+    progVs=vs; progInterp=interpreter; progSpecial=special; progCount=special?count:0;
+}
+static int tev_variant(const GfxTevKey *k){
+    unsigned char shape[46];
+    memset(shape,0,sizeof shape);
+    shape[0]=k->numStages;
+    _Static_assert(sizeof(GfxTevStage)==15,"GfxTevStage layout");
+    memcpy(shape+1,k->stages,15u*k->numStages);
+    static int last=-2; static unsigned char lastShape[46];
+    if(last!=-2 && !memcmp(shape,lastShape,sizeof shape)) return last;
+    int found=-1;
+    for(int i=0;i<NX_TEV_VARIANTS;i++) if(!memcmp(shape,nx_tev_shapes[i],sizeof shape)){ found=i; break; }
+    memcpy(lastShape,shape,sizeof shape); last=found;
+    return found;
+}
 // Staging blocks whose copies the GPU has finished.
 static void reap(bool all){
     Pending **pp=&pending;
@@ -225,6 +247,12 @@ void nx_record_start(DkCmdBuf cmd,unsigned bank){
     retire(bank);
     reap(false);
     active=bank;
+    progBound=-1; // the frame start binds the interpreter
+    static unsigned frames;
+    if(progCount && ++frames%600==0){
+        dlog("[R19] TEV draws over 600 frames: %u specialised, %u interpreted",tevSpecial,tevInterpreted);
+        tevSpecial=tevInterpreted=0;
+    }
     memset(lookup,0,sizeof lookup);
     cb=cmd;
     pool=banks[bank];
@@ -335,6 +363,16 @@ void gfx_draw(const GfxState *s,int prim,const GfxVertex *verts,int nv,const uin
         return;
     }
     tev_seen(s);
+    if(progCount){
+        int want=tev_variant(&s->tev);
+        if(want>=progCount) want=-1;
+        if(want<0) tevInterpreted++; else tevSpecial++;
+        if(want!=progBound){
+            DkShader const *shaders[]={progVs,want<0?progInterp:progSpecial[want]};
+            dkCmdBufBindShaders(cb,DkStageFlag_GraphicsMask,shaders,2);
+            progBound=want;
+        }
+    }
     NxOutput output;
     REQUIRE(nx_output(s,&output)==NX_OK);
     nx_bind_output(cb,&output);

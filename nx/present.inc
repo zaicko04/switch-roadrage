@@ -75,6 +75,14 @@ void nx_begin_target(void){
     }
     DkShader const *shaders[]={&g_vertexShader,gpuTest?&g_testShaders[gpuTest-1]:&g_fragmentShader};
     dkCmdBufBindShaders(cmd,DkStageFlag_GraphicsMask,shaders,2);
+    // R19: specialised TEV programs per draw (PORT_TEVSPEC=0: the interpreter for every draw).
+    static int tevSpec=-1;
+    if(tevSpec<0){
+        const char *e=getenv("PORT_TEVSPEC");
+        tevSpec=!(e&&e[0]=='0') && !gpuTest;
+        fprintf(stderr,"[R19] specialised TEV programs %s (%d)\n",tevSpec?"on":"off",NX_TEV_VARIANTS);
+    }
+    nx_record_programs(&g_vertexShader,&g_fragmentShader,tevSpec?g_tevShaderList:NULL,tevSpec?NX_TEV_VARIANTS:0);
     nx_record_start(cmd,current);
 }
 

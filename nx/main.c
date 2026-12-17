@@ -11,11 +11,12 @@
 
 static unsigned FB_WIDTH, FB_HEIGHT;
 #include "shaders.h"
+#include "tev_variants.h" // R19
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"NX failed at %d: %s\n",__LINE__,#x); abort(); } } while(0)
 _Static_assert(sizeof(void*) == 4 && sizeof(DkGpuAddr)==8, "wrong ABI");
 _Static_assert(sizeof(DkImageLayoutMaker)==36, "check enum ABI");
 // Define the size of the memory block that will hold code
-#define CODEMEMSIZE (64*1024)
+#define CODEMEMSIZE (256*1024) // R19: room for the specialised TEV programs
 
 // Define the size of the memory block that will hold command lists
 #define CMDMEMSIZE (16*1024)
@@ -35,6 +36,8 @@ static DkShader g_vertexShader;
 static DkShader g_fragmentShader;
 #ifdef NX_CHECKER
 static DkShader g_testShaders[2]; // R18: PORT_GPUTEST=flat / tex
+static DkShader g_tevShaders[16]; // R19: specialised TEV programs (tev_variants.py)
+static const DkShader *g_tevShaderList[16];
 #endif
 
 static DkMemBlock g_cmdbufMemBlock;
@@ -141,6 +144,14 @@ static void graphicsInitialize(void)
     loadShader(&g_fragmentShader,pddi_fs,sizeof pddi_fs);
     loadShader(&g_testShaders[0],pddi_flat_fs,sizeof pddi_flat_fs);
     loadShader(&g_testShaders[1],pddi_tex_fs,sizeof pddi_tex_fs);
+    {
+        static const struct { const unsigned char *data; size_t size; } programs[]=NX_TEV_PROGRAMS;
+        _Static_assert(sizeof programs/sizeof programs[0]<=16,"too many TEV variants");
+        for(unsigned i=0;i<sizeof programs/sizeof programs[0];i++){
+            loadShader(&g_tevShaders[i],programs[i].data,programs[i].size);
+            g_tevShaderList[i]=&g_tevShaders[i];
+        }
+    }
 #else
     loadShader(&g_vertexShader, vs,sizeof vs);
     loadShader(&g_fragmentShader, fs,sizeof fs);
