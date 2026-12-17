@@ -2,6 +2,7 @@
 // g_portGX, the block every draw hands to port/gfx.h. Only what the GameCube pddi code (context,
 // shaders) sets is implemented; vertex-format calls are no-ops because the port never feeds
 // geometry through GX.
+#include <math.h>
 #include "PortGX.h"
 #include "port/platform.h"
 #include "sdk/gx.h"
@@ -839,6 +840,7 @@ static int s_menuFill = -1; // 0 zoom, 1 stretch, 2 4:3
 // full width, so R21 left it 4:3 with black sides) is one element; when the element spans the 4:3 width it
 // is widened like a single full-width draw (PORT_MENU_TILES=0: off). [R25 menu] lines log each new layout.
 static int s_menuTiles = -1;
+static int s_menuFillFull; // R27: PORT_MENU_FILL=zoom-full
 static int s_menuLogLines;
 static unsigned s_menuLogSig[2];
 static int s_menusWide = -1;
@@ -1199,15 +1201,23 @@ static void WsApply2D(GfxState* s, bool full, float dx, bool fullH = false) {
         WsClampScissor(s); // R21: PORT_MENU_FILL=4:3, the picture keeps the 4:3 frame
         return;
     }
-    if (full && fullH && s_wsFront && s_menuFill == 0 && FullWidth(s->viewport[0], s->viewport[2]) &&
-        s->viewport[1] > -0.5f && s->viewport[1] < 0.5f && s->viewport[3] > GFX_FRAME_HEIGHT - 0.5f &&
-        s->viewport[3] < GFX_FRAME_HEIGHT + 0.5f) {
-        // R21: zoom (same scale on both axes) so the picture fills the wide frame
+    if (full && fullH && s_wsFront && s_menuFill == 0) {
+        // R27: a full-screen menu picture (the main menu's Burns building and road: one draw, 0..528) fills
+        // the width; its height grows by the square root of that (half the stretch, distortion 15% instead
+        // of 33%), kept against the bottom so the road strip and its prompts stay where the menu put them and
+        // only sky is cut at the top. R21 zoomed only a draw whose viewport was exactly the frame; this one's
+        // was not, it was stretched (R25 photo). PORT_MENU_FILL=zoom-full: same scale both ways, centred.
         float w = GFX_FRAME_WIDTH + 2.0f * s_wsExt, k = w / GFX_FRAME_WIDTH;
-        s->viewport[0] = -s_wsExt;
-        s->viewport[2] = w;
-        s->viewport[1] = -0.5f * (k - 1.0f) * GFX_FRAME_HEIGHT;
-        s->viewport[3] = k * GFX_FRAME_HEIGHT;
+        float kv = s_menuFillFull ? k : sqrtf(k);
+        float H = GFX_FRAME_HEIGHT;
+        s->viewport[0] = -s_wsExt + k * s->viewport[0];
+        s->viewport[2] *= k;
+        if (s_menuFillFull) {
+            s->viewport[1] = 0.5f * H - k * (0.5f * H - s->viewport[1]);
+        } else {
+            s->viewport[1] = H - kv * (H - s->viewport[1]);
+        }
+        s->viewport[3] *= kv;
         WsWidenScissor(s);
         WsClampScissor(s);
         return;
@@ -1301,7 +1311,12 @@ static unsigned WsSig(unsigned h, float v) {
 
 // R25: one line per element of a menu layout not seen before (at most 400 lines in a run).
 static bool WsMenuLog(int kind, unsigned sig) {
-    if (!s_wsFront || s_menuLogLines >= 400 || s_menuLogSig[kind] == sig) {
+    static int on = -1;
+    if (on < 0) {
+        const char* e = getenv("PORT_MENULOG"); // R27: off by default (R25's SD writes stalled the menus)
+        on = e && e[0] == '1';
+    }
+    if (!on || !s_wsFront || s_menuLogLines >= 400 || s_menuLogSig[kind] == sig) {
         return false;
     }
     s_menuLogSig[kind] = sig;
@@ -1880,11 +1895,12 @@ void PortGXBeginFrame() {
         s_menusWide = !(e && e[0] == '0');
         e = getenv("PORT_MENU_FILL");
         s_menuFill = !e ? 0 : !strcmp(e, "stretch") ? 1 : !strcmp(e, "4:3") ? 2 : 0;
+        s_menuFillFull = e && !strcmp(e, "zoom-full");
         e = getenv("PORT_MENU_TILES");
         s_menuTiles = !(e && !strcmp(e, "0"));
         port_log("[R25] menu pictures in pieces: %s", s_menuTiles ? "widened" : "kept 4:3");
         port_log("[R21] wide front end %s, full-screen pictures: %s", s_menusWide ? "on" : "off",
-                 s_menuFill == 1 ? "stretch" : s_menuFill == 2 ? "4:3" : "zoom");
+                 s_menuFill == 1 ? "stretch" : s_menuFill == 2 ? "4:3" : s_menuFillFull ? "zoom-full" : "zoom (R27: width, half the height)");
     }
     s_wsFront = WsEnabled() && !s_wsRace && s_menusWide > 0;
     s_wsExt = (WsEnabled() && (s_wsRace || s_wsFront)) ? gfx_wide_extent() : 0.0f;

@@ -13,6 +13,7 @@
 extern "C" void* memset(void* dst, int c, unsigned long n);
 extern "C" unsigned long strlen(const char* s);
 extern "C" char* strcpy(char* dst, const char* src);
+extern "C" int strcmp(const char* a, const char* b); // R27
 extern "C" char* fn_80100E48(char* dst, const char* src);  // strcat
 extern "C" int sprintf(char* dst, const char* fmt, ...);
 extern "C" void fn_80101ED4(void* t);                       // time
@@ -506,6 +507,24 @@ int CGameSettings::fn_8001843C(int score) {
 
 // 0x80018470
 int CGameSettings::GetLanguage() {
+#ifdef PORT
+    // R27: PORT_LANGUAGE=es|it|fr|de|en (env.txt). The PAL disc has the menus (art/gui/sfe*.rcf, ...) and
+    // the texts of all five; the original picks only German or French from the GameCube's language
+    // setting. The game's own numbering: 0 English, 2 German, 3 French, 4 Spanish, 5 Italian
+    // (CGuiSystem 'e','g','f','s','i'; the TextBible tables English, German, French, Spanish, Italian).
+    static int s_portLang = -2;
+    if (s_portLang == -2) {
+        const char* e = getenv("PORT_LANGUAGE");
+        s_portLang = -1;
+        if (e && *e) {
+            s_portLang = !strcmp(e, "es") ? 4 : !strcmp(e, "it") ? 5 : !strcmp(e, "fr") ? 3 : !strcmp(e, "de") ? 2 : 0;
+            port_log("[R27] PORT_LANGUAGE=%s: game language %d", e, s_portLang);
+        }
+    }
+    if (s_portLang >= 0) {
+        return s_portLang;
+    }
+#endif
     unsigned char lang = fn_800D0F08();
     if (lang == 1) {
         return 2;
