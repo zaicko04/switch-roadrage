@@ -5,8 +5,8 @@ It is not emulation: the game code comes from the community decompilation (the s
 the PS Vita port, vita-roadrage) and is compiled for the Switch's ARM CPU in 32-bit mode
 (AArch32), with deko3d graphics and libnx32.
 
-This branch (`roadrage-nx`) records the work from version R7 to R28. The work before R7
-(Codex) is described in [CODEX.md](CODEX.md) once it has been added.
+This branch (`roadrage-nx`) records the work from version R7 to R28. The full history, including
+the work up to R7 with ChatGPT/Codex, is in [../DEVELOPMENT_HISTORY.md](../DEVELOPMENT_HISTORY.md).
 
 **No game data is included.** Each person uses the files of their own PAL disc. The
 compiled packages (`exefs.nsp`) are not published in this repository because they contain
