@@ -13,7 +13,7 @@ static void check_keywords(void){
     KEY(802A9AE4,"{"); KEY(802A9AE8,"}");
     KEY(802A9AEC,"("); KEY(802A9AF0,")");
 #undef KEY
-    port_log("R20 radScript: 8 keywords verified");
+    port_log("R21 radScript: 8 keywords verified");
 }
 int main(int argc,char **argv){
     port_save_dir();
@@ -44,7 +44,7 @@ int main(int argc,char **argv){
         }
         if(env) fclose(env);
     }
-    port_log("RoadRage-NX R20 ARM32 entered main");
+    port_log("RoadRage-NX R21 ARM32 entered main");
     char path[512];
     snprintf(path,sizeof path,"%s/always.rcf",port_data_dir());
     FILE *file=fopen(path,"rb");

@@ -827,6 +827,15 @@ static int s_wsRace;
 static float s_wsExt;   // this frame's extent (0: 4:3)
 static int s_wsDepth;   // port_ws_group nesting
 static const void* s_wsPage; // the Scrooby page being drawn (port_ws_page), 0 outside one
+// RoadRage-NX R21: the front end (menus, loading, results) fills the wide output too ("ampliar"):
+// 3D views widen as in races; 2D elements keep their size and stay where the 4:3 layout put them
+// (no edge anchoring: menu layouts are centred); a full-width 2D draw is stretched, and one that
+// also covers the full height (a background picture, a fade) follows PORT_MENU_FILL: zoom (default,
+// scaled up keeping its aspect, top and bottom cut), stretch, or 4:3 (kept in the 4:3 frame).
+// PORT_WIDESCREEN_MENUS=0 keeps the front end 4:3 (pillarboxed), as the Vita does.
+static int s_wsFront;   // this frame is a front-end frame drawn wide
+static int s_menuFill = -1; // 0 zoom, 1 stretch, 2 4:3
+static int s_menusWide = -1;
 
 static bool WsEnabled() {
     if (s_wsEnabled < 0) {
@@ -1124,7 +1133,24 @@ static void WsApply3D(GfxState* s) {
 }
 
 // 2D: stretch a full-width draw over the visible frame, else move it by dx.
-static void WsApply2D(GfxState* s, bool full, float dx) {
+static void WsApply2D(GfxState* s, bool full, float dx, bool fullH = false) {
+    if (full && fullH && s_wsFront && s_menuFill == 2) {
+        WsClampScissor(s); // R21: PORT_MENU_FILL=4:3, the picture keeps the 4:3 frame
+        return;
+    }
+    if (full && fullH && s_wsFront && s_menuFill == 0 && FullWidth(s->viewport[0], s->viewport[2]) &&
+        s->viewport[1] > -0.5f && s->viewport[1] < 0.5f && s->viewport[3] > GFX_FRAME_HEIGHT - 0.5f &&
+        s->viewport[3] < GFX_FRAME_HEIGHT + 0.5f) {
+        // R21: zoom (same scale on both axes) so the picture fills the wide frame
+        float w = GFX_FRAME_WIDTH + 2.0f * s_wsExt, k = w / GFX_FRAME_WIDTH;
+        s->viewport[0] = -s_wsExt;
+        s->viewport[2] = w;
+        s->viewport[1] = -0.5f * (k - 1.0f) * GFX_FRAME_HEIGHT;
+        s->viewport[3] = k * GFX_FRAME_HEIGHT;
+        WsWidenScissor(s);
+        WsClampScissor(s);
+        return;
+    }
     if (full && FullWidth(s->viewport[0], s->viewport[2])) {
         s->viewport[0] = -s_wsExt;
         s->viewport[2] = GFX_FRAME_WIDTH + 2.0f * s_wsExt;
@@ -1141,6 +1167,9 @@ static void WsApply2D(GfxState* s, bool full, float dx) {
 }
 
 static float WsAnchor(float x0, float x1) {
+    if (s_wsFront) {
+        return 0.0f; // R21: menu layouts stay as laid out (centred in the wide frame)
+    }
     float c = 0.5f * (x0 + x1);
     if (c < GFX_FRAME_WIDTH / 3.0f) {
         return -s_wsExt;
@@ -1176,7 +1205,7 @@ struct WsHeld {
     int gxPrim;
     int firstVert, numVerts;
     GfxMesh* mesh;
-    bool known, full;
+    bool known, full, fullH;
     float box[4]; // x0, y0, x1, y1
     int cluster;
     const void* page; // s_wsPage when held
@@ -1267,7 +1296,7 @@ static void WsFlush() {
         }
         GfxState* s = gfx_state_slot();
         memcpy(s, &h.state, sizeof(GfxState));
-        WsApply2D(s, h.full, dx);
+        WsApply2D(s, h.full, dx, h.fullH);
         DrawNow(s, h.gxPrim, s_wsVerts + h.firstVert, h.numVerts, h.mesh);
     }
     s_wsVertCount = 0;
@@ -1308,8 +1337,9 @@ static void WsDraw(GfxState* state, int gxPrim, const GfxVertex* verts, int numV
     float box[4] = {0, 0, 0, 0};
     bool known = WsBounds(*state, mesh ? 0 : verts, numVerts, mesh, box);
     bool full = known && WsIsFull(box[0], box[2]);
+    bool fullH = full && box[1] <= 1.0f && box[3] >= GFX_FRAME_HEIGHT - 1.0f;
     if (s_wsDepth == 0) {
-        WsApply2D(state, full, known && !full ? WsAnchor(box[0], box[2]) : 0.0f);
+        WsApply2D(state, full, known && !full ? WsAnchor(box[0], box[2]) : 0.0f, fullH);
         DrawNow(state, gxPrim, verts, numVerts, mesh);
         return;
     }
@@ -1329,6 +1359,7 @@ static void WsDraw(GfxState* state, int gxPrim, const GfxVertex* verts, int numV
     h.mesh = mesh;
     h.known = known;
     h.full = full;
+    h.fullH = fullH;
     h.page = s_wsPage;
     memcpy(h.box, box, sizeof(box));
     h.firstVert = s_wsVertCount;
@@ -1714,7 +1745,16 @@ void PortGXBeginFrame() {
     gfx_begin_frame();
     WsFlush();
     s_wsDepth = 0;
-    s_wsExt = (WsEnabled() && s_wsRace) ? gfx_wide_extent() : 0.0f;
+    if (s_menusWide < 0 && s_frame > 0) {
+        const char* e = getenv("PORT_WIDESCREEN_MENUS");
+        s_menusWide = !(e && e[0] == '0');
+        e = getenv("PORT_MENU_FILL");
+        s_menuFill = !e ? 0 : !strcmp(e, "stretch") ? 1 : !strcmp(e, "4:3") ? 2 : 0;
+        port_log("[R21] wide front end %s, full-screen pictures: %s", s_menusWide ? "on" : "off",
+                 s_menuFill == 1 ? "stretch" : s_menuFill == 2 ? "4:3" : "zoom");
+    }
+    s_wsFront = WsEnabled() && !s_wsRace && s_menusWide > 0;
+    s_wsExt = (WsEnabled() && (s_wsRace || s_wsFront)) ? gfx_wide_extent() : 0.0f;
     gfx_set_frame_extent(s_wsExt);
     gfx_clear(1, 1, g_portClearColour, g_portClearDepth);
 }
